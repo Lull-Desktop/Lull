@@ -3,7 +3,7 @@
  * 构建脚本场景示例：把 `examples/scenes/<name>/src/main.ts` 用 esbuild 打成
  * 包内单文件 ESM（`scenes/<name>/main.js`）。
  *
- * 示例按包名导入 `@lull/scene-sdk`，优先取 dist，未构建时回落到 TS 源码，
+ * 示例按包名导入 `@lull-ext/scene-sdk`，优先取 dist，未构建时回落到 TS 源码，
  * 保证示例写法与第三方真实消费方式一致。
  */
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -17,9 +17,9 @@ const sdkRoot = join(root, "packages", "scene-sdk");
 const resolveSceneSdk = {
   name: "resolve-scene-sdk",
   setup(pluginBuild) {
-    pluginBuild.onResolve({ filter: /^@lull\/scene-sdk(\/.*)?$/ }, (args) => {
+    pluginBuild.onResolve({ filter: /^@lull-ext\/scene-sdk(\/.*)?$/ }, (args) => {
       const sub = args.path
-        .slice("@lull/scene-sdk".length)
+        .slice("@lull-ext/scene-sdk".length)
         .replace(/^\//, "");
       const name = sub === "" ? "index" : sub;
       const dist = join(sdkRoot, "dist", `${name}.js`);
@@ -28,7 +28,7 @@ const resolveSceneSdk = {
       if (existsSync(src)) return { path: src };
       return {
         errors: [
-          { text: `找不到 @lull/scene-sdk/${name}：先执行 pnpm scenes:sdk` },
+          { text: `找不到 @lull-ext/scene-sdk/${name}：先执行 pnpm scenes:sdk` },
         ],
       };
     });

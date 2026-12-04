@@ -1,8 +1,8 @@
 /**
  * 引擎示例的打包辅助：把 `src/*.ts` + 引擎依赖打成包内单个 ESM 文件。
  *
- * 与 `examples/scenes` 的做法一致：示例按包名 import `@lull/game-sdk` /
- * `@lull/game-adapter-*`，这里优先取 `packages/<pkg>/src`，未构建也能打包；
+ * 与 `examples/scenes` 的做法一致：示例按包名 import `@lull-ext/game-sdk` /
+ * `@lull-ext/game-adapter-*`，这里优先取 `packages/<pkg>/src`，未构建也能打包；
  * 引擎（phaser / pixi.js / three）走普通 node_modules 解析，直接 bundle 进产物。
  *
  * 产物写到 `dist/<outfile>`；`dist/src` 等只在源码目录存在的文件会被清理，
@@ -26,13 +26,13 @@ const LULL_PACKAGES = new Set([
 const lullResolver = {
   name: "lull-packages",
   setup(pluginBuild) {
-    pluginBuild.onResolve({ filter: /^@lull\// }, (args) => {
-      const rest = args.path.slice("@lull/".length);
+    pluginBuild.onResolve({ filter: /^@lull-ext\// }, (args) => {
+      const rest = args.path.slice("@lull-ext/".length);
       const slash = rest.indexOf("/");
       const pkg = slash === -1 ? rest : rest.slice(0, slash);
       const sub = slash === -1 ? "" : rest.slice(slash + 1);
       if (!LULL_PACKAGES.has(pkg)) {
-        return { errors: [{ text: `未知的 @lull 包：${args.path}` }] };
+        return { errors: [{ text: `未知的 @lull-ext 包：${args.path}` }] };
       }
       const base = sub === "" ? "index" : sub;
       for (const extension of [".ts", ".tsx"]) {

@@ -36,7 +36,7 @@ export function ensureSdkDist(repoRoot) {
     );
     if (result.status !== 0) {
       const output = `${result.stdout ?? ""}${result.stderr ?? ""}`.trim();
-      throw new Error(`编译 @lull/${pkg} 失败：\n${output}`);
+      throw new Error(`编译 @lull-ext/${pkg} 失败：\n${output}`);
     }
   }
 }

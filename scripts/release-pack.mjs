@@ -11,7 +11,7 @@
  *   各包 `prepack` 的语义（clean + build）由 assertBuildContract 逐包核对；若哪天
  *   某个包的 prepack 多了别的步骤，这里会直接失败而不是悄悄漏掉。
  * - tarball 命名固定为 `<name-without-scope>-<version>.tgz`，与 npm pack 默认值一致，
- *   也正好是 `@lull/create-extension --deps <dir>` 期望的文件名。
+ *   也正好是 `@lull-ext/create-extension --deps <dir>` 期望的文件名。
  * - manifest.json 记录 sha256 与 integrity（`sha512-<base64>`，与 registry 的
  *   `dist.integrity` 同格式），是 smoke / publish / 检查脚本的唯一事实源。
  * - 默认总是重新构建、重新打包；`--reuse` 仅在已有 manifest 的每个 tarball 摘要与

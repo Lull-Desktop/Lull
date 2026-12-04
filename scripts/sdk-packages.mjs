@@ -64,7 +64,7 @@ function readJson(file) {
   return JSON.parse(readFileSync(file, "utf8"));
 }
 
-/** 读取 packages/ 下所有 @lull/* 发布单元。 */
+/** 读取 packages/ 下所有 @lull-ext/* 发布单元。 */
 function discoverPackages() {
   const packages = [];
   for (const entry of readdirSync(packagesDir, { withFileTypes: true })) {
@@ -73,7 +73,7 @@ function discoverPackages() {
     const manifestPath = join(dir, "package.json");
     if (!existsSync(manifestPath)) continue;
     const manifest = readJson(manifestPath);
-    if (typeof manifest.name !== "string" || !manifest.name.startsWith("@lull/")) continue;
+    if (typeof manifest.name !== "string" || !manifest.name.startsWith("@lull-ext/")) continue;
     packages.push({ dir, dirName: entry.name, manifest });
   }
   packages.sort((a, b) => a.manifest.name.localeCompare(b.manifest.name));
@@ -393,7 +393,7 @@ function main(argv) {
   const command = argv[2] ?? "all";
   const packages = discoverPackages();
   if (packages.length === 0) {
-    fail("packages/ 下没有 @lull/* 发布单元");
+    fail("packages/ 下没有 @lull-ext/* 发布单元");
     return;
   }
   log(`发布单元：${packages.map((pkg) => `${pkg.manifest.name}@${pkg.manifest.version}`).join(", ")}`);

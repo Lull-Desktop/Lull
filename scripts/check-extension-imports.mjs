@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 官方扩展源码边界检查：扩展只能通过 `@lull/*` SDK 与宿主通信。
+ * 官方扩展源码边界检查：扩展只能通过 `@lull-ext/*` SDK 与宿主通信。
  *
  * 检查项：
  * - 禁止 `@/`、`../src`、`@tauri-apps/api`、`__TAURI_INTERNALS__`；

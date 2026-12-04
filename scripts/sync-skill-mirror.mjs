@@ -13,7 +13,7 @@
  * - 默认 dry-run，只打印计划；`--apply` 才写入。
  * - 幂等：内容与 sourceCommit 都没变时第二次运行不会写任何文件；
  *   sourceCommit 变了但技能内容没变时只更新 MIRROR.json。
- * - `--check-installable`：先确认 `@lull/create-extension@<pinned>` 能从 registry 安装，
+ * - `--check-installable`：先确认 `@lull-ext/create-extension@<pinned>` 能从 registry 安装，
  *   镜像仓首次公开同步必须等创建器可安装，否则装完技能也无法创建工程。
  * - `--include-legacy`：额外镜像旧技能 `Skill/lull-extension`（服务已有工程）。
  */
@@ -42,7 +42,7 @@ const HELP = `技能镜像同步（单向：仓库 → 镜像目录）
 选项
   --target <dir>       镜像仓库根目录（必填；不能位于本仓库内）
   --apply              真正写入（默认 dry-run 只打印计划）
-  --check-installable  先确认 @lull/create-extension@<pinned> 已可从 registry 安装，否则拒绝同步
+  --check-installable  先确认 @lull-ext/create-extension@<pinned> 已可从 registry 安装，否则拒绝同步
   --include-legacy     额外镜像旧技能 Skill/lull-extension
   --json               stdout 只输出单个 JSON 结果（日志走 stderr）
   --help               显示本帮助
@@ -149,9 +149,9 @@ function gitHead() {
 /** `--check-installable`：创建器 pinned 版本必须已能从 registry 安装。 */
 function checkInstallable(args, out) {
   const compat = readJson(COMPAT_FILE);
-  const pinned = compat?.tools?.["@lull/create-extension"];
+  const pinned = compat?.tools?.["@lull-ext/create-extension"];
   if (typeof pinned !== "string" || pinned === "") {
-    throw new Error("extension-compat.json 的 tools[\"@lull/create-extension\"] 缺失，无法判断 pinned 版本");
+    throw new Error("extension-compat.json 的 tools[\"@lull-ext/create-extension\"] 缺失，无法判断 pinned 版本");
   }
   const manifestVersion = readJson(join(ROOT, "packages", "create-extension", "package.json")).version;
   if (manifestVersion !== pinned) {
@@ -162,14 +162,14 @@ function checkInstallable(args, out) {
   }
   const registryArgs = args.registry ? ["--registry", args.registry] : [];
   const result = runNpm(
-    ["view", `@lull/create-extension@${pinned}`, "version", "--json", ...registryArgs],
+    ["view", `@lull-ext/create-extension@${pinned}`, "version", "--json", ...registryArgs],
     { capture: true },
   );
   const combined = `${result.stdout ?? ""}\n${result.stderr ?? ""}`;
   if (result.status === 0) {
     const text = `${result.stdout ?? ""}`.trim();
     if (text.includes(pinned)) {
-      out(`可安装性检查通过：@lull/create-extension@${pinned} 已在 registry 上。`);
+      out(`可安装性检查通过：@lull-ext/create-extension@${pinned} 已在 registry 上。`);
       return;
     }
     throw new Error(
@@ -178,15 +178,15 @@ function checkInstallable(args, out) {
   }
   if (/\bE404\b/.test(combined) || /404 Not Found/i.test(combined)) {
     throw new Error(
-      `拒绝同步：@lull/create-extension@${pinned} 在 registry 上不存在（E404），镜像仓现在同步会导致` +
+      `拒绝同步：@lull-ext/create-extension@${pinned} 在 registry 上不存在（E404），镜像仓现在同步会导致` +
         `「装了技能但创建不了工程」。\n` +
-        `缺失的包：@lull/create-extension@${pinned}\n` +
+        `缺失的包：@lull-ext/create-extension@${pinned}\n` +
         `请先发布创建器（node scripts/release-publish.mjs --dir artifacts/release --tag next --apply），` +
-        `并确认 \`npm view @lull/create-extension@${pinned} version\` 成功后再同步技能镜像。`,
+        `并确认 \`npm view @lull-ext/create-extension@${pinned} version\` 成功后再同步技能镜像。`,
     );
   }
   throw new Error(
-    `拒绝同步：registry 查询失败，无法确认 @lull/create-extension@${pinned} 是否可安装。\n` +
+    `拒绝同步：registry 查询失败，无法确认 @lull-ext/create-extension@${pinned} 是否可安装。\n` +
       `registry 错误：${combined.trim().split("\n").slice(-3).join(" | ")}\n` +
       `请检查 npm registry / 代理配置，或设置正确的 --registry 后重试。`,
   );

@@ -3,7 +3,7 @@
  * 发布流水线共用工具（P4）。
  *
  * 这里集中放四件事，避免四个脚本各写一份、慢慢漂移：
- * 1. 发布单元发现：`packages/*` 里所有 `@lull/*` 包，期望集合以 `extension-compat.json` 为准；
+ * 1. 发布单元发现：`packages/*` 里所有 `@lull-ext/*` 包，期望集合以 `extension-compat.json` 为准；
  * 2. 发布顺序：硬编码、文档化的 `PUBLISH_ORDER`（8 个 SDK → extension-tools → create-extension）；
  * 3. npm / node 子进程调用：Windows 上 `npm.cmd` 必须经 shell，统一在这里处理；
  * 4. release manifest 的读取与校验：`artifacts/release/manifest.json` 是打包与发布的唯一事实源。
@@ -27,27 +27,27 @@ export const TSC_BIN = join(ROOT, "node_modules", "typescript", "bin", "tsc");
 /**
  * 发布顺序：**必须与文档 `docs/release-pipeline.md` 保持一致**。
  *
- * - 先发 8 个 SDK：宿主/扩展工程生成时 `@lull/extension-tools` 与模板都会引用这些版本，
+ * - 先发 8 个 SDK：宿主/扩展工程生成时 `@lull-ext/extension-tools` 与模板都会引用这些版本，
  *   SDK 缺失时后发的工具包即使发布成功，`npm install` 也会失败；
- * - 再发 `@lull/extension-tools`：创建器模板把它写进 devDependencies；
- * - 最后发 `@lull/create-extension`：它没有运行时依赖，但 `npx @lull/create-extension`
+ * - 再发 `@lull-ext/extension-tools`：创建器模板把它写进 devDependencies；
+ * - 最后发 `@lull-ext/create-extension`：它没有运行时依赖，但 `npx @lull-ext/create-extension`
  *   会安装模板依赖，必须等上面两层都可安装后再发。
  */
 export const PUBLISH_ORDER = [
-  "@lull/game-sdk",
-  "@lull/scene-sdk",
-  "@lull/widget-sdk",
-  "@lull/media-sdk",
-  "@lull/game-adapter-canvas",
-  "@lull/game-adapter-phaser",
-  "@lull/game-adapter-pixi",
-  "@lull/game-adapter-three",
-  "@lull/extension-tools",
-  "@lull/create-extension",
+  "@lull-ext/game-sdk",
+  "@lull-ext/scene-sdk",
+  "@lull-ext/widget-sdk",
+  "@lull-ext/media-sdk",
+  "@lull-ext/game-adapter-canvas",
+  "@lull-ext/game-adapter-phaser",
+  "@lull-ext/game-adapter-pixi",
+  "@lull-ext/game-adapter-three",
+  "@lull-ext/extension-tools",
+  "@lull-ext/create-extension",
 ];
 
 /** 工具链发布单元（非 SDK），发布顺序里必须排在 SDK 之后。 */
-export const TOOL_UNITS = new Set(["@lull/extension-tools", "@lull/create-extension"]);
+export const TOOL_UNITS = new Set(["@lull-ext/extension-tools", "@lull-ext/create-extension"]);
 
 /** 发布单元在 manifest 里的分类标签。 */
 export function unitKind(name) {
@@ -80,12 +80,12 @@ export function integrityFile(file) {
   return `sha512-${createHash("sha512").update(readFileSync(file)).digest("base64")}`;
 }
 
-/** `@lull/game-sdk` + `0.1.0` → `lull-game-sdk-0.1.0.tgz`（npm pack 的默认命名）。 */
+/** `@lull-ext/game-sdk` + `0.1.0` → `lull-ext-game-sdk-0.1.0.tgz`（npm pack 的默认命名）。 */
 export function tarballFileName(name, version) {
   return `${name.slice(1).replace(/\//g, "-")}-${version}.tgz`;
 }
 
-/** 读取 `packages/*` 下所有 `@lull/*` 发布单元，按发布顺序返回。 */
+/** 读取 `packages/*` 下所有 `@lull-ext/*` 发布单元，按发布顺序返回。 */
 export function discoverUnits() {
   const units = [];
   for (const entry of readdirSync(PACKAGES_DIR, { withFileTypes: true })) {
@@ -94,7 +94,7 @@ export function discoverUnits() {
     const manifestPath = join(dir, "package.json");
     if (!existsSync(manifestPath)) continue;
     const manifest = readJson(manifestPath);
-    if (typeof manifest.name !== "string" || !manifest.name.startsWith("@lull/")) {
+    if (typeof manifest.name !== "string" || !manifest.name.startsWith("@lull-ext/")) {
       continue;
     }
     units.push({
@@ -300,7 +300,7 @@ export function validateReleaseManifest(dir, options = {}) {
 
     const pkg = packageByName.get(entry.name);
     if (!pkg) {
-      problems.push(`${entry.name} 不是 packages/ 下的 @lull/* 发布单元`);
+      problems.push(`${entry.name} 不是 packages/ 下的 @lull-ext/* 发布单元`);
       continue;
     }
     if (entry.version !== pkg.version) {
@@ -365,13 +365,13 @@ export function validateReleaseManifest(dir, options = {}) {
       .map((name, index) => ({ name, index }))
       .filter(({ name }) => unitKind(name) === "sdk")
       .map(({ index }) => index);
-    const toolsIndex = order.indexOf("@lull/extension-tools");
-    const creatorIndex = order.indexOf("@lull/create-extension");
+    const toolsIndex = order.indexOf("@lull-ext/extension-tools");
+    const creatorIndex = order.indexOf("@lull-ext/create-extension");
     if (toolsIndex !== -1 && sdkIndices.some((index) => index > toolsIndex)) {
-      problems.push("manifest.publishOrder 顺序错误：SDK 必须在 @lull/extension-tools 之前");
+      problems.push("manifest.publishOrder 顺序错误：SDK 必须在 @lull-ext/extension-tools 之前");
     }
     if (creatorIndex !== -1 && toolsIndex !== -1 && creatorIndex < toolsIndex) {
-      problems.push("manifest.publishOrder 顺序错误：@lull/create-extension 必须在 @lull/extension-tools 之后");
+      problems.push("manifest.publishOrder 顺序错误：@lull-ext/create-extension 必须在 @lull-ext/extension-tools 之后");
     }
   }
 

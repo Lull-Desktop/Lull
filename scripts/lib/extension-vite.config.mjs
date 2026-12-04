@@ -1,7 +1,7 @@
 /**
  * 官方扩展的 Vite 配置工厂：生产 build 与 dev server 共用一套解析规则。
  *
- * - `@lull/widget-sdk` / `@lull/scene-sdk` / `@lull/media-sdk` 解析到
+ * - `@lull-ext/widget-sdk` / `@lull-ext/scene-sdk` / `@lull-ext/media-sdk` 解析到
  *   `packages/<pkg>/dist`（与发布物一致）；
  * - `server.fs.allow` 放开仓库根：仓库没有 pnpm workspace，扩展目录之外的文件默认会被挡；
  * - 生产 `base: "./"`，产物由 `lullwidget://` / `lullcontent://` 以相对路径服务；
@@ -77,12 +77,12 @@ function sdkAliases(repoRoot) {
     return sub ? `${base}/${sub}.js` : `${base}/index.js`;
   };
   return [
-    { find: /^@lull\/widget-sdk$/, replacement: alias("widget-sdk") },
-    { find: /^@lull\/widget-sdk\/(.*)$/, replacement: alias("widget-sdk", "$1") },
-    { find: /^@lull\/scene-sdk$/, replacement: alias("scene-sdk") },
-    { find: /^@lull\/scene-sdk\/(.*)$/, replacement: alias("scene-sdk", "$1") },
-    { find: /^@lull\/media-sdk$/, replacement: alias("media-sdk") },
-    { find: /^@lull\/media-sdk\/(.*)$/, replacement: alias("media-sdk", "$1") },
+    { find: /^@lull-ext\/widget-sdk$/, replacement: alias("widget-sdk") },
+    { find: /^@lull-ext\/widget-sdk\/(.*)$/, replacement: alias("widget-sdk", "$1") },
+    { find: /^@lull-ext\/scene-sdk$/, replacement: alias("scene-sdk") },
+    { find: /^@lull-ext\/scene-sdk\/(.*)$/, replacement: alias("scene-sdk", "$1") },
+    { find: /^@lull-ext\/media-sdk$/, replacement: alias("media-sdk") },
+    { find: /^@lull-ext\/media-sdk\/(.*)$/, replacement: alias("media-sdk", "$1") },
   ];
 }
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * 公开链路验收：用本地 registry 冒充已发布的 `@lull` scope，跑真实的
- * `npx @lull/create-extension@latest . --type <type> --json`，并独立复核产物。
+ * 公开链路验收：用本地 registry 冒充已发布的 `@lull-ext` scope，跑真实的
+ * `npx @lull-ext/create-extension@latest . --type <type> --json`，并独立复核产物。
  *
  *   node scripts/release-acceptance.mjs [--dir artifacts/release]
  *                                       [--types game,scene,widget]
@@ -9,7 +9,7 @@
  *
  * 与 `release-smoke.mjs` 的区别：smoke 用 `--deps <tarball 目录>` 把依赖改写成
  * `file:`，只能证明「本地 tarball 能装」；本脚本走的是**发布后真实链路**：
- * - registry 里 `@lull/*` 由 manifest 的 tarball 提供（metadata + integrity 实算）；
+ * - registry 里 `@lull-ext/*` 由 manifest 的 tarball 提供（metadata + integrity 实算）；
  * - vite / typescript / esbuild 等来自上游 registry 的透明代理；
  * - 生成工程的 package.json 必须是 registry 版本号（不是 `file:`），证明解析成功。
  *
@@ -307,23 +307,23 @@ function sameDirectory(left, right) {
   return process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b;
 }
 
-/** 模板里应该写入的 @lull/* 精确版本（以 extension-compat.json 为准）。 */
+/** 模板里应该写入的 @lull-ext/* 精确版本（以 extension-compat.json 为准）。 */
 function expectedDependencies(type, compat) {
   const expected = new Map();
-  const sdkName = `@lull/${type}-sdk`;
+  const sdkName = `@lull-ext/${type}-sdk`;
   if (typeof compat.sdk?.[sdkName] === "string") {
     expected.set(sdkName, compat.sdk[sdkName]);
   }
-  const toolsVersion = compat.tools?.["@lull/extension-tools"];
+  const toolsVersion = compat.tools?.["@lull-ext/extension-tools"];
   if (typeof toolsVersion === "string") {
-    expected.set("@lull/extension-tools", toolsVersion);
+    expected.set("@lull-ext/extension-tools", toolsVersion);
   }
   return expected;
 }
 
 /**
  * 证明依赖是「registry 解析」而不是 `file:`：
- * 1. package.json 里每个 @lull/* 必须是兼容矩阵里的精确版本；
+ * 1. package.json 里每个 @lull-ext/* 必须是兼容矩阵里的精确版本；
  * 2. node_modules 里实际安装的版本必须一致（说明 tarball 真的来自 registry）。
  */
 function auditRegistryResolution(projectDir, type, compat) {
@@ -339,7 +339,7 @@ function auditRegistryResolution(projectDir, type, compat) {
     const dependencies = manifest[section];
     if (dependencies === undefined || dependencies === null) continue;
     for (const [name, spec] of Object.entries(dependencies)) {
-      if (!name.startsWith("@lull/")) continue;
+      if (!name.startsWith("@lull-ext/")) continue;
       if (typeof spec !== "string") {
         problems.push(`${name} 的版本不是字符串：${JSON.stringify(spec)}`);
         continue;
@@ -350,7 +350,7 @@ function auditRegistryResolution(projectDir, type, compat) {
       }
       const want = expected.get(name);
       if (want === undefined) {
-        problems.push(`出现兼容矩阵之外的 @lull/* 依赖：${name}@${spec}`);
+        problems.push(`出现兼容矩阵之外的 @lull-ext/* 依赖：${name}@${spec}`);
         continue;
       }
       found.set(name, spec);
@@ -402,11 +402,11 @@ function readExtensionIdentity(projectDir, type, compat) {
   return { id: manifest.id, version: manifest.version };
 }
 
-/** 独立用已安装的 @lull/extension-tools 复核 dist（不依赖工程 scripts）。 */
+/** 独立用已安装的 @lull-ext/extension-tools 复核 dist（不依赖工程 scripts）。 */
 async function checkInstalledTools(projectDir, type) {
-  const bin = join(projectDir, "node_modules", "@lull", "extension-tools", "bin", "lull-ext-tools.mjs");
+  const bin = join(projectDir, "node_modules", "@lull-ext", "extension-tools", "bin", "lull-ext-tools.mjs");
   if (!existsSync(bin)) {
-    return { ok: false, problem: "缺少已安装的 @lull/extension-tools bin，无法复核 dist" };
+    return { ok: false, problem: "缺少已安装的 @lull-ext/extension-tools bin，无法复核 dist" };
   }
   const result = await runNodeAsync(
     [bin, "check", "dist", "--kind", type, "--strict", "--json"],
@@ -551,7 +551,7 @@ function buildRegistryEvidence(summary, requiredUnits) {
     }
   }
   if (summary.lullTarballs.size === 0) {
-    problems.push("registry 没有收到任何 @lull/* tarball 请求");
+    problems.push("registry 没有收到任何 @lull-ext/* tarball 请求");
   }
   for (const name of ["vite", "typescript"]) {
     if (!summary.proxied.has(name)) {
@@ -630,9 +630,9 @@ async function main(argv) {
   }
   const availableUnits = new Set(manifestCheck.units.map((unit) => unit.name));
   const requiredUnits = [
-    "@lull/create-extension",
-    "@lull/extension-tools",
-    ...types.map((type) => `@lull/${type}-sdk`),
+    "@lull-ext/create-extension",
+    "@lull-ext/extension-tools",
+    ...types.map((type) => `@lull-ext/${type}-sdk`),
   ];
   const missingUnits = requiredUnits.filter((name) => !availableUnits.has(name));
   if (missingUnits.length > 0) {
@@ -705,7 +705,7 @@ async function main(argv) {
 
       log("");
       log(
-        `[${type}] npx --yes --registry ${registryUrl} @lull/create-extension@latest . ` +
+        `[${type}] npx --yes --registry ${registryUrl} @lull-ext/create-extension@latest . ` +
           `--type ${type} --json`,
       );
       const created = await runCliAsync(
@@ -714,7 +714,7 @@ async function main(argv) {
           "--yes",
           "--registry",
           registryUrl,
-          "@lull/create-extension@latest",
+          "@lull-ext/create-extension@latest",
           ".",
           "--type",
           type,
@@ -840,14 +840,14 @@ async function main(argv) {
         }
       }
 
-      // 用已安装的 @lull/extension-tools 再独立复核一次 dist（不经工程 scripts）。
+      // 用已安装的 @lull-ext/extension-tools 再独立复核一次 dist（不经工程 scripts）。
       if (result.packOk) {
         const toolsCheck = await checkInstalledTools(projectDir, type);
         if (!toolsCheck.ok) {
-          warn(`[${type}] 已安装 @lull/extension-tools 复核失败：${toolsCheck.problem}`);
+          warn(`[${type}] 已安装 @lull-ext/extension-tools 复核失败：${toolsCheck.problem}`);
           exitCode = 1;
         } else {
-          log(`[${type}] 已安装 @lull/extension-tools check dist：PASS`);
+          log(`[${type}] 已安装 @lull-ext/extension-tools check dist：PASS`);
         }
       }
 
@@ -901,13 +901,13 @@ async function main(argv) {
       log("已跳过预览探活（--no-preview）。");
     }
 
-    // 7) registry 请求证据：必须真的解析了 @lull/*，并且代理过 vite/typescript。
+    // 7) registry 请求证据：必须真的解析了 @lull-ext/*，并且代理过 vite/typescript。
     const summary = summarizeRegistryRequests(registryRequests);
     log("");
     log("registry 请求证据：");
     log(`  共 ${summary.total} 个请求（其中上游 metadata 缓存命中 ${summary.cacheHits} 次）`);
-    log(`  @lull metadata：${formatCounts(summary.lullMetadata)}`);
-    log(`  @lull tarball：${formatCounts(summary.lullTarballs)}`);
+    log(`  @lull-ext metadata：${formatCounts(summary.lullMetadata)}`);
+    log(`  @lull-ext tarball：${formatCounts(summary.lullTarballs)}`);
     log(`  代理上游 metadata：${formatCounts(summary.proxied)}`);
     log(
       `  上游关键包：` +

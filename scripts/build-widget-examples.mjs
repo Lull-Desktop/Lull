@@ -22,15 +22,15 @@ const sdkRoot = join(root, "packages", "widget-sdk");
 const mediaSdkRoot = join(root, "packages", "media-sdk");
 
 /**
- * 把 `@lull/widget-sdk` 及其子路径解析到包产物（dist），未构建时回落到 TS 源码。
+ * 把 `@lull-ext/widget-sdk` 及其子路径解析到包产物（dist），未构建时回落到 TS 源码。
  * 示例统一按包名导入，保证示例写法与第三方真实消费方式一致。
  */
 const resolveWidgetSdk = {
   name: "resolve-widget-sdk",
   setup(pluginBuild) {
-    pluginBuild.onResolve({ filter: /^@lull\/widget-sdk(\/.*)?$/ }, (args) => {
+    pluginBuild.onResolve({ filter: /^@lull-ext\/widget-sdk(\/.*)?$/ }, (args) => {
       const sub = args.path
-        .slice("@lull/widget-sdk".length)
+        .slice("@lull-ext/widget-sdk".length)
         .replace(/^\//, "");
       const name = sub === "" ? "index" : sub;
       const dist = join(sdkRoot, "dist", `${name}.js`);
@@ -39,7 +39,7 @@ const resolveWidgetSdk = {
       if (existsSync(src)) return { path: src };
       return {
         errors: [
-          { text: `找不到 @lull/widget-sdk/${name}：先执行 pnpm widgets:sdk` },
+          { text: `找不到 @lull-ext/widget-sdk/${name}：先执行 pnpm widgets:sdk` },
         ],
       };
     });
@@ -49,9 +49,9 @@ const resolveWidgetSdk = {
 const resolveMediaSdk = {
   name: "resolve-media-sdk",
   setup(pluginBuild) {
-    pluginBuild.onResolve({ filter: /^@lull\/media-sdk(\/.*)?$/ }, (args) => {
+    pluginBuild.onResolve({ filter: /^@lull-ext\/media-sdk(\/.*)?$/ }, (args) => {
       const sub = args.path
-        .slice("@lull/media-sdk".length)
+        .slice("@lull-ext/media-sdk".length)
         .replace(/^\//, "");
       const name = sub === "" ? "index" : sub;
       const dist = join(mediaSdkRoot, "dist", `${name}.js`);
@@ -60,7 +60,7 @@ const resolveMediaSdk = {
       if (existsSync(src)) return { path: src };
       return {
         errors: [
-          { text: `找不到 @lull/media-sdk/${name}：先执行 pnpm media:sdk` },
+          { text: `找不到 @lull-ext/media-sdk/${name}：先执行 pnpm media:sdk` },
         ],
       };
     });

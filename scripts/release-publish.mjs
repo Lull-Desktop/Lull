@@ -16,8 +16,10 @@
  * 5. 发布前若发现任何冲突/查询失败，整轮中止（不发布任何单元）；
  *    实际 publish 阶段允许部分失败：继续剩余单元，最后以退出码 1 汇总。
  *
- * 凭据：dry-run 不需要登录；`--apply` 需要 @lull scope 的发布权限
- * （`npm login` 或 `NODE_AUTH_TOKEN`）。本仓库当前没有 npm 凭据，正式发布前必须先登录。
+ * 凭据：dry-run 不需要登录；`--apply` 需要 @lull-ext scope 的发布权限
+ * （`npm login` 或 `NODE_AUTH_TOKEN`）。npm 11.6+ 对只有安全密钥、没有 TOTP 的
+ * 账号会把发布转成 staged release（`202 Accepted` + `0.0.0-stage` 占位包），
+ * 这时用 `scripts/approve-staged-publishes.mjs` 补完 2FA 审批。
  */
 import {
   DEFAULT_RELEASE_DIR,
@@ -37,7 +39,7 @@ const HELP = `发布执行器（默认 dry-run）
 
 用法
   node scripts/release-publish.mjs --dir artifacts/release --tag next|latest
-                                   [--apply] [--dry-run] [--allow-existing] [--json]
+                                   [--apply] [--dry-run] [--allow-existing] [--otp <code>] [--json]
 
 选项
   --dir <dir>          release 目录（manifest.json + tarball），默认 artifacts/release
@@ -45,6 +47,8 @@ const HELP = `发布执行器（默认 dry-run）
   --apply              真正执行 npm publish（默认只打印计划）
   --dry-run            只打印计划（与默认行为一致；不能与 --apply 同时使用）
   --allow-existing     版本已存在但本地摘要不同时，跳过并警告（不覆盖）
+  --otp <code>         发布时使用的 npm 2FA 一次性验证码（也可用 NPM_CONFIG_OTP 环境变量）；
+                       账号开启 auth-and-writes 2FA 且没有 Bypass 2FA token 时必须提供
   --registry <url>     registry 地址，默认 https://registry.npmjs.org
   --json               stdout 只输出单个 JSON 结果（日志走 stderr）
   --help               显示本帮助
@@ -104,6 +108,7 @@ function parse(argv) {
     "dry-run": "boolean",
     "allow-existing": "boolean",
     registry: "string",
+    otp: "string",
     json: "boolean",
     help: "boolean",
   });
@@ -174,17 +179,17 @@ function checkAuth(registryUrl) {
     ok: false,
     message:
       `未登录 npm（${`${result.stderr ?? ""}`.trim().split("\n").slice(-2).join(" ")}）。\n` +
-      `正式发布会把包写进 ${registryUrl} 的 @lull scope，需要发布权限：\n` +
+      `正式发布会把包写进 ${registryUrl} 的 @lull-ext scope，需要发布权限：\n` +
       "  1) 在本机执行 `npm login`，确认 `npm whoami` 成功；或\n" +
       "  2) 提供 NPM_TOKEN 并在 .npmrc 里配置 " +
       "`//registry.npmjs.org/:_authToken=${NPM_TOKEN}`（CI 用 actions/setup-node 的 registry-url 生成）；\n" +
-      "  3) 确认 `npm view @lull/create-extension version` 能看到已发布的包。\n" +
+      "  3) 确认 `npm view @lull-ext/create-extension version` 能看到已发布的包。\n" +
       "dry-run 不需要凭据，可以先运行默认模式检查计划。",
   };
 }
 
-function publishCommand(entry, tag, registryUrl) {
-  return [
+function publishCommand(entry, tag, registryUrl, otp) {
+  const parts = [
     "npm",
     "publish",
     displayPath(entry.absFile),
@@ -195,6 +200,8 @@ function publishCommand(entry, tag, registryUrl) {
     "--registry",
     registryUrl,
   ];
+  if (otp) parts.push("--otp", otp);
+  return parts;
 }
 
 function formatCommand(parts) {
@@ -226,6 +233,12 @@ function main(argv) {
     return 2;
   }
   const registryUrl = args.registry ?? process.env.LULL_NPM_REGISTRY ?? DEFAULT_REGISTRY;
+  const rawOtp = args.otp ?? process.env.NPM_CONFIG_OTP;
+  if (rawOtp !== undefined && !/^\d{6,8}$/.test(String(rawOtp))) {
+    warn("--otp 必须是 6–8 位数字（npm 2FA 一次性验证码）");
+    return 2;
+  }
+  const otp = rawOtp === undefined ? undefined : String(rawOtp);
   const json = Boolean(args.json);
   const out = (line) => (json ? process.stderr.write(`${line}\n`) : log(line));
   const outWarn = (line) => warn(line);
@@ -321,8 +334,8 @@ function main(argv) {
           result.status = "skipped";
           continue;
         }
-        const command = publishCommand(plan.entry, tag, registryUrl);
-        out(`$ ${formatCommand(command)}`);
+        const command = publishCommand(plan.entry, tag, registryUrl, otp);
+        out(`$ ${formatCommand(publishCommand(plan.entry, tag, registryUrl, undefined))}`);
         const publishResult = runNpm(command.slice(1), { capture: true });
         if (publishResult.status === 0) {
           result.status = "published";
@@ -339,7 +352,8 @@ function main(argv) {
           outWarn(`  ✗ ${plan.entry.name}@${plan.entry.version} 发布失败：${detail}`);
           if (/E401|E403|ENEEDAUTH|authentication/i.test(detail)) {
             outWarn(
-              "  这是认证/权限错误：请确认已 `npm login` 或 NPM_TOKEN 有效，且对 @lull scope 有发布权限。",
+              "  这是认证/权限错误：请确认已 `npm login` 或 NPM_TOKEN 有效，且对 @lull-ext scope 有发布权限；\n" +
+                "  若提示需要 2FA，请改用带 Bypass 2FA 的 token，或加 `--otp <code>` 重试。",
             );
           }
         }

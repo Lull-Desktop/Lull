@@ -66,7 +66,7 @@ for (const entry of readdirSync(packagesDir, { withFileTypes: true })) {
   const manifestPath = join(packagesDir, entry.name, "package.json");
   if (!existsSync(manifestPath)) continue;
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  if (typeof manifest.name !== "string" || !manifest.name.startsWith("@lull/")) continue;
+  if (typeof manifest.name !== "string" || !manifest.name.startsWith("@lull-ext/")) continue;
   sdkVersions.set(manifest.name, manifest.version);
 }
 for (const [name, expected] of Object.entries(compat.sdk)) {
@@ -224,9 +224,9 @@ for (const name of ["vite", "typescript", "esbuild"]) {
 for (const [key, value] of Object.entries(compat.units)) {
   if (typeof value !== "string" || value.trim() === "") problems.push(`units.${key} 必须是非空字符串`);
 }
-if (!compat.units.createCli.startsWith("@lull/")) problems.push("units.createCli 必须位于 @lull/ scope");
-if (!compat.units.extensionTools.startsWith("@lull/")) {
-  problems.push("units.extensionTools 必须位于 @lull/ scope");
+if (!compat.units.createCli.startsWith("@lull-ext/")) problems.push("units.createCli 必须位于 @lull-ext/ scope");
+if (!compat.units.extensionTools.startsWith("@lull-ext/")) {
+  problems.push("units.extensionTools 必须位于 @lull-ext/ scope");
 }
 
 // 5) 开发工具包内置的契约常量必须与矩阵一致（npm 包不能读主仓 JSON，只能硬编码）。
@@ -294,22 +294,22 @@ if (!existsSync(join(root, creatorVersionsFile))) {
   };
   requirePinned(
     "CREATE_VERSION",
-    compat.tools["@lull/create-extension"],
-    "创建器自身版本（tools[@lull/create-extension]）",
+    compat.tools["@lull-ext/create-extension"],
+    "创建器自身版本（tools[@lull-ext/create-extension]）",
   );
   requirePinned(
     "EXTENSION_TOOLS_VERSION",
-    compat.tools["@lull/extension-tools"],
-    "创建器 @lull/extension-tools 版本",
+    compat.tools["@lull-ext/extension-tools"],
+    "创建器 @lull-ext/extension-tools 版本",
   );
   requirePinned("VITE_VERSION", compat.toolchain.vite, "创建器 vite 版本");
   requirePinned("TYPESCRIPT_VERSION", compat.toolchain.typescript, "创建器 typescript 版本");
   requirePinned("NODE_MINIMUM", compat.toolchain.node.minimum, "创建器 node.minimum");
 
   const creatorSdkPackages = {
-    game: "@lull/game-sdk",
-    scene: "@lull/scene-sdk",
-    widget: "@lull/widget-sdk",
+    game: "@lull-ext/game-sdk",
+    scene: "@lull-ext/scene-sdk",
+    widget: "@lull-ext/widget-sdk",
   };
   for (const [kind, sdkName] of Object.entries(creatorSdkPackages)) {
     const match = creatorText.match(new RegExp(`^\\s*${kind}: "([^"]+)",`, "m"));

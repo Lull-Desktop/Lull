@@ -31,9 +31,9 @@
     "release:acceptance": "node scripts/release-acceptance.mjs",
     "release:publish": "node scripts/release-publish.mjs",
     "sync:skill-mirror": "node scripts/sync-skill-mirror.mjs",
-    "tools:build": "pnpm --filter @lull/extension-tools build",
-    "tools:check": "pnpm --filter @lull/extension-tools check",
-    "create:check": "pnpm --filter @lull/create-extension check",
+    "tools:build": "pnpm --filter @lull-ext/extension-tools build",
+    "tools:check": "pnpm --filter @lull-ext/extension-tools check",
+    "create:check": "pnpm --filter @lull-ext/create-extension check",
     "widgets:gen": "node scripts/gen-widgets.mjs",
     "widgets:check": "node scripts/gen-widgets.mjs --check",
     "widgets:sdk": "tsc -p packages/widget-sdk/tsconfig.json",
@@ -76,7 +76,8 @@
     "release:package": "node scripts/package-release.mjs",
     "i18n:compile": "node scripts/i18n-compile.mjs",
     "pretest": "node scripts/i18n-compile.mjs",
-    "pretypecheck": "node scripts/i18n-compile.mjs"
+    "pretypecheck": "node scripts/i18n-compile.mjs",
+    "release:approve-staged": "node scripts/approve-staged-publishes.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.3.0",

@@ -2,11 +2,11 @@
 /**
  * 本地 npm registry：发布验收专用的「最小可安装 registry」（零 npm 依赖）。
  *
- * 背景：`@lull` scope 还没有发布权限，但公开链路
- *   npx @lull/create-extension@latest . --type game --json
+ * 背景：`@lull-ext` scope 还没有发布权限，但公开链路
+ *   npx @lull-ext/create-extension@latest . --type game --json
  * 必须被证明可用。本脚本把 `scripts/release-pack.mjs` 产出的 tarball 装进一个
  * 真实的 HTTP registry 协议里：
- * - `@lull/*` 的 metadata / tarball 由本地 manifest 提供（shasum + integrity 全部实算，
+ * - `@lull-ext/*` 的 metadata / tarball 由本地 manifest 提供（shasum + integrity 全部实算，
  *   与 npm publish 后 registry 返回的形状一致）；
  * - 其它包（vite / typescript / esbuild …）透明代理到上游 registry（默认
  *   registry.npmmirror.com），`dist.tarball` 原样透传，不下载、不改写。
@@ -22,8 +22,8 @@
  *
  * 端点
  *   GET /__health                        {ok:true, packages:<去重包数>}
- *   GET /@lull%2Fgame-sdk                npm packument（也接受 /@lull/game-sdk）
- *   GET /@lull/game-sdk/-/<file>.tgz     tarball 字节（仅 manifest 里登记的文件）
+ *   GET /@lull-ext%2Fgame-sdk                npm packument（也接受 /@lull-ext/game-sdk）
+ *   GET /@lull-ext/game-sdk/-/<file>.tgz     tarball 字节（仅 manifest 里登记的文件）
  *   GET /<其它路径>                       代理到 --proxy-registry（metadata 有短 TTL 缓存）
  *
  * 设计约束：单个坏请求不得让进程崩溃；`..` / 反斜杠 / 非法编码一律 4xx；
@@ -69,7 +69,7 @@ function normalizeBaseUrl(baseUrl) {
 // 纯函数（可单测，不碰 socket / 文件）
 // ---------------------------------------------------------------------------
 
-/** tarball 的 registry 相对路径：`@lull/game-sdk` + 文件名 → `/@lull/game-sdk/-/<file>.tgz`。 */
+/** tarball 的 registry 相对路径：`@lull-ext/game-sdk` + 文件名 → `/@lull-ext/game-sdk/-/<file>.tgz`。 */
 export function tarballPathFor(name, file) {
   return `/${name}/-/${file}`;
 }
@@ -183,7 +183,7 @@ function readCString(buffer, start, length) {
 /**
  * 从 npm pack 产物（gzip + tar）里读 `package/package.json`。
  *
- * registry 的 packument 必须带 `bin`（否则 `npx @lull/create-extension` 会报
+ * registry 的 packument 必须带 `bin`（否则 `npx @lull-ext/create-extension` 会报
  * "could not determine executable to run"）以及 dependencies/peerDependencies，
  * 这些字段只有 tarball 里的 package.json 最权威——因此直接从 tarball 读，
  * 不依赖仓库里 packages/ 的源文件。
@@ -266,20 +266,20 @@ export function parseRequestPath(pathname) {
   let name;
   let rest;
   if (segments[0].includes("/")) {
-    // /@lull%2Fgame-sdk  → 单段、解码后带斜杠
+    // /@lull-ext%2Fgame-sdk  → 单段、解码后带斜杠
     name = segments[0];
     rest = segments.slice(1);
     if (name.split("/").length !== 2) return { kind: "invalid", reason: "invalid scoped name" };
   } else if (segments.length >= 2 && !segments[1].startsWith("@")) {
-    // /@lull/game-sdk
+    // /@lull-ext/game-sdk
     name = `${segments[0]}/${segments[1]}`;
     rest = segments.slice(2);
   } else {
     return { kind: "invalid", reason: "incomplete scoped name" };
   }
 
-  // 非 @lull scope 一律代理上游（例如 @esbuild/win32-x64 的 metadata）。
-  if (!name.toLowerCase().startsWith("@lull/")) {
+  // 非 @lull-ext scope 一律代理上游（例如 @esbuild/win32-x64 的 metadata）。
+  if (!name.toLowerCase().startsWith("@lull-ext/")) {
     return { kind: "proxy" };
   }
   if (rest.length === 0) {
@@ -291,7 +291,7 @@ export function parseRequestPath(pathname) {
     }
     return { kind: "tarball", name, file: rest[1] };
   }
-  // @lull 的其它路径（错误 tarball 名、子路径）不代理，直接 404。
+  // @lull-ext 的其它路径（错误 tarball 名、子路径）不代理，直接 404。
   return { kind: "unknown", name };
 }
 
@@ -373,7 +373,7 @@ function acceptVariant(accept) {
 }
 
 /**
- * 代理一个非 @lull 请求到上游 registry；metadata 缓存短 TTL，避免每个工程 install 都回源。
+ * 代理一个非 @lull-ext 请求到上游 registry；metadata 缓存短 TTL，避免每个工程 install 都回源。
  * 失败（网络/超时）返回 502 JSON，而不是把异常抛给调用方。
  */
 async function proxyRequest(context, pathAndSearch, accept, entry) {
@@ -785,7 +785,7 @@ const HELP = `本地 npm registry（发布验通用，零依赖）
   --dir <dir>             release 目录（manifest.json + tarball），默认 artifacts/release
   --port <n>              监听端口，0 = 临时端口（默认 0）
   --port-file <file>      把 {"ok":true,"port":...,"registry":...} 写入该文件
-  --proxy-registry <url>  非 @lull 请求的上游 registry，默认 ${DEFAULT_PROXY_REGISTRY}
+  --proxy-registry <url>  非 @lull-ext 请求的上游 registry，默认 ${DEFAULT_PROXY_REGISTRY}
   --help                  显示本帮助
 
 启动成功后 stdout 输出一行 JSON（含实际端口），访问日志写 stderr。

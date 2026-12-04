@@ -7,8 +7,8 @@
  *
  * 流程：
  * 1. 校验 release manifest（10 个发布单元、摘要全部匹配）；
- * 2. 把 `@lull/create-extension` tarball 解到系统临时目录（仓库外），直接执行其 bin，
- *    不依赖全局安装/npx；生成工程时用 `--deps <release-dir>` 把 @lull/* 依赖指向本地 tarball；
+ * 2. 把 `@lull-ext/create-extension` tarball 解到系统临时目录（仓库外），直接执行其 bin，
+ *    不依赖全局安装/npx；生成工程时用 `--deps <release-dir>` 把 @lull-ext/* 依赖指向本地 tarball；
  * 3. 每个工程要求 creator 退出码 0、stdout JSON `ok:true, installed:true, verified:true`；
  * 4. 再独立跑一次 `npm run check`，要求退出码 0；
  * 5. （默认）在 widget 工程启动 `npm run dev -- --port <空闲端口>`，轮询
@@ -268,9 +268,9 @@ async function main(argv) {
       `总共 ${formatBytes(check.units.reduce((sum, unit) => sum + unit.bytes, 0))}）`,
   );
 
-  const creator = check.units.find((unit) => unit.name === "@lull/create-extension");
+  const creator = check.units.find((unit) => unit.name === "@lull-ext/create-extension");
   if (!creator) {
-    warn("manifest 中缺少 @lull/create-extension");
+    warn("manifest 中缺少 @lull-ext/create-extension");
     return 1;
   }
 
