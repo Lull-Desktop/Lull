@@ -101,6 +101,15 @@ Environment gate:
   package/mirror is not published yet: report it and stop — do not hand-write the scaffold.
   `ENOTFOUND` / `ETIMEDOUT` / proxy errors mean the registry is unreachable: report the
   configured registry (`npm config get registry`) and the network/proxy problem.
+- **Registry mirror first, then public npm.** `@lull-ext/*` is published only on
+  `https://registry.npmjs.org`. If `npm config get registry` points at a mirror (npmmirror,
+  Verdaccio, a corporate proxy) and `npm view` returns `E404`, retry once against the public
+  registry before declaring failure:
+  `npm view @lull-ext/create-extension version --registry https://registry.npmjs.org`.
+  Only a public-registry `E404` means the package is genuinely unpublished. When the mirror is
+  the obstacle, run the whole flow against npmjs — add `--registry=https://registry.npmjs.org`
+  to `npx` and export `npm_config_registry=https://registry.npmjs.org` for the creator's child
+  `npm install` (the `--registry` flag on `npx` is not inherited by that install).
 
 If the intended target does not exist yet, confirm its absolute path with the user, create the
 empty directory yourself, and run the creator inside it. The creator scaffolds **inside** the
@@ -139,7 +148,7 @@ proceed with an invalid id.
 | Widget id | `^[a-z][a-z0-9-]{1,31}$` — 2–32 chars, starts with a lowercase letter, only lowercase letters/digits/hyphens. Must equal the install directory name. |
 | Scene / game id | `^[a-z0-9][a-z0-9._-]{2,63}$` — 3–64 chars, starts with a lowercase letter or digit, only lowercase letters/digits/dots/underscores/hyphens. |
 | Scene slug | The last segment of the id split on `.` and `-`, sanitized to `^[a-z0-9-]+$`, falling back to `scene` (`demo.garden` -> `garden`). This is the single folder under `scenes/` (`scenes/<slug>/index.html`); the install digest covers **only** this folder, so do not nest the scene deeper or move assets out of it. |
-| Display name / package name | Display name = title-cased id segments (`demo.garden` -> "Demo Garden"). Package name = `lull-<type>-<first dot-segment of the id>` (`demo.garden` game -> `lull-game-demo`). |
+| Display name / package name | Display name = the id split on `.`, `-` and `_`, empty segments dropped, each segment's first character uppercased, joined with one space: `demo.garden` -> "Demo Garden", `lull-skill-e2e-067dfb38` -> "Lull Skill E2e 067dfb38" (digits stay, `e2e` -> `E2e`). Package name = `lull-<type>-<slug>`, where slug = the id up to its first `.` (the whole id when there is no dot), lowercased, characters outside `[a-z0-9-]` replaced by `-`, repeated/trailing `-` trimmed: `demo.garden` game -> `lull-game-demo`, `my-tool` widget -> `lull-widget-my-tool`. |
 
 If the directory name cannot produce a valid id (starts with a digit for a widget, contains
 characters outside the set above, is too short/long, etc.), propose a corrected id instead of
@@ -166,8 +175,11 @@ control characters, `"`, `\`, `<`, or `>`; the creator rejects those with `E_ARG
 `suggestedName`). Never pass
 `--no-install`, `--no-verify` (the normal flow must install and verify), or `--deps`
 (local pre-publish smoke only). In `--json` mode, **stdout is a single JSON object with no
-logs** and progress/child output goes to stderr (prefixed `[npm] `). Capture stdout and stderr
-separately.
+logs** and progress/child output goes to stderr. Capture stdout and stderr separately. Stderr is
+stage-prefixed: `[create] `, `[install] `, `[verify] ` for the creator's own phases and `[npm] `
+for the child npm output. On Windows the child's stderr may be in the console code page (GBK/936),
+so a UTF-8 reader can see mojibake — decide success from the exit code plus the stdout JSON, and
+quote stderr only as-is.
 
 - Give it a generous timeout (dependency installation can take several minutes). If the
   environment supports background jobs, run it as one job and wait for it; do not run two
@@ -256,7 +268,11 @@ Port handling:
   (`npm run dev`). If `node_modules` is missing, run `npm install` first.
 
 Leave the dev server running after handover so the user can look at the preview. Do not kill it
-until the user is done; report how to stop it.
+until the user is done; report how to stop it. In a headless/CI verification where nobody will
+watch the preview, record the dev-server PID (or job id) when starting it and stop the whole
+process tree after the HTTP checks — Windows `taskkill /PID <pid> /T /F`, Linux/macOS
+`kill -- -<pgid>` or the harness job cancel — then confirm the port is free. Never leave an
+orphan Vite process behind.
 
 ### 7. Report exactly this
 
@@ -273,7 +289,8 @@ Typecheck:         npm run typecheck
 Build:             npm run build
 Verify:            npm run check
 Package:           npm run pack  ->  artifacts/<id>-<version><suffix>
-Install in Lull:   Settings -> Extensions -> Install from file
+Install in Lull:   Settings -> Extensions -> Install from file   (widget / scene)
+                   Settings -> Games -> Install from file        (game)
 ```
 
 For `Package`, use the suffix of the confirmed type:
@@ -284,8 +301,11 @@ For `Package`, use the suffix of the confirmed type:
 | scene | `artifacts/<id>-<version>.zip` |
 | game | `artifacts/<id>-<version>.lull-game.zip` |
 
-Install the ZIP through **Lull Settings -> Extensions -> Install from file** (game packages are
-installed from the game section named in the generated `AGENTS.md`; the ZIP flow is the same).
+`npm run pack` counts one more file than `npm run check`: the ZIP adds `.lull-integrity.json`
+next to the `dist/` contents, so `files=N` from `check` and `files=N+1` from `pack` are the same
+package. Install the ZIP through **Lull Settings -> Extensions -> Install from file**; game
+packages are installed from **Settings -> Games -> Install from file** (the generated `AGENTS.md`
+names the exact section). Both use the same ZIP flow.
 Also state plainly: **the preview is a browser mock host** — it simulates the extension
 capabilities for this preview only. There is no real media engine, host filesystem, Tauri IPC,
 multi-monitor composition, or wallpaper rendering; those need a real Lull install. The mock
@@ -311,7 +331,7 @@ skill — that content lives in the project and in the packages.
 
 | Symptom | Check first |
 | --- | --- |
-| `npx` cannot find `@lull-ext/create-extension` | `npm view @lull-ext/create-extension version`; registry/proxy (`npm config get registry`). The package may not be published yet; report it, never scaffold by hand. |
+| `npx` cannot find `@lull-ext/create-extension` | `npm view @lull-ext/create-extension version`; registry/proxy (`npm config get registry`). If it is a mirror, retry against `--registry https://registry.npmjs.org` and export `npm_config_registry` for the child install; only a public-registry E404 means unpublished. Report it, never scaffold by hand. |
 | Creator says the directory is not empty | Did you redirect stdout/stderr into it, or is it a real existing project? If a manifest is present, hand over to `AGENTS.md`; otherwise pick a new empty directory. |
 | Creator fails during install | Keep the project, `cd` in, retry `npm install` (`E_INSTALL`), then `npm run check`. Report if it persists. |
 | Preview page 404 / blank | `node_modules` installed? dev server output? readiness endpoint (`/__lull__/ready`) first, then `/__lull__/preview`. |

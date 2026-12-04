@@ -409,6 +409,8 @@ CI 本身会由 GitHub 解析工作流；本地额外用仓库 pnpm store 里的
 | `node scripts/promote-latest.mjs --dry-run` | 8 个包 `latest` 仍指向 `0.0.0-stage`、2 个已是真实版本；待执行 `--interactive`（`dist-tag add` 同样是 2FA 写操作） |
 | `node scripts/promote-latest.mjs --interactive` | 8 个包 `latest` 全部提升到真实版本；复核 10/10 `dist-tags.latest === manifest.version`，10/10 `dist.integrity` 与 manifest 一致 |
 | `npx --yes @lull-ext/create-extension@latest . --type game\|scene\|widget --json`（真实公共 registry、仓库外） | 三类均 exit 0 / `ok:true installed:true verified:true`；独立 `npm run check` 全部 PASS；widget `/__lull__/ready` 200 且 `/__lull__/preview` 含「模拟宿主」；三类 `dist` 无 `__lull__`/`127.0.0.1:5173` |
+| 独立 Agent 按**已安装的** `SKILL.md` 走全流程（新会话等价验收） | 通过：预检 → 创建（`schemaVersion:1, ok:true, installed/verified:true`，20 s，依赖全部解析到 npmjs）→ `npm run check` PASS（game，files=9/31.4 KB）→ dev server 127.0.0.1:5173，`/__lull__/ready` 1.1 s 就绪（`kind=game`）、`/__lull__/preview` 200 含「模拟宿主」/`/__lull__/mock/` → `npm run pack` 产出 `*.lull-game.zip`（14.6 KB）→ `AGENTS.md` 足以交接；**失败阶段/错误码：无** |
+| 上述验收暴露的 8 处文档偏差 | 已回填 SKILL.md：镜像 registry 需切 npmjs 并给子进程 `npm_config_registry`、stderr 阶段前缀与 Windows GBK 解码、展示名/包名精确规则、game 安装路径（Settings -> Games）、headless 下停止 dev server、`check` 与 `pack` 文件数差 1 的原因 |
 | `node scripts/check-release-manifests.mjs` | exit 0（篡改 sha256 的副本 → exit 1，符合预期） |
 | `node scripts/release-smoke.mjs --no-preview` | exit 0，game/scene/widget 全部 PASS（见 §4 表） |
 | `node scripts/release-publish.mjs --dir artifacts/release --tag next` | exit 0，10 个单元均 `would-publish`（registry 上 @lull-ext/* 均为 E404） |
