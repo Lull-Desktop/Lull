@@ -238,7 +238,7 @@ npx --yes @lull-ext/create-extension@latest . --type game --json
 | 在已安装 Lull 中逐类安装 ZIP 验收 | ⛔ 需人工 GUI 验收 | 需在桌面端逐类安装并检查显示/交互；ZIP 已按宿主规则生成并通过 Rust 安装规则测试 |
 | 非空目录、断网、安装失败、端口占用、启动超时恢复路径 | ✅ | 非空目录/参数/已有工程错误码实测；registry 不可达 → `E_INSTALL` 保留工程；端口占用 → Vite 明确报错；安装/校验失败均给原目录恢复命令 |
 | 生产产物无 mock/开发 URL/主仓路径 | ✅ | 三类 dist grep 零命中 |
-| 从技能分发仓安装后在新 Agent 会话完成全流程 | ✅ 镜像已推送、公开安装已验、独立 Agent 全流程已跑通 | `Lull-Desktop/skills` 含 `skills/lull-ext-create/{SKILL.md,skill.json}` + `MIRROR.json`；`npx skills add … -g --agent claude-code -y` 装到用户级技能目录（文本与源一致）。独立 Agent 只按已安装 `SKILL.md` 完成：预检 → 创建（`ok/installed/verified`）→ `npm run check` PASS → `/__lull__/ready` 1.1 s 就绪、`/__lull__/preview` 200 含「模拟宿主」→ `npm run pack` 产出 `.lull-game.zip`；无 `E_*` 失败 |
+| 从技能分发仓安装后在新 Agent 会话完成全流程 | ✅ 镜像已推送、公开安装已验、三个独立 Agent 全流程已跑通 | `Lull-Desktop/skills` 含 `skills/lull-ext-create/{SKILL.md,skill.json}` + `MIRROR.json`；`npx skills add … -g --agent claude-code -y` 装到用户级技能目录（文本与源一致）。三个独立 Agent 只按已安装 `SKILL.md` 分别完成 game/scene/widget：创建 `ok/installed/verified`、`npm run check` PASS、`/__lull__/ready` 0.09–1.1 s 就绪、`/__lull__/preview` 200 含「模拟宿主」、`npm run pack` 产出对应后缀 ZIP；无 `E_*` 失败 |
 
 ## 7. 待确认的外部权限与上线顺序
 

@@ -101,11 +101,11 @@ Environment gate:
   package/mirror is not published yet: report it and stop — do not hand-write the scaffold.
   `ENOTFOUND` / `ETIMEDOUT` / proxy errors mean the registry is unreachable: report the
   configured registry (`npm config get registry`) and the network/proxy problem.
-- **Registry mirror first, then public npm.** `@lull-ext/*` is published only on
-  `https://registry.npmjs.org`. If `npm config get registry` points at a mirror (npmmirror,
-  Verdaccio, a corporate proxy) and `npm view` returns `E404`, retry once against the public
-  registry before declaring failure:
-  `npm view @lull-ext/create-extension version --registry https://registry.npmjs.org`.
+- **Registry mirror first, then public npm.** `@lull-ext/*` is published on
+  `https://registry.npmjs.org`; some mirrors/proxies already proxy it, so try the configured
+  registry first. If `npm config get registry` points at a mirror (npmmirror, Verdaccio, a
+  corporate proxy) and `npm view` returns `E404`, retry once against the public registry before
+  declaring failure: `npm view @lull-ext/create-extension version --registry https://registry.npmjs.org`.
   Only a public-registry `E404` means the package is genuinely unpublished. When the mirror is
   the obstacle, run the whole flow against npmjs — add `--registry=https://registry.npmjs.org`
   to `npx` and export `npm_config_registry=https://registry.npmjs.org` for the creator's child
@@ -134,7 +134,10 @@ Even if the user's prompt already names a type, **still confirm once**: echo the
 ("You asked for a widget — confirm this project is a widget with `@lull-ext/widget-sdk`?") and
 wait for the answer. If the user is unsure, explain the difference above; do not choose for
 them. If they describe a game that also needs a control panel, explain that the controller is
-part of the game package, not a separate widget project.
+part of the game package, not a separate widget project. Exception: when the type has already
+been confirmed explicitly in this conversation (including a confirmation supplied by the harness
+or by the user's instruction for a non-interactive run), treat that as the confirmation and do
+not ask again.
 
 ### 3. Derive the project name and extension id, and state the rule
 
@@ -145,7 +148,7 @@ proceed with an invalid id.
 
 | Value | Rule |
 | --- | --- |
-| Widget id | `^[a-z][a-z0-9-]{1,31}$` — 2–32 chars, starts with a lowercase letter, only lowercase letters/digits/hyphens. Must equal the install directory name. |
+| Widget id | `^[a-z][a-z0-9-]{1,31}$` — 2–32 chars, starts with a lowercase letter, only lowercase letters/digits/hyphens. Must equal the install directory name. | Check the directory basename length first: a long project name easily exceeds 32 chars, and the creator answers `E_ARGS` + `suggestedId` for that. |
 | Scene / game id | `^[a-z0-9][a-z0-9._-]{2,63}$` — 3–64 chars, starts with a lowercase letter or digit, only lowercase letters/digits/dots/underscores/hyphens. |
 | Scene slug | The last segment of the id split on `.` and `-`, sanitized to `^[a-z0-9-]+$`, falling back to `scene` (`demo.garden` -> `garden`). This is the single folder under `scenes/` (`scenes/<slug>/index.html`); the install digest covers **only** this folder, so do not nest the scene deeper or move assets out of it. |
 | Display name / package name | Display name = the id split on `.`, `-` and `_`, empty segments dropped, each segment's first character uppercased, joined with one space: `demo.garden` -> "Demo Garden", `lull-skill-e2e-067dfb38` -> "Lull Skill E2e 067dfb38" (digits stay, `e2e` -> `E2e`). Package name = `lull-<type>-<slug>`, where slug = the id up to its first `.` (the whole id when there is no dot), lowercased, characters outside `[a-z0-9-]` replaced by `-`, repeated/trailing `-` trimmed: `demo.garden` game -> `lull-game-demo`, `my-tool` widget -> `lull-widget-my-tool`. |
@@ -177,16 +180,22 @@ control characters, `"`, `\`, `<`, or `>`; the creator rejects those with `E_ARG
 (local pre-publish smoke only). In `--json` mode, **stdout is a single JSON object with no
 logs** and progress/child output goes to stderr. Capture stdout and stderr separately. Stderr is
 stage-prefixed: `[create] `, `[install] `, `[verify] ` for the creator's own phases and `[npm] `
-for the child npm output. On Windows the child's stderr may be in the console code page (GBK/936),
-so a UTF-8 reader can see mojibake — decide success from the exit code plus the stdout JSON, and
-quote stderr only as-is.
+for the child npm output. On some legacy Windows console setups the child's stderr can arrive in
+the console code page (GBK/936) and a UTF-8 reader sees mojibake; modern Node/npm emit UTF-8.
+Either way decide success from the exit code plus the stdout JSON, and quote stderr only as-is.
 
 - Give it a generous timeout (dependency installation can take several minutes). If the
   environment supports background jobs, run it as one job and wait for it; do not run two
   creators at once.
 - If the CLI unexpectedly asks a question, stop: that means a wrong/older CLI, not an
   invitation to type answers.
-- Record the exit code and the stderr tail; they are needed for the failure matrix.
+- Record the exit code and the stderr tail; they are needed for the failure matrix. On Windows
+  PowerShell 5.1 `Start-Process ... -PassThru` does not expose `ExitCode`: run the CLI through
+  `cmd /c "npx ... --json"` in a captured stream and read `$LASTEXITCODE`, or run it as a job and
+  inspect the job output.
+- Ignore these non-fatal stderr lines, they are environment noise, not install failures: npm 11
+  `allow-scripts ... not yet covered ... esbuild ... postinstall`, and
+  `npm warn Unknown project config ...` coming from the user's `.npmrc`.
 
 ### 5. Parse the result and report it
 
@@ -245,7 +254,9 @@ curl -fsS http://127.0.0.1:5173/__lull__/ready
 ```
 
 Retry about every 500 ms until the JSON has `ok: true` and a `kind` matching the chosen type
-(`preview` and `manifest` are also present). Then verify the preview page itself:
+(`preview` and `manifest` are also present). `manifest` is the raw package manifest, so the
+extension id lives at `manifest.id` for widget/game and at `manifest.scenes[0].id` for scene —
+do not assume a single uniform path. Then verify the preview page itself:
 
 ```bash
 curl -fsS http://127.0.0.1:5173/__lull__/preview
@@ -266,6 +277,10 @@ Port handling:
   readiness/preview URLs. Never silently fall back to a different port.
 - On timeout: show the captured dev-server log tail (last ~20–30 lines) and the retry command
   (`npm run dev`). If `node_modules` is missing, run `npm install` first.
+- In parallel-agent/CI runs, check the port **before** starting; if it is already taken, pick a
+  free port up front (`npm run dev -- --port <n>`) and use it in every URL instead of waiting
+  for the `strictPort` failure and retrying. Record the dev-server PID or job id when starting
+  so the exact process tree can be stopped later.
 
 Leave the dev server running after handover so the user can look at the preview. Do not kill it
 until the user is done; report how to stop it. In a headless/CI verification where nobody will
@@ -301,9 +316,13 @@ For `Package`, use the suffix of the confirmed type:
 | scene | `artifacts/<id>-<version>.zip` |
 | game | `artifacts/<id>-<version>.lull-game.zip` |
 
-`npm run pack` counts one more file than `npm run check`: the ZIP adds `.lull-integrity.json`
-next to the `dist/` contents, so `files=N` from `check` and `files=N+1` from `pack` are the same
-package. Install the ZIP through **Lull Settings -> Extensions -> Install from file**; game
+`npm run pack` reports one more file than `npm run check` for **widget and game**: the ZIP adds
+`.lull-integrity.json` next to the `dist/` contents, so `files=N` from `check` and `files=N+1`
+from `pack` are the same package. **Scene packages keep the digest inside `catalog.json` and have
+no `.lull-integrity.json`**, so there `check` and `pack` report the same count. Quote the tool
+output as-is: `check` prints `kind / summary files bytes id name version license entry`, and
+`pack` prints `kind / id / version / digest / files / output`.
+Install the ZIP through **Lull Settings -> Extensions -> Install from file**; game
 packages are installed from **Settings -> Games -> Install from file** (the generated `AGENTS.md`
 names the exact section). Both use the same ZIP flow.
 Also state plainly: **the preview is a browser mock host** — it simulates the extension
@@ -319,7 +338,9 @@ Read the generated `AGENTS.md` (and `README.md`) fully. Then tell the user:
   host rules, preview/verify workflow, and release checks.
 - SDK API documentation is installed with the project:
   `node_modules/@lull-ext/<type>-sdk/README.md` and the `.d.ts` files under
-  `node_modules/@lull-ext/<type>-sdk/dist/`. Read those instead of relying on this skill.
+  `node_modules/@lull-ext/<type>-sdk/dist/`. Read those instead of relying on this skill, and
+  check they exist before pointing the user at them (the `.d.ts` are authoritative; a README
+  written before the npm release may still say "not published yet").
 - The template already passes `npm run check`; keep that baseline green and do not hand-edit
   `dist/` or integrity files.
 - `npm run check` must exit 0 and `npm run pack` produces the ZIP before installing into Lull.
