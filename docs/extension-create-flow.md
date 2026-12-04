@@ -233,7 +233,7 @@ npx --yes @lull-ext/create-extension@latest . --type game --json
 | 每次确认且只生成一种类型清单 | ✅ | 生成工程只含本类型清单；测试覆盖 |
 | 不依赖主仓/全局缓存完成安装、预览、构建、打包 | ✅ 真实公共 registry | `npx --yes @lull-ext/create-extension@latest .` 在仓库外空目录创建 game/scene/widget 三类，均 `ok/installed/verified`、独立 `npm run check` PASS、widget 预览 `/__lull__/ready` 通过；依赖是 registry 精确版本 |
 | 三类预览真实 SDK 握手；游戏命令/提交/replica 闭环 | ✅ | 模拟宿主导入 47 项测试 + headless Chrome E2E（authority 提交、replica 快照、controller 命令） |
-| 修改 TS/CSS 后预览更新、重载重连 | ✅（Vite HMR；重载后 SDK 重新握手） | dev server + iframe 重载为 Vite/SDK 既有行为 |
+| 修改 TS/CSS 后预览更新、重载重连 | ✅ 实测 | dev server 运行中向 `authority/src/main.ts` 追加 `console.log(<tag>)`，同一模块 URL 重新取回即含该 tag（未重启 Vite）；重新请求 `/__lull__/preview` 仍 200 且含「模拟宿主」；源文件已恢复、端口已释放 |
 | 宿主规则校验清单/入口/能力/摘要/ZIP；多场景、越界、缺资源、篡改被拒 | ✅ JS + Rust 双侧 | 校验器单测覆盖拒绝分支；`cargo test --lib` digest 12/12、install 22/22（摘要、点文件、篡改、签名 ZIP、scene/game 安装） |
 | 在已安装 Lull 中逐类安装 ZIP 验收 | ⛔ 需人工 GUI 验收 | 需在桌面端逐类安装并检查显示/交互；ZIP 已按宿主规则生成并通过 Rust 安装规则测试 |
 | 非空目录、断网、安装失败、端口占用、启动超时恢复路径 | ✅ | 非空目录/参数/已有工程错误码实测；registry 不可达 → `E_INSTALL` 保留工程；端口占用 → Vite 明确报错；安装/校验失败均给原目录恢复命令 |
