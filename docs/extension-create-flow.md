@@ -1,6 +1,6 @@
 # 扩展开发工程与 Agent 创建流程：发布契约
 
-本文是「Lull 扩展开发工程与 Coding Agent 创建流程」的契约基线（P0/P1）。它固定三件事：
+本文是「Lull 扩展开发工程与 Coding Agent 创建流程」的契约基线（P0/P1）。面向使用者的操作步骤（装技能、提需求、开发、打包、安装验收）见 [用 `lull-ext-create` 技能创建扩展工程](extension-create-guide.md)；本文只讲工程契约。它固定三件事：
 
 1. **发布单元**：技能、创建 CLI、开发工具、SDK 各自的名称与职责边界。
 2. **版本事实源**：清单 schema、宿主 API、桥协议、SDK 版本互不合并，统一登记在 `extension-compat.json`。
