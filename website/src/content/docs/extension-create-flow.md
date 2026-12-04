@@ -26,15 +26,15 @@ source: docs/extension-create-flow.md
 | 层 | 发布单元 | 职责 |
 | --- | --- | --- |
 | 技能层 | `lull-ext-create` | 理解需求、强制确认一种类型、调用创建器、按错误码处理失败、探活预览、交接 `AGENTS.md` |
-| 创建层 | [`@lull/create-extension`](https://github.com/Lull-Desktop/Lull/tree/master/packages/create-extension) | 确定性生成 Vite + TypeScript 工程、安装依赖、跑工程自检、输出单个 JSON 结果 |
-| 工具与 SDK 层 | [`@lull/extension-tools`](https://github.com/Lull-Desktop/Lull/tree/master/packages/extension-tools) + `@lull/*-sdk` | Vite 插件与模拟宿主、产物校验、完整性摘要、打包；宿主通信与类型契约 |
+| 创建层 | [`@lull-ext/create-extension`](https://github.com/Lull-Desktop/Lull/tree/master/packages/create-extension) | 确定性生成 Vite + TypeScript 工程、安装依赖、跑工程自检、输出单个 JSON 结果 |
+| 工具与 SDK 层 | [`@lull-ext/extension-tools`](https://github.com/Lull-Desktop/Lull/tree/master/packages/extension-tools) + `@lull-ext/*-sdk` | Vite 插件与模拟宿主、产物校验、完整性摘要、打包；宿主通信与类型契约 |
 
 ## 1. 创建工程
 
 创建器是非交互的：`--json` 模式下 stdout 只有一个 JSON 对象，进度与子进程日志走 stderr。在空目录里执行：
 
 ```bash
-npx --yes @lull/create-extension@latest . --type game --json   # --type 取 game / scene / widget
+npx --yes @lull-ext/create-extension@latest . --type game --json   # --type 取 game / scene / widget
 ```
 
 `--type` 在 `--json` 模式下必填。**类型必须由用户确认**：即使需求里已经写明类型，技能也会把 game / scene / widget 三个选项展示出来并确认其中一个——三者的清单 schema、宿主能力与安装产物后缀完全不同。创建成功后 JSON 里的 `nextCommands` 是后续命令的权威来源，直接按它给出的 `command` / `args` / `cwd` 执行。
@@ -47,7 +47,7 @@ npx --yes @lull/create-extension@latest . --type game --json   # --type 取 game
 npm run dev
 ```
 
-Vite 插件 `@lull/extension-tools/vite` 从项目根清单自动识别类型，默认监听 `127.0.0.1:5173`（`strictPort`），并自动打开模拟宿主预览。脚本或代理探活时轮询两个端点：
+Vite 插件 `@lull-ext/extension-tools/vite` 从项目根清单自动识别类型，默认监听 `127.0.0.1:5173`（`strictPort`），并自动打开模拟宿主预览。脚本或代理探活时轮询两个端点：
 
 - `GET /__lull__/ready`：就绪 JSON，含 `ok`、`kind`、`preview`、`manifest`，最长等待约 30 秒；
 - `GET /__lull__/preview`：可视的“模拟宿主”页面，通过真实 SDK 协议握手（widget 的主题 / 尺寸 / KV，scene 的参数 / 帧，game 的 authority tick 与 controller 命令）。

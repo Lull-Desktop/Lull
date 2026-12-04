@@ -20,6 +20,57 @@
 它遵循 [Agent Skills 规范](https://agentskills.io/specification)（一个含 `SKILL.md` 的目录），
 所以任何支持该规范的代理都能加载；同一份目录也是 npm 包 `lull-extension-skill`（命令 `lull-ext`）。
 
+## 新建工程：两个技能与三层流程
+
+扩展开发现在分成两个技能：**新建工程**走 `lull-ext-create`，**已有工程内**的开发、校验与打包继续走本文的 `lull-extension`。两者都按 Agent Skills 规范分发、互不替代；完整契约见 [`docs/extension-create-flow.md`](extension-create-flow.md)，新建技能正文见 [`skills/lull-ext-create/SKILL.md`](../skills/lull-ext-create/SKILL.md)。
+
+| 技能 | 负责 | 何时使用 | 安装 |
+| --- | --- | --- | --- |
+| `lull-ext-create` | 确认类型、调用创建器、探活预览、交接工程说明 | 空目录里**新建** game / scene / widget 工程 | `npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g` |
+| `lull-extension`（本文） | 工程内开发、`validate`、摘要、打包、零构建模板 | 工程已存在，或在已有工程里改扩展、验产物 | `npx skills add Lull-Desktop/Lull --skill lull-extension -y` |
+
+新建流程固定三层，职责不重叠：
+
+| 层 | 发布单元 | 职责 |
+| --- | --- | --- |
+| 技能层 | `lull-ext-create`（`skills/lull-ext-create`） | 理解需求、**强制确认一种类型**、调用创建器、按错误码处理失败、探活预览、交接 `AGENTS.md` |
+| 创建层 | `@lull-ext/create-extension`（`packages/create-extension`） | 确定性生成 Vite + TypeScript 工程、安装依赖、跑工程自检、输出单个 JSON 结果 |
+| 工具与 SDK 层 | `@lull-ext/extension-tools` + `@lull-ext/*-sdk` | Vite 插件与模拟宿主、产物校验、完整性摘要、打包；宿主通信与类型契约 |
+
+创建器是非交互的：`--json` 模式下 stdout 只有一个 JSON 对象，进度与子进程日志走 stderr；失败会保留已生成的工程、返回 `error.code` 与可直接执行的 `recoverCommands`，不会删除目录重建。在空目录里直接调用：
+
+```bash
+npx --yes @lull-ext/create-extension@latest . --type game --json   # --type 取 game / scene / widget
+```
+
+**类型必须确认**：即使需求里已经写明类型，技能也会把 game / scene / widget 三个选项展示给用户并确认其中一个——三者的清单 schema、宿主能力与产物后缀完全不同，选错无法靠“重新生成”掩盖。创建完成后，后续开发以生成工程里的 `AGENTS.md` 和随依赖安装的 `node_modules/@lull-ext/<type>-sdk/` 文档为准，本文不再重复 SDK API。
+
+工程内命令由模板固定，不要绕过 `check` 直接打包：
+
+| 命令 | 行为 |
+| --- | --- |
+| `npm run dev` | Vite 开发服务器（默认 `127.0.0.1:5173`、`strictPort`），自动打开模拟宿主预览 |
+| `npm run typecheck` | `tsc --noEmit`，必须退出 0 |
+| `npm run build` | typecheck + `vite build`，产出 `dist/`，写入清单与完整性摘要 |
+| `npm run check` | `npm run build` + `lull-ext-tools check dist --strict`，发布前必须退出 0 |
+| `npm run pack` | `npm run check` + `lull-ext-tools pack dist --out artifacts`，生成可安装 ZIP |
+
+预览由 `@lull-ext/extension-tools/vite` 的 `lullExtension()` 插件注入，只存在于 dev server，不进入生产 `dist`：
+
+- `GET /__lull__/ready`：就绪探活 JSON，含 `ok`、`kind`、`preview`、`manifest`，供脚本与 Agent 判断开发服务器是否可用（最长轮询约 30 秒）；
+- `GET /__lull__/preview`：可视的“模拟宿主”页面，通过真实 SDK 协议握手（widget 的主题 / 尺寸 / KV，scene 的参数 / 帧，game 的 authority tick 与 controller 命令）；
+- 模拟宿主不是真机：没有媒体引擎、宿主文件系统、Tauri IPC、多屏合成与真实壁纸渲染，最终仍要安装进 Lull 验收。
+
+三类扩展的清单与安装产物（`npm run pack` 输出到 `artifacts/`）：
+
+| 类型 | 清单 | 安装产物 |
+| --- | --- | --- |
+| widget | `widget.json`（schemaVersion 2，hostApi 1） | `<id>-<version>.lull-widget.zip` |
+| scene | `catalog.json`（schemaVersion 1，恰好一个 scene，`compatibility.hostApi` 6） | `<id>-<version>.zip` |
+| game | `game.json`（schemaVersion 1，hostApi 1） | `<id>-<version>.lull-game.zip` |
+
+安装进 Lull：设置 → 扩展 → 从文件安装，选择 `artifacts/` 下的 ZIP；游戏包在设置的游戏分区安装。`check` 只是静态校验，透明窗口观感、多屏表现与长期占用仍需真机确认。
+
 ## 使用前提
 
 `lull-ext doctor` 会把下面这份清单打出来，并区分「必需」与「可选」：
@@ -118,6 +169,8 @@ node ./Skill/lull-extension/bin/lull-ext.mjs validate ./my-tool --json
 
 ## 相关
 
+- 新建工程流程契约：[扩展开发工程与 Agent 创建流程](extension-create-flow.md) · [`skills/lull-ext-create/SKILL.md`](../skills/lull-ext-create/SKILL.md)
 - 写工具窗口：[Widget SDK](widget-sdk.md) · [`Skill/lull-extension/SKILL.md`](../Skill/lull-extension/SKILL.md)
 - 写壁纸场景：[Scene SDK](scene-sdk.md)
+- 写桌面游戏：[Game SDK](game-sdk.md)
 - 扩展如何装进宿主：[使用指南](guides/user-guide.zh-CN.md)

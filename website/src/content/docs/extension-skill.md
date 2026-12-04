@@ -9,7 +9,7 @@ source: docs/extension-skill.md
 > 把「拉 SDK → 生成骨架 → 校验 → 打包」封装成一个可被 AI 代理加载的技能。
 > 不装技能也能用：命令与标准是同一套。
 
-> 新建工程请先看 [扩展开发流程：从新建工程到安装](../extension-create-flow/)：`lull-ext-create` 技能与 `@lull/create-extension` 创建器负责生成 Vite + TypeScript 工程、启动模拟宿主预览并完成安装前检查；本文的 `lull-extension` 技能继续负责已有工程内的开发、校验与打包。
+> 新建工程请先看 [扩展开发流程：从新建工程到安装](../extension-create-flow/)：`lull-ext-create` 技能与 `@lull-ext/create-extension` 创建器负责生成 Vite + TypeScript 工程、启动模拟宿主预览并完成安装前检查；本文的 `lull-extension` 技能继续负责已有工程内的开发、校验与打包。
 
 ## 这是什么
 
