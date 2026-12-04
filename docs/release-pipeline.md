@@ -360,7 +360,11 @@ node scripts/sync-skill-mirror.mjs --target <dir> --include-legacy  # 额外同�
 > ```bash
 > pnpm release:approve-staged --dry-run        # 列出待审批的 staged 包（按发布顺序）
 > pnpm release:approve-staged --otp 123456    # 用 TOTP 码逐个 approve，已完成的自动跳过
+> pnpm release:approve-staged --interactive   # 只有安全密钥时：在真实终端里逐个走网页认证
 > ```
+>
+> `--interactive` 要求 stdin 是 TTY；每个包由 npm 打印/打开 `auth/cli` 认证链接，安全密钥
+> 确认后自动继续下一个。非交互环境下链接会被 npm 打码，所以必须在你自己的终端窗口里跑。
 >
 > 没有 TOTP 时，在交互终端里直接跑 `npm stage approve <stage-id>`，浏览器会给安全密钥
 > 认证入口。

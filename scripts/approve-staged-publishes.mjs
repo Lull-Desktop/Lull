@@ -26,13 +26,14 @@ const HELP = `npm staged release 审批（2FA 补完步骤）
 
 用法
   node scripts/approve-staged-publishes.mjs [--otp <code>] [--registry <url>]
-                                            [--dry-run] [--json] [--help]
+                                            [--interactive] [--dry-run] [--json] [--help]
 
 选项
   --otp <code>         两步验证码：TOTP 6 位，或安全密钥 WebAuthn 挑战返回的一次性
                        数字令牌（16 位，只能用于一次 approve）。也可用 NPM_CONFIG_OTP。
-                       没有 TOTP 时：在交互终端直接跑 \`npm stage approve <stage-id>\`，
-                       浏览器会打开认证页让安全密钥确认。
+  --interactive        在真实终端（TTY）里逐个交给 npm 走网页认证：每个包会打印/打开
+                       auth/cli 链接（或提示输入 TOTP），安全密钥确认后自动继续下一个。
+                       只有安全密钥、没有 TOTP 时用这个方式。
   --registry <url>     npm registry，默认 https://registry.npmjs.org
   --dry-run            只列出待审批的 staged 包，不执行 approve
   --json               stdout 只输出单个 JSON 结果
@@ -76,7 +77,15 @@ function listStages(registryUrl) {
   return Array.isArray(parsed) ? parsed : [];
 }
 
-function approve(stage, otp, registryUrl) {
+function approve(stage, otp, registryUrl, interactive) {
+  if (interactive) {
+    // 交给 npm 自己走网页认证：终端里会打印/打开 auth/cli 链接，或提示输入 TOTP。
+    const result = runNpm(["stage", "approve", stage.id, "--registry", registryUrl]);
+    return {
+      ok: result.status === 0,
+      detail: result.status === 0 ? "" : "见上方 npm 输出（认证页或错误信息）",
+    };
+  }
   const result = runNpm(
     ["stage", "approve", stage.id, "--registry", registryUrl, "--otp", otp],
     { capture: true, env: { NPM_CONFIG_OTP: otp } },
@@ -94,6 +103,7 @@ function main(argv) {
     otp: "string",
     registry: "string",
     "dry-run": "boolean",
+    interactive: "boolean",
     json: "boolean",
     help: "boolean",
   });
@@ -111,10 +121,15 @@ function main(argv) {
   const out = (line) => (json ? process.stderr.write(`${line}\n`) : log(line));
   const registryUrl = args.registry ?? process.env.LULL_NPM_REGISTRY ?? DEFAULT_REGISTRY;
   const dryRun = Boolean(args["dry-run"]);
+  const interactive = Boolean(args.interactive);
   const otp = args.otp ?? process.env.NPM_CONFIG_OTP;
-  if (!dryRun && (otp === undefined || !/^\d{6,64}$/.test(String(otp)))) {
+  if (!dryRun && !interactive && (otp === undefined || !/^\d{6,64}$/.test(String(otp)))) {
     warn("缺少有效的 --otp（6–8 位 TOTP 码）或 NPM_CONFIG_OTP；先 --dry-run 查看待审批列表。");
     log(HELP);
+    return 2;
+  }
+  if (interactive && !process.stdin.isTTY) {
+    warn("--interactive 需要真实终端（TTY）：请在普通 PowerShell/终端窗口里运行本命令。");
     return 2;
   }
 
@@ -150,7 +165,7 @@ function main(argv) {
   const failed = [];
   for (const stage of ordered) {
     const label = `${stage.packageName}@${stage.version}`;
-    const result = approve(stage, String(otp), registryUrl);
+    const result = approve(stage, otp === undefined ? undefined : String(otp), registryUrl, interactive);
     if (result.ok) {
       approved.push({ ...stage, label });
       out(`  ✓ ${label} 已审批并发布`);
@@ -158,7 +173,7 @@ function main(argv) {
     }
     failed.push({ ...stage, label, detail: result.detail });
     warn(`  ✗ ${label} 审批失败：${result.detail}`);
-    if (/EOTP|one-time password|otp/i.test(result.detail)) {
+    if (!interactive && /EOTP|one-time password|otp/i.test(result.detail)) {
       warn("  验证码已失效：换一个新码重跑本命令，已审批成功的条目会自动跳过。");
       break;
     }
