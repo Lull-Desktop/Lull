@@ -1,5 +1,7 @@
+import { execFileSync } from "node:child_process";
 import {
   cpSync,
+  existsSync,
   mkdtempSync,
   readFileSync,
   rmSync,
@@ -8,7 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, beforeAll, describe, expect, test } from "vitest";
 
 import { CONTRACTS, detectKind, validatePackage } from "./index.js";
 
@@ -25,6 +27,37 @@ const clockFixture = join(
 );
 
 const temps: string[] = [];
+
+/**
+ * `examples/widgets/<name>/dist` 与 `examples/games/<name>/dist` 是 gitignore 的构建产物，
+ * 干净 checkout 和 CI 上并不存在。下面几个「真实示例」用例需要它们，缺失时按需构建一次，
+ * 让 `pnpm test` 在本地、全新 clone 和 CI 上都自洽（构建脚本只写 gitignore 的 dist 目录）。
+ */
+function ensureExampleBuilt(script: string, outputDir: string): void {
+  if (existsSync(outputDir)) return;
+  try {
+    execFileSync(process.execPath, [join(repoRoot, "scripts", script)], {
+      cwd: repoRoot,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+  } catch (error) {
+    const withStderr = error as { stderr?: unknown; stdout?: unknown };
+    const detail =
+      `${withStderr.stdout ?? ""}${withStderr.stderr ?? ""}`.trim();
+    throw new Error(
+      `构建示例产物失败（node scripts/${script}），无法校验真实示例：\n${
+        detail === "" ? String(error) : detail
+      }`,
+    );
+  }
+}
+
+beforeAll(() => {
+  ensureExampleBuilt("build-widget-examples.mjs", widgetDist);
+  ensureExampleBuilt("build-game-examples.mjs", gameDist);
+}, 300_000);
+
 function tempDir(): string {
   const dir = mkdtempSync(join(tmpdir(), "lull-validate-"));
   temps.push(dir);
