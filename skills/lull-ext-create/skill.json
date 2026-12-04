@@ -34,6 +34,8 @@
   },
   "install": {
     "skills-cli": "npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g",
+    "skills-cli-agent": "npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g --agent claude-code -y",
+    "skills-cli-all-agents": "npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g --agent '*' -y",
     "skills-cli-project": "npx skills@latest add Lull-Desktop/skills --skill lull-ext-create",
     "manual": "cp -r skills/lull-ext-create .agents/skills/lull-ext-create",
     "manual-user": "cp -r skills/lull-ext-create ~/.claude/skills/lull-ext-create",

@@ -26,7 +26,7 @@
 
 | 技能 | 负责 | 何时使用 | 安装 |
 | --- | --- | --- | --- |
-| `lull-ext-create` | 确认类型、调用创建器、探活预览、交接工程说明 | 空目录里**新建** game / scene / widget 工程 | `npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g` |
+| `lull-ext-create` | 确认类型、调用创建器、探活预览、交接工程说明 | 空目录里**新建** game / scene / widget 工程 | `npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g`（非交互环境加 `--agent claude-code -y`） |
 | `lull-extension`（本文） | 工程内开发、`validate`、摘要、打包、零构建模板 | 工程已存在，或在已有工程里改扩展、验产物 | `npx skills add Lull-Desktop/Lull --skill lull-extension -y` |
 
 新建流程固定三层，职责不重叠：

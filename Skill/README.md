@@ -30,14 +30,18 @@ skills/
 `lull-ext-create` is the entry point when the user wants to start an extension **from an empty directory**. It is deliberately thin: it confirms exactly one type (game / scene / widget), invokes the non-interactive creator CLI, parses the single JSON result, starts the Vite dev server with the mock host, verifies readiness, and hands over to the generated project — it does not duplicate the scaffold or the SDK API reference. The generated project (Vite + TypeScript) owns everything after creation: `AGENTS.md`, `npm run dev` / `typecheck` / `build` / `check` / `pack`, and the installed SDK docs under `node_modules/@lull-ext/<type>-sdk/`.
 
 ```bash
-# install the creation skill (user level; the skills mirror repo may still be pending publication)
+# install the creation skill (user level)
 npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g
+
+# non-interactive / agent or CI: name the agents, otherwise -g prompts and aborts
+npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g --agent claude-code -y
+npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g --agent '*' -y
 
 # or run the creator CLI directly in an empty directory
 npx --yes @lull-ext/create-extension@latest . --type game --json   # swap game for scene / widget
 ```
 
-Until the mirror repo is published, copy `skills/lull-ext-create` into the agent's skill directory by hand (`.agents/skills/` for Cursor/Codex, `.claude/skills/` for Claude Code); the spec only requires a directory containing `SKILL.md`. The creator requires Node >= 22.12 and npm/npx, installs dependencies from the registry, and refuses a non-empty directory — it never deletes an existing project.
+The mirror repo is published (`Lull-Desktop/skills`). If the `skills` CLI is unavailable, copy `skills/lull-ext-create` into the agent's skill directory by hand (`.agents/skills/` for Cursor/Codex, `.claude/skills/` for Claude Code); the spec only requires a directory containing `SKILL.md`. The creator requires Node >= 22.12 and npm/npx, installs dependencies from the registry, and refuses a non-empty directory — it never deletes an existing project.
 
 ## In-place development: `lull-extension` (maintained)
 

@@ -320,10 +320,19 @@ skill — that content lives in the project and in the packages.
 
 ## Installing this skill
 
-Primary install (the mirrors repository may still be pending publication):
+The skill is published in the mirror repository `Lull-Desktop/skills`:
 
 ```bash
 npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g
+```
+
+In a non-interactive environment (an agent session or CI, where stdin is not a TTY) `-g` asks
+which agents to install to and aborts. Pass the agents explicitly and confirm:
+
+```bash
+npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g --agent claude-code -y
+# every detected agent:
+npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g --agent '*' -y
 ```
 
 - `--skill lull-ext-create` selects **only this skill** from the repository. Without it the
@@ -336,7 +345,7 @@ npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g
   does not install the creator CLI, npm dependencies, or the Lull app; at run time the skill
   invokes the creator through `npx`.
 
-Until the mirror is published, copy the directory by hand — equivalent, because the spec only
+If the `skills` CLI is unavailable, copy the directory by hand — equivalent, because the spec only
 requires a directory containing `SKILL.md` in a location the agent scans:
 
 ```bash

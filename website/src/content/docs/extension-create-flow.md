@@ -14,7 +14,7 @@ source: docs/extension-create-flow.md
 
 | 技能 | 负责 | 何时使用 | 安装 |
 | --- | --- | --- | --- |
-| `lull-ext-create` | 确认类型、调用创建器、启动预览、交接工程说明 | 空目录里**新建** game / scene / widget 工程 | `npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g` |
+| `lull-ext-create` | 确认类型、调用创建器、启动预览、交接工程说明 | 空目录里**新建** game / scene / widget 工程 | `npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g`（非交互环境加 `--agent claude-code -y`） |
 | `lull-extension` | SDK 构建、工程内开发、`validate`、摘要、打包、零构建模板 | 工程已存在，或在已有工程里改扩展、验产物 | `npx skills add Lull-Desktop/Lull --skill lull-extension -y` |
 
 两个技能都遵循 [Agent Skills 规范](https://agentskills.io/specification)：安装只是把含 `SKILL.md` 的目录放进代理的技能目录，创建器与 SDK 由 `npx` / npm 在运行时获取。技能正文见 [`skills/lull-ext-create/SKILL.md`](https://github.com/Lull-Desktop/Lull/blob/master/skills/lull-ext-create/SKILL.md) 与 [`Skill/lull-extension/SKILL.md`](https://github.com/Lull-Desktop/Lull/blob/master/Skill/lull-extension/SKILL.md)。

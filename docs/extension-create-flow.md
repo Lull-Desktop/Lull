@@ -206,7 +206,7 @@ npx --yes @lull-ext/create-extension@latest . --type game --json
 - 调用上面的非交互创建命令，按 `error.code` 处理失败（不删目录、保留工程、原目录重试）；
 - 后台 `npm run dev`，轮询 `/__lull__/ready`（最长 30s）并验证 `/__lull__/preview`，端口占用时给明确处理；
 - 报告目录/类型/ID/预览 URL/停止重启/构建打包命令，读取工程 `AGENTS.md` 交接后续开发；
-- 安装方式：`npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g`（镜像仓未发布前可手工复制到 agent 技能目录）。
+- 安装方式：`npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g`（用户级）；在非交互环境（Agent/CI）里 `-g` 会询问装到哪些 agent 而中止，需显式指定并确认：`... -g --agent claude-code -y`（全部 agent 用 `--agent '*'`）。
 
 **端到端验收（本轮实测）**：仓库外空目录 `my-widget` / `my-scene` / `my-game` 分别用 `--deps artifacts/sdk` 创建，均 `ok:true, installed:true, verified:true`；独立重跑 `npm run check` 三类全部 PASS；错误路径（缺 `--type` 退出 2 + `E_ARGS`、非空目录 `E_DIR_NOT_EMPTY`、非法 id `suggestedId`、已有工程 `E_EXISTS`）符合契约；生成的 widget 工程 `npm run dev` 后 `/__lull__/ready` 返回正确类型与清单、`/__lull__/preview` 200 且含“模拟宿主”。
 
