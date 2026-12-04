@@ -1,0 +1,65 @@
+{
+  "name": "@lull/create-extension",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Lull 扩展创建器：从 widget / scene / game 模板生成 Vite + TypeScript 工程、安装依赖并校验。",
+  "keywords": [
+    "lull",
+    "create-extension",
+    "extension",
+    "widget",
+    "scene",
+    "game",
+    "vite",
+    "typescript",
+    "cli"
+  ],
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "create-lull-extension": "./bin/create-extension.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.check.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "npm run clean && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.5",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lull-Desktop/Lull.git",
+    "directory": "packages/create-extension"
+  },
+  "homepage": "https://github.com/Lull-Desktop/Lull/tree/dev/packages/create-extension#readme",
+  "bugs": {
+    "url": "https://github.com/Lull-Desktop/Lull/issues"
+  }
+}

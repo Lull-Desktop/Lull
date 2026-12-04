@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__EXT_NAME__ · 花园控制台</title>
+    <style>
+      :root {
+        font-family: "Segoe UI", "Noto Sans SC", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 12px;
+        background: #f6f3ec;
+        color: #2b2a26;
+        font-size: 13px;
+      }
+      h1 {
+        margin: 0 0 2px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .hint {
+        margin: 0 0 12px;
+        color: #8a8578;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+      .card {
+        margin-bottom: 10px;
+        padding: 8px 10px;
+        border: 1px solid #ddd5c6;
+        border-radius: 10px;
+        background: #fffdf8;
+      }
+      .card .label {
+        color: #8a8578;
+        font-size: 10px;
+      }
+      .card .value {
+        margin-top: 2px;
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      button {
+        flex: 1;
+        padding: 9px 10px;
+        border: 1px solid #c9bfa8;
+        border-radius: 9px;
+        background: #f2ecdd;
+        color: #2b2a26;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled) {
+        background: #eae2cf;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      #status {
+        min-height: 16px;
+        margin: 0 0 6px;
+        color: #4f6b58;
+        font-size: 11px;
+      }
+      #result {
+        min-height: 16px;
+        margin: 0;
+        color: #6c685d;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>花园控制台</h1>
+    <p class="hint">控制器随游戏包分发，只能通过宿主桥读取快照、发送命令。</p>
+    <div class="card">
+      <div class="label">游戏修订</div>
+      <div class="value" id="revision" aria-live="polite">—</div>
+    </div>
+    <div class="actions">
+      <button type="button" id="seed" disabled>种一株</button>
+      <button type="button" id="water" disabled>浇水</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">正在连接游戏…</p>
+    <p id="result" aria-live="polite"></p>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

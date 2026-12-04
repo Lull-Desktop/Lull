@@ -36,11 +36,14 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "check": "tsc -p tsconfig.check.json"
+    "check": "tsc -p tsconfig.check.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "npm run clean && npm run build"
   },
   "peerDependencies": {
     "@tauri-apps/api": ">=2",
@@ -67,5 +70,14 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lull-Desktop/Lull.git",
+    "directory": "packages/media-sdk"
+  },
+  "homepage": "https://github.com/Lull-Desktop/Lull/tree/dev/packages/media-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/Lull-Desktop/Lull/issues"
   }
 }

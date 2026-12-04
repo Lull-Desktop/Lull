@@ -1,0 +1,121 @@
+# @lull/* npm 包发布流水线（仅手动触发）。
+#
+# 为什么是 workflow_dispatch：npm 发布不可撤销（同一版本一旦发布，内容就不能覆盖），
+# 必须由人确认「版本、渠道、内容摘要」后再执行。默认 dry_run=true，只打印计划。
+#
+# 渠道（npm dist-tag）：
+#   - next：预发布/验收渠道（默认）；
+#   - latest：正式渠道。next 验证通过后用 `npm dist-tag add <pkg>@<version> latest`
+#     提升，或直接以 latest 发布（见 docs/release-pipeline.md）。
+#
+# 需要的仓库 secret：
+#   NPM_TOKEN —— @lull scope 的 npm Automation token（发布权限）。
+# 不需要 GITHUB_TOKEN 写权限：本工作流只上传 artifact。
+#
+# 发布脚本自身的安全策略（scripts/release-publish.mjs）：
+#   - 顺序固定 SDK → @lull/extension-tools → @lull/create-extension；
+#   - registry 已有同版本且 integrity 相同 → SKIP；不同 → 失败，绝不覆盖；
+#   - dry-run 不需要凭据；--apply 前会检查 npm 登录态并在失败时给出处理说明。
+
+name: Packages release
+
+permissions:
+  contents: read
+
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "npm dist-tag 渠道"
+        type: choice
+        options:
+          - next
+          - latest
+        default: next
+      dry_run:
+        description: "只打印发布计划（不写 registry）"
+        type: boolean
+        default: true
+      release_dir:
+        description: "release 目录（manifest.json + tarball）"
+        type: string
+        default: artifacts/release
+
+# 同一时间只允许一条发布流水线；不取消进行中的任务（已发布的包不能回滚）。
+concurrency:
+  group: packages-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build, smoke and publish @lull packages
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v5
+
+      - name: Set up pnpm package manager
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js (npm registry auth)
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+          # 生成引用 NODE_AUTH_TOKEN 的 .npmrc，后面的 publish 步骤才有凭据。
+          registry-url: "https://registry.npmjs.org"
+
+      - name: Install dependencies from lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify compatibility matrix
+        run: pnpm compat:check
+
+      - name: Build once and pack release tarballs
+        run: node scripts/release-pack.mjs --out "${{ inputs.release_dir }}"
+
+      - name: Verify release manifest
+        run: node scripts/check-release-manifests.mjs --dir "${{ inputs.release_dir }}"
+
+      - name: Isolated smoke (three templates)
+        # 发布前最后一道门槛：真实 tarball 能在仓库外创建三类工程并通过独立 check。
+        run: node scripts/release-smoke.mjs --dir "${{ inputs.release_dir }}" --no-preview
+
+      - name: Point npm at the public registry
+        # setup-node 的 registry-url 已经写了 registry；这里显式再设一次，
+        # 避免 runner 上任何全局 .npmrc 把发布打到镜像源。
+        run: npm config set registry https://registry.npmjs.org
+
+      - name: Upload release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: lull-packages-${{ github.run_id }}-${{ inputs.channel }}
+          path: ${{ inputs.release_dir }}/*
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Publish packages
+        # dry_run 默认 true：只打印计划与精确 npm publish 命令，不写 registry。
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          CHANNEL: ${{ inputs.channel }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          RELEASE_DIR: ${{ inputs.release_dir }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          args=(--dir "$RELEASE_DIR" --tag "$CHANNEL" --json)
+          if [ "$DRY_RUN" = "true" ]; then
+            args+=(--dry-run)
+            echo "::notice::dry_run=true：只打印发布计划，不会写 npm registry"
+          else
+            args+=(--apply)
+            echo "::notice::dry_run=false：将向 registry.npmjs.org 发布 @lull/*（tag=$CHANNEL）"
+          fi
+
+          # 脚本自己会输出 JSON 计划；退出码 1 表示冲突/失败，交给 Actions 标红。
+          node scripts/release-publish.mjs "${args[@]}"

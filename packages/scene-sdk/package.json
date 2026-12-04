@@ -28,12 +28,14 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "check": "tsc -p tsconfig.check.json",
-    "prepublishOnly": "tsc -p tsconfig.json"
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "npm run clean && npm run build"
   },
   "devDependencies": {
     "typescript": "~5.9.3",
@@ -44,5 +46,14 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lull-Desktop/Lull.git",
+    "directory": "packages/scene-sdk"
+  },
+  "homepage": "https://github.com/Lull-Desktop/Lull/tree/dev/packages/scene-sdk#readme",
+  "bugs": {
+    "url": "https://github.com/Lull-Desktop/Lull/issues"
   }
 }

@@ -9,6 +9,8 @@ source: docs/extension-skill.md
 > 把「拉 SDK → 生成骨架 → 校验 → 打包」封装成一个可被 AI 代理加载的技能。
 > 不装技能也能用：命令与标准是同一套。
 
+> 新建工程请先看 [扩展开发流程：从新建工程到安装](../extension-create-flow/)：`lull-ext-create` 技能与 `@lull/create-extension` 创建器负责生成 Vite + TypeScript 工程、启动模拟宿主预览并完成安装前检查；本文的 `lull-extension` 技能继续负责已有工程内的开发、校验与打包。
+
 ## 这是什么
 
 扩展开发有一整套硬性标准——清单字段、能力白名单、iframe 沙箱约束、内容包摘要算法。
@@ -125,6 +127,7 @@ node ./Skill/lull-extension/bin/lull-ext.mjs validate ./my-tool --json
 
 ## 相关
 
+- 新建工程与开发流程：[扩展开发流程：从新建工程到安装](../extension-create-flow/)
 - 写工具窗口：[Widget SDK](../widget-sdk/)
 - 写壁纸场景：[Scene SDK](../scene-sdk/)
 - 扩展如何装进宿主：[扩展中心设计稿](https://github.com/Lull-Desktop/Lull/blob/master/docs/extension-center.md)

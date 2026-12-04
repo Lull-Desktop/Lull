@@ -1,5 +1,11 @@
 # pnpm 11 的依赖构建白名单。
 # esbuild / sharp 需要在本机编译或下载平台二进制；其余依赖保持默认禁用脚本。
+
+# SDK 发布单元各自独立版本、独立发布；纳入工作区是为了让
+# pnpm install / pnpm -r build 与 tarball 消费测试复用同一次依赖解析。
+packages:
+  - "packages/*"
+
 allowBuilds:
   esbuild: true
   sharp: true

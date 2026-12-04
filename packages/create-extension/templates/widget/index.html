@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__EXT_NAME__</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main id="app" class="app" data-state="booting">
+      <section id="card" class="card" aria-labelledby="app-title" hidden>
+        <header class="head">
+          <h1 id="app-title">__EXT_NAME__</h1>
+          <p id="status" class="status" role="status" aria-live="polite">
+            正在连接…
+          </p>
+        </header>
+
+        <div class="counter">
+          <p id="counter-label" class="counter-label">点击次数</p>
+          <output
+            id="count"
+            class="count"
+            for="inc reset"
+            aria-labelledby="counter-label"
+            >0</output
+          >
+        </div>
+
+        <div class="actions">
+          <button
+            id="inc"
+            class="btn btn-primary"
+            type="button"
+            aria-label="计数加一"
+            aria-keyshortcuts="+"
+          >
+            +1
+          </button>
+          <button
+            id="reset"
+            class="btn"
+            type="button"
+            aria-label="重置计数并清除宿主状态"
+            aria-keyshortcuts="R"
+          >
+            重置
+          </button>
+        </div>
+
+        <dl class="meta">
+          <div>
+            <dt>视口</dt>
+            <dd id="meta-viewport">—</dd>
+          </div>
+          <div>
+            <dt>窗口</dt>
+            <dd id="meta-visibility">—</dd>
+          </div>
+          <div>
+            <dt>语言</dt>
+            <dd id="meta-locale">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section
+        id="fallback"
+        class="card fallback"
+        aria-labelledby="fallback-title"
+        hidden
+      >
+        <h1 id="fallback-title">未在宿主中运行</h1>
+        <p id="fallback-detail">
+          当前页面不在 Lull 宿主 iframe 中。安装扩展 ZIP 后从 Lull 的工具窗口打开；开发时运行
+          <code>npm run dev</code> 打开预览页。
+        </p>
+      </section>
+
+      <p id="pending" class="pending" role="status">正在连接 Lull 宿主…</p>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

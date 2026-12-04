@@ -1,0 +1,118 @@
+# 扩展工具链（SDK + extension-tools + create-extension）的跨平台发布前验证。
+#
+# 两层：
+#   1. toolchain（ubuntu）：compat 矩阵、三类发布包构建、单元测试、release-pack + smoke；
+#   2. pack-and-smoke（Linux/macOS/Windows 矩阵）：真实 tarball 的仓库外消费验证
+#      （sdk-packages all）以及 release-pack 的跨平台构建/摘要/隔离 smoke。
+#
+# 为什么必须跨三个 OS：`npm pack` 的产物内容（换行、文件权限、路径分隔符）、
+# `npm install file:` 解析和 tarball 解包在三个平台都有差异；发布前必须在三个平台
+# 都产出同一套摘要校验通过的结果，否则只会在用户机器上炸。
+#
+# 分支过滤与 frontend-test.yml 保持同一套惯例：push 到默认分支 + 所有 PR；
+# 纯 Rust / README 改动不触发。
+
+name: Extension toolchain
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+    paths-ignore:
+      - "src-tauri/**"
+      - "README.md"
+
+jobs:
+  toolchain:
+    name: Toolchain tests & release smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v5
+
+      - name: Set up pnpm package manager
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - name: Install dependencies from lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify compatibility matrix
+        # extension-compat.json 与源码常量、各包版本必须一致；发版前先过这一关。
+        run: pnpm compat:check
+
+      - name: Build SDK + toolchain packages
+        # 三个发布组各构建一次：8 个 SDK、@lull/extension-tools、@lull/create-extension。
+        run: |
+          node scripts/sdk-packages.mjs build
+          pnpm --filter @lull/extension-tools build
+          pnpm --filter @lull/create-extension build
+
+      - name: Unit tests for toolchain packages
+        run: npx vitest run packages/extension-tools packages/create-extension
+
+      - name: Pack release tarballs (build once, digest manifest)
+        run: node scripts/release-pack.mjs
+
+      - name: Verify release manifest (sha256 / integrity / versions / order)
+        run: node scripts/check-release-manifests.mjs
+
+      - name: Isolated smoke (three templates, no dev preview)
+        # 慢的是每个工程内部的 npm install；预览探活留给本地/发布流水线手动验证。
+        run: node scripts/release-smoke.mjs --no-preview
+
+  pack-and-smoke:
+    name: Pack & smoke (${{ matrix.os }})
+    needs: toolchain
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - macos-latest
+          - windows-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v5
+
+      - name: Set up pnpm package manager
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          cache: "pnpm"
+
+      - name: Install dependencies from lockfile
+        run: pnpm install --frozen-lockfile
+
+      - name: Build, pack and verify SDK tarballs outside the repo
+        # 现有 SDK 验证入口：仓库外 npm install tarball + Node/tsc 消费检查，
+        # 在三个平台上都必须通过（Windows 上 .cmd/路径大小写问题最容易暴露）。
+        run: node scripts/sdk-packages.mjs all
+
+      - name: Pack release tarballs
+        run: node scripts/release-pack.mjs
+
+      - name: Verify release manifest
+        run: node scripts/check-release-manifests.mjs
+
+      - name: Isolated smoke (three templates)
+        # Windows/macOS 上预览探活偶发端口/浏览器打开问题，CI 统一跳过 dev server。
+        run: node scripts/release-smoke.mjs --no-preview

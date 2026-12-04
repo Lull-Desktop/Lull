@@ -1,0 +1,75 @@
+{
+  "name": "@lull/extension-tools",
+  "version": "0.1.0",
+  "description": "Lull 扩展开发工具：Vite 插件、模拟宿主预览、产物校验、完整性摘要与可安装 ZIP 打包。",
+  "keywords": [
+    "lull",
+    "extension",
+    "widget",
+    "scene",
+    "game",
+    "vite",
+    "tooling",
+    "typescript"
+  ],
+  "type": "module",
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./vite": {
+      "types": "./dist/vite.d.ts",
+      "default": "./dist/vite.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "lull-ext-tools": "./bin/lull-ext-tools.mjs"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc -p tsconfig.check.json",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "prepack": "npm run clean && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vitest": "^4.1.0"
+  },
+  "peerDependencies": {
+    "vite": ">=7"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lull-Desktop/Lull.git",
+    "directory": "packages/extension-tools"
+  },
+  "homepage": "https://github.com/Lull-Desktop/Lull/tree/dev/packages/extension-tools#readme",
+  "bugs": {
+    "url": "https://github.com/Lull-Desktop/Lull/issues"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "type": "game",
+  "id": "__EXT_ID__",
+  "name": "__EXT_NAME__",
+  "version": "__EXT_VERSION__",
+  "description": "演示花园：host-tick 推进的桌面生态游戏模板，包含 authority、replica 与包内控制器。",
+  "author": "Lull",
+  "license": "MIT",
+  "hostApi": 1,
+  "entry": {
+    "authority": "authority/index.html",
+    "replica": "replica/index.html"
+  },
+  "engine": {
+    "id": "vanilla-ts",
+    "version": "__EXT_VERSION__",
+    "renderMode": "canvas2d"
+  },
+  "runtime": {
+    "authority": "host-tick",
+    "tickMs": 1000,
+    "replicas": true,
+    "maxReplicas": 1,
+    "commit": { "flushMs": 1000 }
+  },
+  "display": {
+    "policy": "shared",
+    "modes": ["mirror", "span"]
+  },
+  "capabilities": [
+    "game.state.read",
+    "game.state.write",
+    "game.command.receive",
+    "game.event.publish",
+    "game.event.read",
+    "game.render.publish"
+  ],
+  "commands": {
+    "seed.plant": { "description": "种下一株植物" },
+    "water.plant": { "description": "给花园浇水" }
+  },
+  "events": {
+    "forest.changed": { "description": "花园状态发生变化" }
+  },
+  "state": {
+    "schemaVersion": 1,
+    "maxSizeBytes": 65536
+  },
+  "controllers": [
+    {
+      "id": "panel",
+      "label": "花园控制台",
+      "entry": "controllers/panel/index.html",
+      "commands": ["seed.plant", "water.plant"],
+      "window": { "width": 360, "height": 420 }
+    }
+  ],
+  "network": []
+}

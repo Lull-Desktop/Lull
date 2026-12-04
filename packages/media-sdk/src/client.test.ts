@@ -1,11 +1,11 @@
 import { describe, expect, test } from "vitest";
 
-import { createMediaClient } from "./client";
-import { LullMediaError } from "./errors";
-import { MEDIA_PROTOCOL } from "./protocol";
-import { DEFAULT_SMART_SHUFFLE_CONFIG } from "./smart-shuffle";
-import { createMemoryTransport } from "./testing";
-import type { Page, TrackSummary } from "./types";
+import { createMediaClient } from "./client.js";
+import { LullMediaError } from "./errors.js";
+import { MEDIA_PROTOCOL } from "./protocol.js";
+import { DEFAULT_SMART_SHUFFLE_CONFIG } from "./smart-shuffle.js";
+import { createMemoryTransport } from "./testing.js";
+import type { Page, TrackSummary } from "./types.js";
 
 const track: TrackSummary = {
   id: "trk_1",

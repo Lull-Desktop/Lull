@@ -2,7 +2,7 @@
  * Media API v1 线上协议。与 Rust `media/api/protocol.rs` 对齐。
  */
 
-import type { MediaErrorBody } from "./types";
+import type { MediaErrorBody } from "./types.js";
 
 export const MEDIA_PROTOCOL = 1 as const;
 

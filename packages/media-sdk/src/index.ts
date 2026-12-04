@@ -2,8 +2,8 @@ export {
   type CreateMediaClientOptions,
   createMediaClient,
   type LullMediaClient,
-} from "./client";
-export { isLullMediaError, LullMediaError } from "./errors";
+} from "./client.js";
+export { isLullMediaError, LullMediaError } from "./errors.js";
 export {
   MEDIA_PROTOCOL,
   type MediaEvent,
@@ -11,10 +11,10 @@ export {
   type MediaNamespace,
   type MediaRequest,
   type MediaResponse,
-} from "./protocol";
-export { DEFAULT_SMART_SHUFFLE_CONFIG } from "./smart-shuffle";
-export { createTauriTransport, isTauriRuntime } from "./tauri";
-export type { MediaTransport } from "./transport";
+} from "./protocol.js";
+export { DEFAULT_SMART_SHUFFLE_CONFIG } from "./smart-shuffle.js";
+export { createTauriTransport, isTauriRuntime } from "./tauri.js";
+export type { MediaTransport } from "./transport.js";
 export type {
   AlbumSummary,
   ArtistSummary,
@@ -91,4 +91,4 @@ export type {
   TrackMetadataPatch,
   TrackQuery,
   TrackSummary,
-} from "./types";
+} from "./types.js";

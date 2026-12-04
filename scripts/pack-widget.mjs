@@ -27,7 +27,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT_SCHEME = "lull-content-package\0";
 /** 与 Rust `content_package::digest` 的场景示例摘要一致，用作 Node 侧自检。 */
 const CONTENT_EXAMPLE_DIGEST =
-  "3a81b290fd8fdf35c7f74d80de838b5154d4c1b97a66b0c0fde6e4754a221d31";
+  "bb7b682a5520554eb638da3f2b830fcd0d559dbd1bf3c642436bfcf0e3e15f7b";
 const ID = /^[a-z][a-z0-9-]{1,31}$/;
 const VERSION = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 

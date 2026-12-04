@@ -2,8 +2,8 @@
 
 import { createContext, type ReactNode, useContext } from "react";
 
-import type { LullMediaClient } from "./client";
-import { bindMediaClientHook } from "./hooks";
+import type { LullMediaClient } from "./client.js";
+import { bindMediaClientHook } from "./hooks.js";
 
 export {
   type DirectoryBrowser,
@@ -19,7 +19,7 @@ export {
   useNoiseSession,
   useNoiseTracks,
   usePlayerSession,
-} from "./hooks";
+} from "./hooks.js";
 
 const MediaClientContext = createContext<LullMediaClient | null>(null);
 

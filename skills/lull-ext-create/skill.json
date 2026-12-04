@@ -1,0 +1,53 @@
+{
+  "name": "lull-ext-create",
+  "displayName": "Lull extension project creation (games / scenes / widgets)",
+  "version": "0.1.0",
+  "entry": "SKILL.md",
+  "kind": "creation",
+  "homepage": "https://github.com/Lull-Desktop/Lull",
+  "targets": [
+    "game (desktop ambient game package, @lull/game-sdk)",
+    "scene (wallpaper content package, @lull/scene-sdk)",
+    "widget (sandboxed tool-window plugin, @lull/widget-sdk)"
+  ],
+  "requires": {
+    "required": {
+      "node": ">= 22.12 (default 24 LTS)",
+      "npm": "npm/npx on PATH; dependencies are installed from the registry",
+      "network": "npm registry reachable (npm view @lull/create-extension version)",
+      "directory": "an empty target directory, or one containing only .git / .gitignore / .DS_Store; never an existing Lull project"
+    },
+    "conditional": {
+      "lullApp": "Lull desktop app, only to install and test the packed ZIP on a real machine",
+      "browser": "only to view the local mock-host preview",
+      "displayName": "only when the user explicitly wants a different display name (--name)"
+    },
+    "notRequired": [
+      "rust",
+      "tauri-cli",
+      "pnpm",
+      "next.js toolchain",
+      "lull source checkout",
+      "global SDK cache",
+      "browser automation"
+    ]
+  },
+  "install": {
+    "skills-cli": "npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g",
+    "skills-cli-project": "npx skills@latest add Lull-Desktop/skills --skill lull-ext-create",
+    "manual": "cp -r skills/lull-ext-create .agents/skills/lull-ext-create",
+    "manual-user": "cp -r skills/lull-ext-create ~/.claude/skills/lull-ext-create",
+    "manual-windows": "Copy-Item -Recurse skills\\lull-ext-create .agents\\skills\\lull-ext-create"
+  },
+  "spec": "https://agentskills.io/specification",
+  "produces": [
+    "Vite + TypeScript extension project scaffolded into an empty directory",
+    "game: game.json + authority / replica / controllers entries in one package",
+    "scene: catalog.json + exactly one scene under scenes/<slug>/",
+    "widget: widget.json + sandboxed iframe UI",
+    "npm scripts typecheck / build / check / pack and artifacts/<id>-<version> ZIPs",
+    "<id>-<version>.lull-widget.zip",
+    "<id>-<version>.zip",
+    "<id>-<version>.lull-game.zip"
+  ]
+}

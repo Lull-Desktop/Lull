@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__EXT_NAME__ · Replica</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #081411;
+      }
+      #stage {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      #status {
+        position: fixed;
+        left: 10px;
+        bottom: 8px;
+        margin: 0;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: rgba(8, 20, 17, 0.72);
+        color: rgba(207, 232, 223, 0.82);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas
+      id="stage"
+      role="img"
+      aria-label="花园画面：植物随时间生长，顶部横条表示当前水量"
+    ></canvas>
+    <p id="status" aria-live="polite">正在连接宿主…</p>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

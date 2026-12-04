@@ -81,6 +81,10 @@ const NOT_ON_SITE = new Map([
     "Lull 第三方扩展体系",
     "第三方扩展生态的内部设计 RFC，方案仍在评审，暂不上站",
   ],
+  [
+    "release-pipeline",
+    "发布流水线的维护者操作说明（凭据、发布顺序、镜像同步），面向仓库维护者，不上站",
+  ],
 ]);
 
 const mdNames = (dir) =>

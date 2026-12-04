@@ -5,7 +5,7 @@
  * 单测用 memory transport。业务状态以 Rust 为准，本客户端只做传输与缓存。
  */
 
-import { LullMediaError } from "./errors";
+import { LullMediaError } from "./errors.js";
 import {
   MEDIA_PROTOCOL,
   type MediaConnectRequest,
@@ -13,9 +13,9 @@ import {
   type MediaNamespace,
   type MediaRequest,
   type MediaResponse,
-} from "./protocol";
-import { createTauriTransport, isTauriRuntime } from "./tauri";
-import type { MediaTransport } from "./transport";
+} from "./protocol.js";
+import { createTauriTransport, isTauriRuntime } from "./tauri.js";
+import type { MediaTransport } from "./transport.js";
 import type {
   AlbumSummary,
   ArtistSummary,
@@ -66,7 +66,7 @@ import type {
   TrackMetadataPatch,
   TrackQuery,
   TrackSummary,
-} from "./types";
+} from "./types.js";
 
 export interface CreateMediaClientOptions {
   transport?: MediaTransport;

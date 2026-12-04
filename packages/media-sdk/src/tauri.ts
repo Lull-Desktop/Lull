@@ -6,8 +6,8 @@ import type {
   MediaEvent,
   MediaRequest,
   MediaResponse,
-} from "./protocol";
-import type { MediaTransport } from "./transport";
+} from "./protocol.js";
+import type { MediaTransport } from "./transport.js";
 
 /** 官方窗口使用的 Tauri 传输。 */
 export function createTauriTransport(): MediaTransport {

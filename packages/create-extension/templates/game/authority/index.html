@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__EXT_NAME__ · Authority</title>
+    <style>
+      :root {
+        font-family: "Segoe UI", "Noto Sans SC", system-ui, sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 10px 12px;
+        background: #0b1412;
+        color: #cfe8df;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      h1 {
+        margin: 0 0 4px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      #status {
+        margin: 0;
+        color: rgba(207, 232, 223, 0.8);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>__EXT_NAME__ · Authority（隐藏窗口，仅诊断输出）</h1>
+    <p id="status" role="status" aria-live="polite">正在连接宿主…</p>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

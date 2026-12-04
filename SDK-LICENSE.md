@@ -10,11 +10,20 @@ The following public SDK sources are licensed under **Apache-2.0**:
 - `src/sdk/scene/**`
 - `src/sdk/widget/**`
 - `src/sdk/content/**`
-- `packages/widget-sdk/**`
 - `packages/scene-sdk/**`
+- `packages/widget-sdk/**`
+- `packages/game-sdk/**`
+- `packages/game-adapter-canvas/**`
+- `packages/game-adapter-phaser/**`
+- `packages/game-adapter-pixi/**`
+- `packages/game-adapter-three/**`
+- `packages/media-sdk/**`
 
 This includes the manifest types, catalog parser, capability enums and the
-public `SceneProps` / `WidgetManifest` contracts.
+public `SceneProps` / `WidgetManifest` / `GameManifest` contracts.
+
+Every package under `packages/` ships the Apache-2.0 text as its own
+`LICENSE` file, so an npm tarball is self-describing outside this repository.
 
 See [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt).
 
@@ -28,7 +37,7 @@ A compiled Lull installer contains both GPL application code and Apache-2.0 SDK
 code. The combined distribution is governed by GPL-3.0-or-later; the SDK files
 remain available under Apache-2.0 for reuse in other projects.
 
-## 3. Writing a scene or widget
+## 3. Writing a scene, widget or game
 
 - A static content package under `public/content/` is loaded as a separate,
   sandboxed document. It is not automatically a derivative work of Lull.
@@ -42,6 +51,9 @@ remain available under Apache-2.0 for reuse in other projects.
   supported scene host API.
 - Third-party tool windows use `@lull/widget-sdk` in an opaque-origin iframe;
   the postMessage bridge is the only supported widget host API.
+- Game packages use `@lull/game-sdk` plus one optional rendering adapter from
+  `packages/game-adapter-*`; authority, replica and controller windows all talk
+  to the host through the documented game bridge only.
 
 ## 4. Patent grant
 

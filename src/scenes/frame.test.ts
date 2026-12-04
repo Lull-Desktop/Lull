@@ -163,7 +163,8 @@ test("scene params resolve from stored strings and manifest defaults", () => {
 test("incompatible host API or platform returns null", () => {
   expect(
     resolveSceneFrame(
-      scene({ compatibility: { hostApi: 6 } }),
+      // 当前 scene 宿主 API 为 6，声明 7 才是未来版本，必须被过滤。
+      scene({ compatibility: { hostApi: 7 } }),
       BASE_PARAMS,
       ENV,
     ),

@@ -1,0 +1,21 @@
+{
+  "name": "__PKG_NAME__",
+  "version": "__EXT_VERSION__",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "check": "npm run build && lull-ext-tools check dist --strict",
+    "pack": "npm run check && lull-ext-tools pack dist --out artifacts"
+  },
+  "dependencies": {
+    "@lull/scene-sdk": "__SDK_VERSION__"
+  },
+  "devDependencies": {
+    "@lull/extension-tools": "__TOOLS_VERSION__",
+    "typescript": "__TYPESCRIPT_VERSION__",
+    "vite": "__VITE_VERSION__"
+  }
+}

@@ -1,0 +1,224 @@
+/*
+ * Widget 模板样式：透明窗口 + 圆角卡片。
+ *
+ * body 保持透明（窗口 transparent: true），卡片自己铺不透明底色和圆角，
+ * 宿主的主题令牌（--paper / --ink / --bamboo…）与 colors 别名由 main.ts
+ * 写到 <html> 的内联变量上，这里只提供兜底值。
+ */
+:root {
+  --accent: #2f7c93;
+  --accent-strong: #8fe4ff;
+  --on-accent: #ffffff;
+  --flow-a: #ffe0a0;
+  --flow-b: #8fe4ff;
+  --flow-c: #b8a4ff;
+  --paper: #f6f3ec;
+  --paper-warm: #efe9db;
+  --ink: #2b2a26;
+  --ink-soft: #5c574c;
+  font-family: "Segoe UI", "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: grid;
+  height: 100%;
+  padding: 14px;
+  place-items: stretch;
+}
+
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border: 1px solid rgba(43, 42, 38, 0.14);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  box-shadow: 0 16px 40px color-mix(in srgb, var(--ink) 22%, transparent);
+  backdrop-filter: blur(8px);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.head h1 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 0 auto;
+  overflow: hidden;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status::before {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--accent-strong) 26%, transparent);
+  content: "";
+}
+
+.counter {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.counter-label {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.count {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 42px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1 1 0;
+  padding: 9px 12px;
+  border: 1px solid rgba(43, 42, 38, 0.16);
+  border-radius: 10px;
+  background: var(--paper-warm);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn:hover {
+  filter: brightness(1.05);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 2px;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: auto 0 0;
+  font-size: 11.5px;
+}
+
+.meta div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta dt {
+  color: var(--ink-soft);
+  opacity: 0.8;
+}
+
+.meta dd {
+  margin: 0;
+  overflow: hidden;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fallback {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fallback h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.fallback p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.fallback code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--paper-warm);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+}
+
+.pending {
+  align-self: center;
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}

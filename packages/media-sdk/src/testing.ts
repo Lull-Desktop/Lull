@@ -2,13 +2,13 @@
  * 单测/预览用的内存传输。handler 返回 result；抛 LullMediaError 会转成错误响应。
  */
 
-import { LullMediaError } from "./errors";
+import { LullMediaError } from "./errors.js";
 import {
   MEDIA_PROTOCOL,
   type MediaRequest,
   type MediaResponse,
-} from "./protocol";
-import type { MediaTransport } from "./transport";
+} from "./protocol.js";
+import type { MediaTransport } from "./transport.js";
 
 export type MemoryMediaHandler = (
   request: MediaRequest,

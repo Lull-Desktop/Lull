@@ -39,6 +39,24 @@ Do not use it: editing the Lull app itself (that is `src/` / `src-tauri/`), writ
 tools (they use the compile-time contract in `src/sdk/widget`), or building third-party
 websites. Those do not follow this standard and forcing it produces wrong conclusions.
 
+## Creating a new project: use `lull-ext-create`
+
+This skill owns work **inside an existing extension directory** — in-place development, validation, packaging, the `lull-ext` commands above, and the zero-build `widget` / `scene` / `scene-static` templates. Creating a brand-new standalone development project (Vite + TypeScript, all three types `game` / `scene` / `widget`) is handled by the separate **`lull-ext-create`** skill: it confirms exactly one type, scaffolds the project with `@lull/create-extension`, installs dependencies, runs the project's own `npm run check`, starts the mock-host preview, and hands over to the generated `AGENTS.md`. Both skills stay supported; use them for different stages, never as replacements for each other.
+
+Install the creation skill:
+
+```bash
+npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g
+```
+
+If the skill is not installed, the creator CLI itself is the supported alternative — run it in the empty target directory:
+
+```bash
+npx --yes @lull/create-extension@latest . --type game --json
+```
+
+Swap `game` for `scene` or `widget`. After creation, development continues from the generated project's `AGENTS.md`; come back to this skill for in-place edits, `lull-ext validate --strict`, and `lull-ext pack`.
+
 ## Prerequisites
 
 `lull-ext doctor` prints exactly this list, split into what blocks you and what is optional.

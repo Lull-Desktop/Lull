@@ -1,4 +1,4 @@
-import type { MediaErrorBody } from "./types";
+import type { MediaErrorBody } from "./types.js";
 
 /** 统一媒体错误：按 code 分支，不要匹配 message 文案。 */
 export class LullMediaError extends Error {

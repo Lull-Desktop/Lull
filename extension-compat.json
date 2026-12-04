@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "contracts": {
+    "widget": {
+      "manifestFile": "widget.json",
+      "manifestSchemaVersion": 2,
+      "hostApi": 1,
+      "bridgeProtocolVersion": 1,
+      "artifactSuffix": ".lull-widget.zip"
+    },
+    "scene": {
+      "manifestFile": "catalog.json",
+      "catalogSchemaVersion": 1,
+      "sceneSchemaVersion": 1,
+      "hostApi": 6,
+      "bridgeProtocolVersion": 1,
+      "audioProtocolVersion": 1,
+      "artifactSuffix": ".zip"
+    },
+    "game": {
+      "manifestFile": "game.json",
+      "manifestSchemaVersion": 1,
+      "hostApi": 1,
+      "bridgeProtocolVersion": 1,
+      "artifactSuffix": ".lull-game.zip"
+    },
+    "media": {
+      "protocolVersion": 1
+    },
+    "slot": {
+      "apiVersion": 1
+    }
+  },
+  "units": {
+    "skill": "lull-ext-create",
+    "skillRepo": "Lull-Desktop/skills",
+    "createCli": "@lull/create-extension",
+    "extensionTools": "@lull/extension-tools"
+  },
+  "sdk": {
+    "@lull/game-sdk": "0.1.0",
+    "@lull/scene-sdk": "0.4.0",
+    "@lull/widget-sdk": "0.3.1",
+    "@lull/media-sdk": "0.3.1",
+    "@lull/game-adapter-canvas": "0.1.0",
+    "@lull/game-adapter-phaser": "0.1.0",
+    "@lull/game-adapter-pixi": "0.1.0",
+    "@lull/game-adapter-three": "0.1.0"
+  },
+  "tools": {
+    "@lull/create-extension": "0.1.0",
+    "@lull/extension-tools": "0.1.0"
+  },
+  "toolchain": {
+    "node": {
+      "minimum": "22.12.0",
+      "recommended": "24"
+    },
+    "vite": "7.3.1",
+    "typescript": "5.9.3",
+    "esbuild": "0.27.7"
+  }
+}

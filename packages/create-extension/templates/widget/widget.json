@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 2,
+  "type": "widget",
+  "id": "__EXT_ID__",
+  "name": "__EXT_NAME__",
+  "version": "__EXT_VERSION__",
+  "description": "由 @lull/create-extension 生成的工具窗口扩展模板。",
+  "author": "Lull",
+  "license": "MIT",
+  "builtin": false,
+  "hostApi": 1,
+  "entry": "index.html",
+  "capabilities": ["widget.ui", "widget.theme", "widget.state"],
+  "window": {
+    "width": 520,
+    "height": 360,
+    "minWidth": 360,
+    "minHeight": 280,
+    "resizable": false,
+    "transparent": true,
+    "chrome": "host"
+  },
+  "network": []
+}

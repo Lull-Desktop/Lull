@@ -1,4 +1,4 @@
-import type { SmartShuffleConfig } from "./types";
+import type { SmartShuffleConfig } from "./types.js";
 
 /**
  * 智能随机默认配置，与 Rust `SmartShuffleConfig::default()` 保持一致。

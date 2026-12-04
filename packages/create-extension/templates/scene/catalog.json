@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {
+      "schemaVersion": 1,
+      "type": "scene",
+      "id": "__EXT_ID__",
+      "name": "__EXT_NAME__",
+      "version": "__EXT_VERSION__",
+      "description": "由 @lull/create-extension 生成的脚本壁纸场景模板。",
+      "author": "Lull",
+      "license": "MIT",
+      "capabilities": [
+        "wallpaper.viewport",
+        "wallpaper.canvas",
+        "wallpaper.params",
+        "wallpaper.script"
+      ],
+      "entry": "scenes/__SLUG__/index.html",
+      "theme": {
+        "background": "#07110f",
+        "accent": "#7fd6c2"
+      },
+      "params": [
+        {
+          "key": "glow",
+          "type": "number",
+          "label": "光晕",
+          "default": 0.6,
+          "min": 0,
+          "max": 1,
+          "step": 0.01
+        },
+        {
+          "key": "tint",
+          "type": "color",
+          "label": "光晕颜色",
+          "default": "#7fd6c2"
+        },
+        {
+          "key": "speed",
+          "type": "number",
+          "label": "速度",
+          "default": 1,
+          "min": 0,
+          "max": 3,
+          "step": 0.1
+        },
+        {
+          "key": "paused",
+          "type": "boolean",
+          "label": "暂停",
+          "default": false
+        }
+      ],
+      "performance": {
+        "tier": "low",
+        "targetFps": 30
+      },
+      "compatibility": {
+        "hostApi": 6,
+        "platforms": ["windows", "macos", "linux"]
+      }
+    }
+  ]
+}

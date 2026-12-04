@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>__EXT_NAME__</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene" role="img" aria-label="__EXT_NAME__ 动态场景"></canvas>
+    <p id="hint" class="hint" role="status" hidden>
+      <strong id="hint-title">未在壁纸宿主中运行</strong>
+      <span id="hint-detail">
+        安装场景 ZIP 后，在 Lull 壁纸设置里启用；开发时运行
+        <code>npm run dev</code> 打开预览页。
+      </span>
+    </p>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
