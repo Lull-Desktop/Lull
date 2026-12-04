@@ -402,6 +402,11 @@ CI 本身会由 GitHub 解析工作流；本地额外用仓库 pnpm store 里的
 | npm 账号已配置 `@lull-ext`（org owner `marcotin`）并完成 `npm login --auth-type=web` | `npm org ls lull-ext` → `owner`；`npm whoami` → `marcotin`；发布凭据可用，剩余阻塞只是 2FA **写入证明** |
 | `npm publish`（web 认证后）| `game-adapter-canvas@0.1.0`、`game-adapter-phaser@0.1.0` 返回 `202 Accepted`，异步处理后已真实上架；`npm view` 的 `dist.integrity` 与 `artifacts/release/manifest.json` **逐字节一致** |
 | `node scripts/approve-staged-publishes.mjs --dry-run` | 其余 8 个包处于 `staged`（占位包 `0.0.0-stage`），列出顺序 = `PUBLISH_ORDER`；待 TOTP 码逐个 `npm stage approve` |
+| `npm publish` 全量（web 认证 + staged 审批） | **10/10 已上架**到 `@lull-ext`（`next` 渠道）：`canvas`/`phaser` 经 202 异步发布，其余 8 个经 `npm stage approve`；`npm view` 的 `dist.integrity` 与 `artifacts/release/manifest.json` 全部一致 |
+| `npx --yes @lull-ext/create-extension@0.1.0`（真实公共 registry、仓库外临时目录） | exit 0：game/scene/widget 三类均 `ok:true installed:true verified:true`；独立 `npm run check` 全部 PASS；`package.json` 依赖是 registry 精确版本（`@lull-ext/{game,scene,widget}-sdk@…` + `@lull-ext/extension-tools@0.1.0`），无 `file:` |
+| 公共 registry 工程 `npm run dev` 探活 | widget `GET /__lull__/ready` → 200 且 `kind=widget`；`/__lull__/preview` 200 且含「模拟宿主」；三类生产 `dist` grep `__lull__` / `127.0.0.1:5173` 均 0 命中 |
+| `node scripts/sync-skill-mirror.mjs --check-installable --apply` + push | `Lull-Desktop/skills@6478738`：`MIRROR.json` + `skills/lull-ext-create/{SKILL.md,skill.json}`；`npx skills add Lull-Desktop/skills --skill lull-ext-create -y` 安装成功，`skills-lock.json` 记录来源 commit/hash，SKILL.md 文本与源仓库一致 |
+| `node scripts/promote-latest.mjs --dry-run` | 8 个包 `latest` 仍指向 `0.0.0-stage`、2 个已是真实版本；待执行 `--interactive`（`dist-tag add` 同样是 2FA 写操作） |
 | `node scripts/check-release-manifests.mjs` | exit 0（篡改 sha256 的副本 → exit 1，符合预期） |
 | `node scripts/release-smoke.mjs --no-preview` | exit 0，game/scene/widget 全部 PASS（见 §4 表） |
 | `node scripts/release-publish.mjs --dir artifacts/release --tag next` | exit 0，10 个单元均 `would-publish`（registry 上 @lull-ext/* 均为 E404） |
@@ -439,10 +444,9 @@ manifest 摘要（前 16 位 sha256）：
 
 | 阻塞项 | 证据 | 影响 |
 | --- | --- | --- |
-| **npm 发布需要 2FA 写入证明（staged release 待审批）** | 账号 `marcotin` 已开 2FA（安全密钥），`npm publish` 对 8 个单元返回 `202 Accepted` 并建 `0.0.0-stage` 占位包；`npm stage list` 显示 8 个 `staged` 条目 | 包已打包、摘要与本地 registry 验收全部就绪；需要 TOTP 码执行 `pnpm release:approve-staged --otp <code>`（或交互终端里 `npm stage approve`），审批后立即上架 |
-| `@lull-ext` 上仅 2/10 已上架 | `game-adapter-canvas@0.1.0`、`game-adapter-phaser@0.1.0` 已发布且 `dist.integrity` 与 manifest 一致；其余 8 个仍是 staged | 公开分发入口暂缺 8 个包（含 `create-extension`/`extension-tools` 与 6 个 SDK），需先完成审批 |
-| `Lull-Desktop/skills` 镜像仓尚未创建 | `git ls-remote https://github.com/Lull-Desktop/skills` → `Repository not found` | 技能镜像只能同步到本地临时目录；`npx skills add <本地路径>` 已证明安装路径本身可用 |
-| 真实 Lull 桌面端的 GUI 安装验收 | 需要人工在已安装应用中逐类安装 ZIP 并检查显示/交互 | 非自动化项；宿主规则已由 Rust 测试（digest 12 项、install 22 项）与 JS 校验器覆盖 |
+| **`latest` dist-tag 尚未提升** | `node scripts/promote-latest.mjs --dry-run`：8 个包 `latest` 仍为 `0.0.0-stage`（`game-sdk`、`scene-sdk`、`widget-sdk`、`media-sdk`、`pixi`、`three`、`extension-tools`、`create-extension`）；2 个（`canvas`、`phaser`）已是真实版本 | `npx @lull-ext/*@latest` 会解析到占位包；`next` 渠道已可用。需在真实终端执行 `pnpm release:promote-latest --interactive`（2FA 账号每包一次证明） |
+| 真实 Lull 桌面端的 GUI 安装验收 | 需要人工在已安装应用中逐类安装 ZIP 并检查显示/交互 | 非自动化项；ZIP 已由 `release-acceptance` 生成并通过宿主规则/摘要校验，Rust digest/install 测试 34 项通过 |
+| Linux / macOS 本地创建验收 | 本机只有 Windows；`.github/workflows/extension-toolchain.yml` 的 `pack-and-smoke` 矩阵覆盖 ubuntu/macos/windows | 未在本机执行，依赖 CI 矩阵跑一次 |
 
 ### 8.2 上线顺序
 

@@ -238,13 +238,13 @@ npx --yes @lull-ext/create-extension@latest . --type game --json
 | 在已安装 Lull 中逐类安装 ZIP 验收 | ⛔ 需人工 GUI 验收 | 需在桌面端逐类安装并检查显示/交互；ZIP 已按宿主规则生成并通过 Rust 安装规则测试 |
 | 非空目录、断网、安装失败、端口占用、启动超时恢复路径 | ✅ | 非空目录/参数/已有工程错误码实测；registry 不可达 → `E_INSTALL` 保留工程；端口占用 → Vite 明确报错；安装/校验失败均给原目录恢复命令 |
 | 生产产物无 mock/开发 URL/主仓路径 | ✅ | 三类 dist grep 零命中 |
-| 从技能分发仓安装后在新 Agent 会话完成全流程 | 🟡 本地路径已验，GitHub 镜像待权限 | `npx skills add <本地主仓> --skill lull-ext-create --copy -y` 安装到 `.agents/skills` + `.claude/skills` 并写 `skills-lock.json`；`Lull-Desktop/skills` 公开镜像需写入权限 |
+| 从技能分发仓安装后在新 Agent 会话完成全流程 | ✅ 镜像已推送、公开安装已验 | `Lull-Desktop/skills@6478738` 含 `skills/lull-ext-create/{SKILL.md,skill.json}` + `MIRROR.json`；`npx skills add Lull-Desktop/skills --skill lull-ext-create -y` 安装成功（`skills-lock.json` 记录 commit/hash，SKILL.md 文本与源一致）；三类工程的公开 registry 创建/check/预览已用 `@lull-ext/create-extension@0.1.0` 验证 |
 
 ## 7. 待确认的外部权限与上线顺序
 
 - **npm scope 已确定**：`lull` 组织名已被占用，发布 scope 统一为 `@lull-ext`（npm 账号 `marcotin` 拥有组织 `lull-ext`，`npm org ls lull-ext` → `owner`）。仓库内包名、模板依赖、脚本、CI 与文档已全部改为 `@lull-ext`。
-- **发布被 2FA 拦截（已部分解开）**：npm 账号 `marcotin` 已开启 2FA（安全密钥），`npm publish` 对 2 个包直接上架（`game-adapter-canvas@0.1.0`、`game-adapter-phaser@0.1.0`，`dist.integrity` 与 manifest 一致）；其余 8 个因账号没有 TOTP 验证器被 npm 暂存为 staged release（`0.0.0-stage` 占位包），需要 TOTP 码执行 `pnpm release:approve-staged --otp <code>` 才会上架。
-- **技能镜像仓**：`Lull-Desktop/skills` 目前不存在（`git ls-remote` → `Repository not found`），待创建后执行 `sync-skill-mirror.mjs`（带 `--check-installable`）。
+- **npm 发布已打通（10/10 在 `next`）**：`@lull-ext` 下 10 个包全部上架，`dist.integrity` 与 `artifacts/release/manifest.json` 一致；账号走的是「安全密钥 2FA + staged release 审批」路径（`pnpm release:approve-staged --interactive`）。剩余一步是把 8 个包的 `latest` 从占位 `0.0.0-stage` 提升到真实版本（`pnpm release:promote-latest --interactive`），之后 `npx @lull-ext/create-extension@latest` 才可用。
+- **技能镜像仓已建立并同步**：`Lull-Desktop/skills`（`6478738`）含 `lull-ext-create` 技能与 `MIRROR.json`（来源提交 `b564f31`、技能 sha256）；公开安装命令 `npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g` 已实测可用。
 - 在已安装的 Windows Lull 桌面端逐类安装 ZIP 属人工验收项；生成产物已通过宿主规则校验与摘要锁定。
 
 发布顺序见 [`docs/release-pipeline.md`](release-pipeline.md) §8：凭据可用 → 发布 `next` → 用真实 registry 跑 `npx @lull-ext/create-extension` smoke → `dist-tag add … latest` → 技能镜像同步 → 新 Agent 会话全流程验收。
