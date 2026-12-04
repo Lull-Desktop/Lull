@@ -9,7 +9,7 @@ source: docs/extension-skill.md
 > 把「拉 SDK → 生成骨架 → 校验 → 打包」封装成一个可被 AI 代理加载的技能。
 > 不装技能也能用：命令与标准是同一套。
 
-> 新建工程请先看 [扩展开发流程：从新建工程到安装](../extension-create-flow/)：`lull-ext-create` 技能与 `@lull-ext/create-extension` 创建器负责生成 Vite + TypeScript 工程、启动模拟宿主预览并完成安装前检查；本文的 `lull-extension` 技能继续负责已有工程内的开发、校验与打包。
+> 新建工程请先看 [开发第一个扩展](../extension-create-flow/)：`lull-ext-create` 技能与 `@lull-ext/create-extension` 创建器负责生成 Vite + TypeScript 工程、启动模拟宿主预览并完成安装前检查；本文的 `lull-extension` 技能继续负责已有工程内的开发、校验与打包。
 
 ## 这是什么
 
@@ -28,6 +28,24 @@ source: docs/extension-skill.md
 
 它遵循 [Agent Skills 规范](https://agentskills.io/specification)（一个含 `SKILL.md` 的目录），
 所以任何支持该规范的代理都能加载；同一份目录也是 npm 包 `lull-extension-skill`（命令 `lull-ext`）。
+
+## 两个技能
+
+扩展开发按生命周期拆成两个技能，互不替代：
+
+| 技能 | 负责 | 何时使用 |
+| --- | --- | --- |
+| `lull-ext-create` | 确认类型、调用创建器、启动预览、交接工程说明 | 空目录里**新建** game / scene / widget 工程 |
+| `lull-extension`（本文） | SDK 构建、工程内开发、`validate`、摘要、打包、零构建模板 | 工程已存在，或在已有工程里改扩展、验产物 |
+
+安装命令按需选一条：
+
+```bash
+npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g   # 新建工程；非交互环境加 --agent claude-code -y
+npx skills add Lull-Desktop/Lull --skill lull-extension -y             # 已有工程内的开发
+```
+
+新建工程由 `@lull-ext/create-extension` 生成 Vite + TypeScript 工程，预览、产物校验与打包由 `@lull-ext/extension-tools`（命令 `lull-ext-tools`）提供。新工程用随模板带出的 npm 脚本（`dev` / `typecheck` / `build` / `check` / `pack`），不需要 `lull-ext`；完整步骤见[开发第一个扩展](../extension-create-flow/)。
 
 ## 使用前提
 
@@ -127,7 +145,7 @@ node ./Skill/lull-extension/bin/lull-ext.mjs validate ./my-tool --json
 
 ## 相关
 
-- 新建工程与开发流程：[扩展开发流程：从新建工程到安装](../extension-create-flow/)
+- 新建工程与开发流程：[开发第一个扩展](../extension-create-flow/)
 - 写工具窗口：[Widget SDK](../widget-sdk/)
 - 写壁纸场景：[Scene SDK](../scene-sdk/)
 - 扩展如何装进宿主：[扩展中心设计稿](https://github.com/Lull-Desktop/Lull/blob/master/docs/extension-center.md)

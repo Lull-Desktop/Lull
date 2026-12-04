@@ -36,11 +36,11 @@ export const communityUrl = "https://lull-desktop.github.io/Lull-Community/";
 /**
  * 文档分组顺序。
  *
- * 和 README 的章节归属对齐：先用（开始使用）→ 再懂（架构与运行时）→ 再做扩展
- * （扩展开发 / 扩展中心）→ 最后是项目治理（项目）。分组名写在每个 md 的
- * frontmatter 里，顺序只在这里定，避免各处各写一套。
+ * 先用（开始使用）→ 再做扩展（扩展开发 / 扩展中心）→ 再懂（架构与运行时）
+ * → 最后是项目治理（项目）。分组名写在每个 md 的 frontmatter 里，
+ * 顺序只在这里定，避免各处各写一套。
  */
-export const docGroups = ["开始使用", "架构与运行时", "扩展开发", "扩展中心", "项目"] as const;
+export const docGroups = ["开始使用", "扩展开发", "架构与运行时", "扩展中心", "项目"] as const;
 
 /** 仓库内文档的 GitHub 链接，例如 sourceUrl("docs/architecture.md") */
 export function sourceUrl(path: string): string {

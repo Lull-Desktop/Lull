@@ -84,6 +84,7 @@ pnpm test-mode -SkipVerify -HoldSeconds 30
 
 ## 接下来
 
+- 想做第一个扩展：[开发第一个扩展](../extension-create-flow/)（从空目录创建工程、模拟宿主预览、检查打包与安装）。
 - 想懂它为什么这么设计：[架构与模块](../architecture/)。
 - 想做场景：[Scene SDK](../scene-sdk/)（包结构、参数与同步、摘要签名、打包安装）。
 - 想写工具窗口：[Widget SDK](../widget-sdk/)（包结构、清单与插件侧 SDK）。

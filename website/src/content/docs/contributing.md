@@ -40,10 +40,12 @@ cargo test --manifest-path src-tauri/Cargo.toml
 | `pnpm test` / `cargo test --manifest-path src-tauri/Cargo.toml` | 从仓库根目录运行前端（Vitest）/ Rust 单元测试 |
 | `pnpm lint` / `pnpm fix` | Biome 检查 / 自动修复 |
 | `pnpm typecheck` | 全仓 TypeScript 检查 |
-| `pnpm check` | lint + typecheck + test + 内容/清单/SDK 校验一次跑完 |
+| `pnpm check` | lint + typecheck + test + 内容/清单/SDK/工具链校验一次跑完 |
+| `pnpm compat:check` | 核对清单 schema、宿主 API、SDK 版本与 `extension-compat.json` 一致 |
 | `pnpm i18n:compile` | 编译消息文件到 `src/paraglide/`（生成物不入库） |
 | `pnpm widgets:sdk` / `pnpm scenes:sdk` | 构建 Widget / Scene SDK（TS → `dist` + `.d.ts`） |
 | `pnpm media:sdk` / `pnpm game:sdk` / `pnpm game:adapters` | 构建 Media / Game SDK 与游戏渲染适配器；各包独立版本 |
+| `pnpm sdk:release-check` | SDK 全链路：构建 → `npm pack` → 仓库外安装与消费验证 |
 | `pnpm content:check` / `content:pack <dir>` | 内容目录校验 / 打成可安装 zip |
 | `pnpm widgets:gen` / `pnpm widgets:check` | 生成逐窗口 capability / 校验清单与命令表 |
 | `pnpm test-mode` | Windows 真机壁纸验收（原生改动必须跑） |
@@ -95,6 +97,7 @@ cargo test --manifest-path src-tauri/Cargo.toml
 | Rust 逻辑 | `cargo test` |
 | 原生宿主 | `cargo test` + `pnpm test-mode` |
 | 内容格式 | `pnpm content:check` + `pnpm test` |
+| 清单 / 宿主 API / SDK 版本 | `pnpm compat:check`（源码与矩阵任一侧改动都要跑） |
 | Widget 清单 / 能力 | `pnpm widgets:gen` + `pnpm widgets:check` + `pnpm test` + `cargo test` |
 | 插件包 / 宿主桥 | `pnpm widgets:samples:build` + `pnpm widgets:samples:install` + 真机打开 `widget-*` 窗口 |
 | 安全配置（CSP / capability） | `pnpm test` + `cargo test` + `pnpm build` 后真机冒烟 |

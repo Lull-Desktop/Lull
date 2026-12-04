@@ -37,7 +37,7 @@ npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g --agent '*'
 mkdir my-lull-game && cd my-lull-game
 ```
 
-在新会话里说：
+在新 Agent 会话里说：
 
 > 在当前空目录创建一个本地开发用的 Lull 游戏扩展开发项目环境
 
