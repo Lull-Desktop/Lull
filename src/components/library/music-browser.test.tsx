@@ -13,7 +13,7 @@ import type {
   PlayerState,
   QueueState,
   TrackSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import { expect, test, vi } from "vitest";

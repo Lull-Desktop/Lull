@@ -11,7 +11,7 @@
  *   出现负时间。
  * - sync 关闭（independent）：从 0 起单调累计，暂停冻结、恢复不跳变。
  */
-import type { SceneSync } from "@lull/scene-sdk";
+import type { SceneSync } from "@lull-ext/scene-sdk";
 
 export type ClockFrame = {
   time: number;

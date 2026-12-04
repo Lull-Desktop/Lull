@@ -1,4 +1,4 @@
-import type { NoiseTrackEnvironment } from "@lull/media-sdk";
+import type { NoiseTrackEnvironment } from "@lull-ext/media-sdk";
 
 type Anchor = NoiseTrackEnvironment["anchors"][number];
 export type DraftAnchor = Anchor & { rowId: string; percent: string };

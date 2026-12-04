@@ -7,7 +7,7 @@
 ```text
 官方播放器 / 音境 / 资料库 UI
 第三方 Widget（后续）
-        │  @lull/media-sdk
+        │  @lull-ext/media-sdk
         ▼
 Media API（protocol 1，media_call）
         ▼
@@ -265,9 +265,9 @@ noiseBus → noiseAnalyser ┘
 
 - `createMediaClient({ transport? })`：Tauri 环境自动使用 `media_call` / `media_connect`；测试传内存 transport。
 - `library.*`（含 scan progress/cancel、cover URL、genre/filter/tag 参数、`updateTrackMetadata`、标签 CRUD/`setTrackTags`、`mergeArtists`/`splitArtist`/`mergeAlbums`/`splitAlbum`、智能歌单 CRUD/`runSmartPlaylist`、`exportBackup`/`importBackup`）、`player.*`（含 `get/setSmartShuffleConfig` 兼容别名与 `list/get/save/delete/activateShuffleProfile`）、`queue.*`、`playlists.*`、`favorites.*`、`history.*`、`noise.*`（含 `noise.session.*` / `noise.tracks.*` / `noise.library.*` / `noise.presets.*`）、`system.getOutput/setOutput`、`connect/disconnect`、`events.on`。
-- `@lull/media-sdk/react`：`LullMediaProvider` / `useMediaClient` / `useNoiseSession` / `useNoiseTracks` / `useNoiseLibrary` / `useNoisePresets` / `usePlayerSession` / `useDirectoryBrowser`；hooks 按 client 共享连接，最后一个订阅卸载时断开。
-- `@lull/media-sdk/widget`：`createWidgetTransport` / `createWidgetMediaClient`，翻译为 Widget 桥的 `media.call/connect/disconnect`，并通过 `onMediaEvent` 接收宿主转发事件。
-- `@lull/media-sdk/testing`：`createMemoryTransport`。
+- `@lull-ext/media-sdk/react`：`LullMediaProvider` / `useMediaClient` / `useNoiseSession` / `useNoiseTracks` / `useNoiseLibrary` / `useNoisePresets` / `usePlayerSession` / `useDirectoryBrowser`；hooks 按 client 共享连接，最后一个订阅卸载时断开。
+- `@lull-ext/media-sdk/widget`：`createWidgetTransport` / `createWidgetMediaClient`，翻译为 Widget 桥的 `media.call/connect/disconnect`，并通过 `onMediaEvent` 接收宿主转发事件。
+- `@lull-ext/media-sdk/testing`：`createMemoryTransport`。
 - 音乐管理 / 壁纸管理 / 音境管理窗口、官方播放器与音境窗口都只通过 SDK/Media Service 访问；不直接 `invoke`、不自己创建音频图。音乐管理窗口（label `library`）包含全部歌曲/最近添加/我的目录/歌单/我的收藏/最近播放/队列/智能歌单，以及「曲库整理」「测试与接口」两个调试页签，并负责导入、扫描、重命名与移除目录；壁纸管理（label `backdrop`）只承载素材管理，壁纸层与媒体壁纸配置在设置窗「壁纸」页签；音境管理（label `noise-library`）承载 Noise 素材、Preset 与 API 调试。
 
 P5 已落地：`./widget` 传输、8 个 Noise capability、Rust bridge token、`noise-mixer` 示例；`./vue` 与查询缓存仍未实现。
@@ -337,7 +337,7 @@ P4 已落地：资料库窗口曲目行可编辑元数据与标签，标签 CRUD
 
 ### 7.1 手工验收（开发调试）
 
-音乐管理窗口的「测试与接口」页签（`components/settings/media-api-test-panel.tsx`）直接调用 `@lull/media-sdk` 并显示 API 结果与 `media:event`，用于验收：
+音乐管理窗口的「测试与接口」页签（`components/settings/media-api-test-panel.tsx`）直接调用 `@lull-ext/media-sdk` 并显示 API 结果与 `media:event`，用于验收：
 
 - 添加音乐文件夹并扫描，得到可测试曲目；
 - 新建/重命名/删除歌单，加入/移除/排序曲目；

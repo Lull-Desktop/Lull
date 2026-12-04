@@ -18,7 +18,7 @@ import type {
   LullMediaClient,
   NoisePresetLoadResult,
   NoisePresetSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { useCallback, useEffect, useId, useState } from "react";
 import { NoiseSessionControls } from "@/components/settings/noise-session-controls";
 import { NoiseSessionTracks } from "@/components/settings/noise-session-tracks";

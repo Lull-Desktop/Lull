@@ -1,4 +1,4 @@
-# `@lull/scene-sdk`
+# `@lull-ext/scene-sdk`
 
 Lull 壁纸场景（外部内容包）的**场景侧 SDK**：在 `sandbox="allow-scripts"` 的 iframe 里
 通过 postMessage 桥接收宿主下发的参数、视口/画布几何、同步相位、可见性与鼠标位置。
@@ -6,8 +6,8 @@ Lull 壁纸场景（外部内容包）的**场景侧 SDK**：在 `sandbox="allow
 只给声明了 `wallpaper.script` 的场景使用；没有该能力的静态包继续以 `sandbox=""` 加载，
 不执行脚本，也不需要这个包。
 
-- 客户端：`@lull/scene-sdk`
-- 测试辅助：`@lull/scene-sdk/testing`
+- 客户端：`@lull-ext/scene-sdk`
+- 测试辅助：`@lull-ext/scene-sdk/testing`
 
 ## 安装
 
@@ -17,7 +17,7 @@ Lull 壁纸场景（外部内容包）的**场景侧 SDK**：在 `sandbox="allow
 pnpm scenes:sdk   # 生成 packages/scene-sdk/dist（含 .d.ts）
 ```
 
-在场景工程里把 `@lull/scene-sdk` 指向本仓库的 `packages/scene-sdk`（或用路径别名），
+在场景工程里把 `@lull-ext/scene-sdk` 指向本仓库的 `packages/scene-sdk`（或用路径别名），
 再用 esbuild / Vite 打成单文件 ESM。场景包本身不加载远程模块。
 
 ## 快速开始
@@ -70,7 +70,7 @@ import {
   connectLullScene,
   type SceneFrame,
   syncedDelayMs,
-} from "@lull/scene-sdk";
+} from "@lull-ext/scene-sdk";
 
 const scene = await connectLullScene();
 
@@ -368,8 +368,8 @@ pnpm test              # 根 vitest 会跑 packages/scene-sdk/src/*.test.ts
 import {
   createMemorySceneTransport,
   createSceneInitMessage,
-} from "@lull/scene-sdk/testing";
-import { createLullSceneClient } from "@lull/scene-sdk";
+} from "@lull-ext/scene-sdk/testing";
+import { createLullSceneClient } from "@lull-ext/scene-sdk";
 
 const transport = createMemorySceneTransport();
 const pending = createLullSceneClient({ transport });

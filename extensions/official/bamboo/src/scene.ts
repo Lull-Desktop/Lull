@@ -8,7 +8,7 @@ import {
   type SceneEnvironmentSnapshot,
   type SceneFrame,
   syncedDelayMs,
-} from "@lull/scene-sdk";
+} from "@lull-ext/scene-sdk";
 
 type MistBand = {
   id: string;

@@ -133,7 +133,7 @@ The installed layout matches the spec exactly - no extra marker files:
 | Command | Purpose |
 | --- | --- |
 | `doctor` | prerequisites check, split into required (node, built SDK) and optional (repo, git, npm, Lull app, skill install location); `--json` reports `ok` over required items only |
-| `sdk build` | fetch `packages/` and compile `@lull/widget-sdk`, `@lull/scene-sdk` |
+| `sdk build` | fetch `packages/` and compile `@lull-ext/widget-sdk`, `@lull-ext/scene-sdk` |
 | `sdk info` | print the last build manifest (source commit, versions, dist digests) |
 | `new widget <dir>` | scaffold a tool extension |
 | `new scene <dir>` | scaffold a wallpaper scene (script by default, `--static` for a static package) |
@@ -190,7 +190,7 @@ untouched.
   "builtAt": "2026-10-26T01:00:00.000Z",
   "node": "22.22.2",
   "packages": [
-    { "name": "@lull/widget-sdk", "version": "0.2.0", "dir": "widget-sdk",
+    { "name": "@lull-ext/widget-sdk", "version": "0.2.0", "dir": "widget-sdk",
       "entry": "widget-sdk/dist/index.js", "types": "widget-sdk/dist/index.d.ts",
       "files": 12, "indexBytes": 0, "distBytes": 0, "digest": "sha256:..." }
   ]
@@ -203,7 +203,7 @@ untouched.
 | --- | --- | --- |
 | **vendor** (default, zero build) | vanilla JS plugins, static scenes | `lull-ext vendor <dir>` copies `dist/*.js` into `vendor/<pkg>/`; import `./vendor/widget-sdk/index.js` |
 | `file:` dependency | TypeScript types, unit tests | `npm i --save-dev file:<out>/widget-sdk` |
-| Bundler | React / Vue / single-file output | Vite / esbuild resolves `@lull/widget-sdk`, `base: "./"`, one entry HTML |
+| Bundler | React / Vue / single-file output | Vite / esbuild resolves `@lull-ext/widget-sdk`, `base: "./"`, one entry HTML |
 
 vendor works because the SDK dist is ESM with relative imports only (`./client.js` and
 friends) and the root entry has no bare dependency (React/Vue adapters live in subpaths).

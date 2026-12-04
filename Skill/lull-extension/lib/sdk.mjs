@@ -1,7 +1,7 @@
 /**
  * SDK fetch and compile.
  *
- * Goal: get build artefacts (dist + .d.ts) of `@lull/widget-sdk` / `@lull/scene-sdk`
+ * Goal: get build artefacts (dist + .d.ts) of `@lull-ext/widget-sdk` / `@lull-ext/scene-sdk`
  * that match the **current code** under the Lull repo `packages/` directory, so an
  * extension project can consume them via vendor (native ESM) or a file: dependency.
  *
@@ -35,8 +35,8 @@ import {
 
 export const REPO_URL = "https://github.com/Lull-Desktop/Lull.git";
 export const SDKS = [
-  { dir: "widget-sdk", name: "@lull/widget-sdk" },
-  { dir: "scene-sdk", name: "@lull/scene-sdk" },
+  { dir: "widget-sdk", name: "@lull-ext/widget-sdk" },
+  { dir: "scene-sdk", name: "@lull-ext/scene-sdk" },
 ];
 
 /** Is git usable on this machine. */

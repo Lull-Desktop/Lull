@@ -5,7 +5,7 @@
  */
 "use client";
 
-import type { PlaylistDetail, TrackSummary } from "@lull/media-sdk";
+import type { PlaylistDetail, TrackSummary } from "@lull-ext/media-sdk";
 import {
   ChevronDown,
   ChevronUp,

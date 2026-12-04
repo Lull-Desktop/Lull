@@ -1,5 +1,5 @@
 /**
- * 场景 / 游戏包 replica 侧的只读游戏渲染桥（`@lull/game-sdk/scene`）。
+ * 场景 / 游戏包 replica 侧的只读游戏渲染桥（`@lull-ext/game-sdk/scene`）。
  *
  * 宿主有两种挂载方式，消息协议相同：
  * - 场景包在 manifest 里声明 `game: { id, role: "replica" }` 且同时声明

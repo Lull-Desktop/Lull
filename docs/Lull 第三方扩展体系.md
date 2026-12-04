@@ -28,7 +28,7 @@
 
 这三个层面不能混为一谈。
 
-结合你目前的 Lull Widget SDK 设计，我建议保留现有的静态 Web 包、`widget.json`、独立 iframe、`@lull/widget-sdk` 和 postMessage 桥接机制，不必推翻现有扩展体系。
+结合你目前的 Lull Widget SDK 设计，我建议保留现有的静态 Web 包、`widget.json`、独立 iframe、`@lull-ext/widget-sdk` 和 postMessage 桥接机制，不必推翻现有扩展体系。
 
 需要增加的是一套位于现有 Widget Runtime 之上的 Extension Provider / Slot 管理机制。
 
@@ -377,7 +377,7 @@ pub struct ExtensionProvider {
 
 这些是宿主内部 API 的建议，不需要全部暴露给第三方 Widget。
 
-第三方 Widget 仍然只通过 `@lull/widget-sdk` 调用授权的业务服务。
+第三方 Widget 仍然只通过 `@lull-ext/widget-sdk` 调用授权的业务服务。
 
 ### 3. 扩展切换必须具备事务语义
 
@@ -482,7 +482,7 @@ CREATE TABLE extension_slot_selections (
 - 第三方扩展是静态 Web 包。
 - 宿主创建独立窗口。
 - 插件运行在不透明源 iframe 中。
-- 宿主能力通过 `@lull/widget-sdk` 的 postMessage 桥接。
+- 宿主能力通过 `@lull-ext/widget-sdk` 的 postMessage 桥接。
 - 插件不能直接调用 Tauri IPC。
 
 这些设计我建议全部保留。
@@ -501,7 +501,7 @@ CREATE TABLE extension_slot_selections (
 ```ts
 import {
   connectMusicService
-} from "@lull/media-sdk/music";
+} from "@lull-ext/media-sdk/music";
 
 const music = await connectMusicService();
 
@@ -517,7 +517,7 @@ await music.player.pause();
 ```ts
 import {
   connectNoiseService
-} from "@lull/media-sdk/noise";
+} from "@lull-ext/media-sdk/noise";
 
 const noise = await connectNoiseService();
 

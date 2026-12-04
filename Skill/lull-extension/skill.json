@@ -7,8 +7,8 @@
   "bin": "lull-ext",
   "homepage": "https://github.com/Lull-Desktop/Lull",
   "targets": [
-    "widget (tool window plugin, @lull/widget-sdk)",
-    "scene (wallpaper content package, @lull/scene-sdk)"
+    "widget (tool window plugin, @lull-ext/widget-sdk)",
+    "scene (wallpaper content package, @lull-ext/scene-sdk)"
   ],
   "requires": {
     "required": {

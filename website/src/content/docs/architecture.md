@@ -28,7 +28,7 @@ mode / sync / scene / canvas / view / params
 
 - Rust 负责算出每块屏的 canvas 与 view，以及跨屏同步的相位。
 - 前端 `SceneHost` 按场景 Manifest 解析默认值、能力与兼容性，再选择内置组件或外部包。
-- 脚本场景由 `scene-bridge` 把帧推给 `@lull/scene-sdk` 的 `onFrame((frame) => ...)`。
+- 脚本场景由 `scene-bridge` 把帧推给 `@lull-ext/scene-sdk` 的 `onFrame((frame) => ...)`。
 
 设置里改参数 → 热更 URL 哈希 → 场景收到新的 `frame.params`，全程不重启壁纸。
 

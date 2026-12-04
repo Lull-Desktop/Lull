@@ -15,7 +15,7 @@
   "engine": {
     "id": "three",
     "version": "0.186.1",
-    "adapter": "@lull/game-adapter-three",
+    "adapter": "@lull-ext/game-adapter-three",
     "renderMode": "webgl"
   },
   "runtime": {

@@ -3,7 +3,7 @@
 本工程由 Lull 扩展创建器生成。包名、扩展 id、版本占位符（`__PKG_NAME__`、`__EXT_ID__`、
 `__EXT_NAME__`、`__EXT_VERSION__`、`__SDK_VERSION__`、`__TOOLS_VERSION__`、
 `__VITE_VERSION__`、`__TYPESCRIPT_VERSION__`）**已全部替换**；不要再改回占位符，
-也不要随意升级/降级 `package.json` 里的精确版本（`@lull/*` 与宿主契约联动）。
+也不要随意升级/降级 `package.json` 里的精确版本（`@lull-ext/*` 与宿主契约联动）。
 
 ## 工程形态
 
@@ -11,9 +11,9 @@
 
 | 角色 | 入口文件 | 源码 | SDK 子路径 | 能做什么 |
 | --- | --- | --- | --- | --- |
-| authority | `authority/index.html` | `authority/src/main.ts` | `@lull/game-sdk`（`connectLullGame`） | 读快照、收 tick/命令、`commitState`、发事件/渲染态 |
-| replica | `replica/index.html` | `replica/src/main.ts` | `@lull/game-sdk/scene`（`connectLullGameRender`） | 只读渲染快照/事件/渲染态 |
-| controller | `controllers/panel/index.html` | `controllers/panel/src/main.ts` | `@lull/game-sdk/controller`（`connectLullGameController`） | 读快照、发命令、显示结果 |
+| authority | `authority/index.html` | `authority/src/main.ts` | `@lull-ext/game-sdk`（`connectLullGame`） | 读快照、收 tick/命令、`commitState`、发事件/渲染态 |
+| replica | `replica/index.html` | `replica/src/main.ts` | `@lull-ext/game-sdk/scene`（`connectLullGameRender`） | 只读渲染快照/事件/渲染态 |
+| controller | `controllers/panel/index.html` | `controllers/panel/src/main.ts` | `@lull-ext/game-sdk/controller`（`connectLullGameController`） | 读快照、发命令、显示结果 |
 
 三个入口彼此独立打包；`controllers/` 下的每个页面都必须在 `game.json.controllers[]`
 里声明（`entry` 必须在 `controllers/` 下，最多 8 个）。
@@ -22,7 +22,7 @@
 
 | 命令 | 行为 |
 | --- | --- |
-| `npm install` | 安装 `@lull/game-sdk` 与 `@lull/extension-tools`、vite、typescript |
+| `npm install` | 安装 `@lull-ext/game-sdk` 与 `@lull-ext/extension-tools`、vite、typescript |
 | `npm run dev` | Vite 开发服务器：`127.0.0.1`、`strictPort`，自动打开 `/__lull__/preview` |
 | `npm run typecheck` | `tsc --noEmit`，必须 0 |
 | `npm run build` | typecheck + `vite build`，产出 `dist/`（authority/replica/controllers 多页 + 清单 + `.lull-integrity.json`） |
@@ -36,7 +36,7 @@
 
 ## 硬规则（违反会导致安装/运行失败）
 
-1. 不得 `import` `@tauri-apps/api` 或任何 Tauri 内部 API；宿主能力只通过 `@lull/game-sdk` 桥获取。
+1. 不得 `import` `@tauri-apps/api` 或任何 Tauri 内部 API；宿主能力只通过 `@lull-ext/game-sdk` 桥获取。
 2. 不得使用 `localStorage` / `sessionStorage` / `IndexedDB` / `document.cookie`；iframe 是不透明源，
    浏览器存储不可用。权威状态只存 `authority` 的 `commitState`。
 3. 不得引用远程 CDN 资源（脚本、字体、图片、接口）；所有资源相对路径打进包内（`network` 为空）。
@@ -57,9 +57,9 @@
 
 ## SDK 文档（随依赖安装，优先读这里）
 
-- `node_modules/@lull/game-sdk/README.md`：authority / controller / scene 三个入口概览。
-- `node_modules/@lull/game-sdk/dist/*.d.ts`：完整类型与注释（协议、错误码、上限）。
-- `node_modules/@lull/extension-tools/README.md`：Vite 插件、`check` / `pack` / `integrity` / `kind`。
+- `node_modules/@lull-ext/game-sdk/README.md`：authority / controller / scene 三个入口概览。
+- `node_modules/@lull-ext/game-sdk/dist/*.d.ts`：完整类型与注释（协议、错误码、上限）。
+- `node_modules/@lull-ext/extension-tools/README.md`：Vite 插件、`check` / `pack` / `integrity` / `kind`。
 - 若拿到 Lull 主仓源码：`docs/game-sdk.md`（角色 API、能力矩阵、错误码）与
   `docs/game-runtime.md`（宿主壳协议与硬边界）。
 

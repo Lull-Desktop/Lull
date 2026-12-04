@@ -31,7 +31,7 @@ export type EngineLifecycleEvent = {
 };
 
 /**
- * 只读游戏来源。`@lull/game-sdk/scene` 的 `LullGameRenderClient` 直接满足该结构。
+ * 只读游戏来源。`@lull-ext/game-sdk/scene` 的 `LullGameRenderClient` 直接满足该结构。
  * 约定：`onSnapshot` 在订阅时回放当前快照（SDK 行为），适配器会按 revision 去重。
  */
 export type EngineGameSource = {

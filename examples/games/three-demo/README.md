@@ -25,7 +25,7 @@ pnpm games:samples:install three-demo
 ## 它演示了什么
 
 - 单包双入口：`entry.authority`（隐藏窗口，host-tick）与 `entry.replica`（可见壁纸）。
-- `@lull/game-adapter-three`：自己驱动 rAF（`maxFps: 30`）、`setPixelRatio(dpr)` +
+- `@lull-ext/game-adapter-three`：自己驱动 rAF（`maxFps: 30`）、`setPixelRatio(dpr)` +
   `setSize(width, height, false)`、`suspended/stopped/failed` 停帧、
   `resumed/running` 恢复、`destroy` → `renderer.dispose()`。
 - 相机 aspect 在 `onFrame` 里跟随 canvas backing store，显示器几何变化后不会拉伸。

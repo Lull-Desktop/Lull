@@ -21,7 +21,7 @@ import type {
   QueueState,
   TrackQuery,
   TrackSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import {
   Clock,
   Download,

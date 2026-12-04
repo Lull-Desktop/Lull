@@ -9,7 +9,7 @@
  */
 import type { ExtensionType } from "./types.js";
 
-/** `@lull/create-extension` 自身的版本（与 package.json 一致，由 compat 脚本核对）。 */
+/** `@lull-ext/create-extension` 自身的版本（与 package.json 一致，由 compat 脚本核对）。 */
 export const CREATE_VERSION = "0.1.0";
 
 /** 模板基线版本：写进成功 JSON 的 `templateVersion`，随模板一起演进。 */
@@ -25,7 +25,7 @@ export const SDK_VERSIONS: Record<ExtensionType, string> = {
   widget: "0.3.1",
 };
 
-/** `@lull/extension-tools` 版本（extension-compat.json 的 `tools` 表）。 */
+/** `@lull-ext/extension-tools` 版本（extension-compat.json 的 `tools` 表）。 */
 export const EXTENSION_TOOLS_VERSION = "0.1.0";
 
 /** 模板 devDependencies 里固定的 Vite 精确版本。 */

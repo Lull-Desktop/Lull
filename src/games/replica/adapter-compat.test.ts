@@ -1,5 +1,5 @@
 /**
- * 类型契约：真实的 @lull/game-sdk/scene 客户端必须能直接传给 Canvas 适配器。
+ * 类型契约：真实的 @lull-ext/game-sdk/scene 客户端必须能直接传给 Canvas 适配器。
  * 这里只做编译期检查，不实际创建 canvas。
  */
 import { describe, expect, test } from "vitest";

@@ -53,7 +53,7 @@ export type LullSceneClient = {
 };
 
 export type ConnectLullSceneOptions = {
-  /** 替换传输层；测试用 `@lull/scene-sdk/testing` 的内存实现。 */
+  /** 替换传输层；测试用 `@lull-ext/scene-sdk/testing` 的内存实现。 */
   transport?: SceneTransport;
   /** 等待宿主 init 的超时；默认 10s。 */
   timeoutMs?: number;

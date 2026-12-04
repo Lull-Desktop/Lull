@@ -3,7 +3,7 @@
  *
  * 同一个游戏包同时包含 authority（逻辑/提交）与 replica（本页，只读渲染）。
  * 直接实现 docs/game-runtime.md 的 game.* 消息，正式游戏建议使用
- * `@lull/game-sdk/scene`；只读：没有 commitState / command / publishEvent。
+ * `@lull-ext/game-sdk/scene`；只读：没有 commitState / command / publishEvent。
  */
 (function () {
   "use strict";

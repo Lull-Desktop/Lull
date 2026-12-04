@@ -75,7 +75,7 @@ my-game/
   "engine": {
     "id": "canvas2d",
     "version": "1.0.0",
-    "adapter": "@lull/game-adapter-canvas",
+    "adapter": "@lull-ext/game-adapter-canvas",
     "renderMode": "canvas2d"
   },
 
@@ -210,7 +210,7 @@ Widget 拿不到写状态、启停实例、删除存档、修改授权的能力�
 ### 4.1 连接
 
 ```ts
-import { connectLullGame } from "@lull/game-sdk";
+import { connectLullGame } from "@lull-ext/game-sdk";
 
 const game = await connectLullGame();
 
@@ -292,7 +292,7 @@ game.onTick(async (tick) => {
 `host-tick` 的确定性约定（不满足会导致画面/存档在重放时漂移）：
 
 1. **模拟只由 tick 与命令驱动**；不要用 `setInterval` / `requestAnimationFrame` / `setTimeout` 推进游戏时间。
-2. 需要随机数时使用 `createSeededRandom(seed)`（`@lull/game-sdk` 导出），种子随存档持久化；不要直接用 `Math.random()`。
+2. 需要随机数时使用 `createSeededRandom(seed)`（`@lull-ext/game-sdk` 导出），种子随存档持久化；不要直接用 `Math.random()`。
 3. 不读取 `Date.now()` 做游戏逻辑；需要墙钟时用 `tick.wallClockMs` 或 `lifecycle.offlineMs`。
 4. 不要在 tick 里做渲染；渲染交给 replica 或 render state。
 5. 单次 tick 的提交最多一次；高频变化先累积，再在 tick 里合并提交。
@@ -368,7 +368,7 @@ await game.reportError({ code: "render.context-lost", message: "WebGL 上下文�
 
 ## 5. Replica 接入（包内入口 / Scene）
 
-> **P4 已落地**：`@lull/game-sdk/scene` 的 `connectLullGameRender()`、场景 manifest
+> **P4 已落地**：`@lull-ext/game-sdk/scene` 的 `connectLullGameRender()`、场景 manifest
 > `game` 绑定与 `game.*` 桥消息可用；壁纸宿主也能直接加载游戏包的
 > `entry.replica`（不需要 Scene）。游戏未运行时 resolve 为 `null`，渲染入口应回退到静态视觉。
 
@@ -411,7 +411,7 @@ await game.reportError({ code: "render.context-lost", message: "WebGL 上下文�
 ### 5.2 渲染桥
 
 ```ts
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 
 const game = await connectLullGameRender();
 if (!game) {
@@ -562,12 +562,12 @@ Controller 是独立窗口，有且只有两种载体，都由游戏 `game.json.
 binding、token 与事件都按游戏隔离。示例游戏仍使用不同的 id/label 以便在多个
 控制器窗口同时打开时直接区分。
 
-### 6.2 包内控制器（`@lull/game-sdk/controller`）
+### 6.2 包内控制器（`@lull-ext/game-sdk/controller`）
 
 页面由宿主壳加载，只通过 postMessage 桥通信；页面本身拿不到 Tauri IPC 与窗口 token。
 
 ```ts
-import { connectLullGameController } from "@lull/game-sdk/controller";
+import { connectLullGameController } from "@lull-ext/game-sdk/controller";
 
 const game = await connectLullGameController();
 console.log(game.context.controllerId);          // "panel"
@@ -589,7 +589,7 @@ if (!result.ok) showError(result.error);
 - 零构建页面也可以直接实现同一条壳协议，见
   `examples/games/living-world/controllers/panel`。
 
-### 6.3 外部 Widget 控制器（`@lull/game-sdk/widget`）
+### 6.3 外部 Widget 控制器（`@lull-ext/game-sdk/widget`）
 
 外部 Widget 控制器仍是受支持的载体（示例游戏不默认分发）：
 
@@ -618,8 +618,8 @@ if (!result.ok) showError(result.error);
 ```
 
 ```ts
-import { connectLullWidget } from "@lull/widget-sdk";
-import { connectLullGameWidget } from "@lull/game-sdk/widget";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
+import { connectLullGameWidget } from "@lull-ext/game-sdk/widget";
 
 const widget = await connectLullWidget();
 // 宿主打开控制器时已写入目标游戏，通常无需传 gameId：
@@ -673,7 +673,7 @@ pnpm games:samples:install
 
 ## 7. 引擎与 Adapter
 
-> **P4 状态**：`@lull/game-adapter-canvas`、`-phaser`、`-pixi`、`-three` 均已落地，
+> **P4 状态**：`@lull-ext/game-adapter-canvas`、`-phaser`、`-pixi`、`-three` 均已落地，
 > 并有对应单包示例（`examples/games/{phaser,pixi,three}-demo`）。
 
 ### 7.1 定位
@@ -712,10 +712,10 @@ interface LullEngineAdapter<TEngine = unknown> {
 ### 7.3 包名（P4）
 
 ```text
-@lull/game-adapter-canvas    # 原生 Canvas2D
-@lull/game-adapter-phaser    # Phaser.Game（loop/scale）
-@lull/game-adapter-pixi      # PIXI.Application（ticker/renderer）
-@lull/game-adapter-three     # THREE.WebGLRenderer（自驱 rAF）
+@lull-ext/game-adapter-canvas    # 原生 Canvas2D
+@lull-ext/game-adapter-phaser    # Phaser.Game（loop/scale）
+@lull-ext/game-adapter-pixi      # PIXI.Application（ticker/renderer）
+@lull-ext/game-adapter-three     # THREE.WebGLRenderer（自驱 rAF）
 ```
 
 四个包都是**零运行时依赖**：不 import 引擎类型，用结构化类型接收引擎实例，
@@ -735,8 +735,8 @@ interface LullEngineAdapter<TEngine = unknown> {
 Canvas 适配器用法（游戏包自己 import 并打包，宿主不加载）：
 
 ```ts
-import { createCanvasGameRenderer } from "@lull/game-adapter-canvas";
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { createCanvasGameRenderer } from "@lull-ext/game-adapter-canvas";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 
 const game = await connectLullGameRender();
 if (game) {
@@ -754,7 +754,7 @@ if (game) {
 
 ```ts
 import { Application } from "pixi.js";
-import { createPixiGameAdapter } from "@lull/game-adapter-pixi";
+import { createPixiGameAdapter } from "@lull-ext/game-adapter-pixi";
 
 const adapter = createPixiGameAdapter<Application>({
   game,
@@ -802,10 +802,10 @@ WebGL 是首期主要图形能力基线；WebGPU 不是运行所有游戏的必�
 
 ### 7.6 稳定性探针（P3）
 
-`@lull/game-sdk/diagnostics` 提供页面级采样，用于填写稳定性报告：
+`@lull-ext/game-sdk/diagnostics` 提供页面级采样，用于填写稳定性报告：
 
 ```ts
-import { createStabilityProbe } from "@lull/game-sdk/diagnostics";
+import { createStabilityProbe } from "@lull-ext/game-sdk/diagnostics";
 
 const probe = createStabilityProbe({ canvas: webglCanvas });
 probe.start();
@@ -873,7 +873,7 @@ Lull 的游戏定位是 Ambient Game（见 [Ambient Game 需求澄清](<./Lull A
 
 必须遵守：
 
-1. 游戏代码只能通过 `@lull/game-sdk` 与宿主通信，不直接调用 Tauri IPC。
+1. 游戏代码只能通过 `@lull-ext/game-sdk` 与宿主通信，不直接调用 Tauri IPC。
 2. 不读取/写入宿主文件系统；不尝试枚举窗口、创建窗口、操作 Widget。
 3. 不通过修改消息里的 `role` / `instanceId` / `authorityEpoch` 尝试提权；宿主按窗口 label 认定身份。
 4. 不把 `authorityToken` 或任何宿主凭据写进日志、状态、事件、渲染态。
@@ -904,7 +904,7 @@ Lull 的游戏定位是 Ambient Game（见 [Ambient Game 需求澄清](<./Lull A
 
 - 纯 Vite/esbuild 打包成静态产物即可；不需要 Lull 专属构建工具。
 - 入口必须是相对 `.html`；HTML 内的 `<script>` 由资源协议注入 nonce，不要自带 nonce。
-- TypeScript 项目直接依赖 `@lull/game-sdk`（P1 起随仓库 `packages/game-sdk` 提供，后续可发布 npm）。
+- TypeScript 项目直接依赖 `@lull-ext/game-sdk`（P1 起随仓库 `packages/game-sdk` 提供，后续可发布 npm）。
 
 ### 10.3 打包与安装
 
@@ -930,7 +930,7 @@ node scripts/install-game-examples.mjs my-game # 安装 dist 到用户游戏目�
 | `examples/games/three-demo` | P4 | Three.js 单包示例：适配器自驱 rAF，`setPixelRatio` + 相机 aspect 跟随；自带包内控制器 |
 | `examples/scenes/living-world` | P2 | 只读 Scene 绑定：canvas 绘制植物/水位，走 `game.*` 桥 |
 
-> `@lull/game-adapter-canvas` 没有独立示例包：它由 4 项单测与
+> `@lull-ext/game-adapter-canvas` 没有独立示例包：它由 4 项单测与
 > `src/games/replica/adapter-compat.test.ts` 的编译期契约覆盖，用法见 §7.3。
 
 ### 10.5 示例打包

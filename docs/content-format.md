@@ -94,7 +94,7 @@ scenes/<name>/
 - `entry` 必须是 `.html`，相对包根目录，禁止 `..` / 绝对路径 / 反斜杠；
 - **静态包**：只允许 HTML / CSS，iframe 空 `sandbox`，JavaScript 不执行；
 - **脚本包**：声明 `wallpaper.script`，iframe 使用 `sandbox="allow-scripts"`，脚本通过
-  [`@lull/scene-sdk`](../packages/scene-sdk/README.md) 读取参数/几何/同步相位；
+  [`@lull-ext/scene-sdk`](../packages/scene-sdk/README.md) 读取参数/几何/同步相位；
   资源协议会下发 nonce CSP，只允许包内资源；
 - 所有资源使用相对路径；CSP 默认阻止远程脚本、字体、图片与音频；
 - **视频文件暂不允许作为内容包素材**：安装器单文件上限 8 MiB、整包 64 MiB，
@@ -275,7 +275,7 @@ scene 支持同 id **覆盖安装**（本地手动更新：旧目录备份后替
 - 脚本场景运行在 `sandbox="allow-scripts"` 的 opaque-origin iframe：没有同源存储、
   Cookie 或宿主 DOM 读取权限，只能通过 `window.parent.postMessage` 与宿主桥通信；
   内容协议注入 nonce CSP，默认禁止远程资源；
-- 场景只能通过 `@lull/scene-sdk` 的桥读取宿主下发的帧，没有写配置、创建窗口或
+- 场景只能通过 `@lull-ext/scene-sdk` 的桥读取宿主下发的帧，没有写配置、创建窗口或
   调用原生/任意 Rust 命令的入口；
 - 宿主不执行内容包里的任意 Node/Rust 代码；
 - 不把「能加载 HTML / 能跑沙箱脚本」当成「安全插件系统」；

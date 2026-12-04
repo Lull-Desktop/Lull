@@ -3,7 +3,7 @@ import type {
   NoiseAsset,
   NoiseAssetQuery,
   Page,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import {
   act,
   fireEvent,

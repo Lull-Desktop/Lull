@@ -1,5 +1,5 @@
 {
-  "name": "@lull/website",
+  "name": "@lull-ext/website",
   "version": "0.3.1",
   "private": true,
   "type": "module",

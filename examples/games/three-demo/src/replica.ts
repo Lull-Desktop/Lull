@@ -2,10 +2,10 @@
  * Ambient Embers · Three.js replica（`entry.replica`）。
  *
  * 一个包同时包含 authority 与 replica；本页只读渲染，使用
- * `@lull/game-adapter-three` 驱动 rAF 循环、DPI 与生命周期。
+ * `@lull-ext/game-adapter-three` 驱动 rAF 循环、DPI 与生命周期。
  */
-import { createThreeGameAdapter } from "@lull/game-adapter-three";
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { createThreeGameAdapter } from "@lull-ext/game-adapter-three";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 import * as THREE from "three";
 
 type Ember = { x: number; y: number; size: number; hue: number };

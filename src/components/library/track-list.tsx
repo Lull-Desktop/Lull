@@ -10,7 +10,7 @@
  */
 "use client";
 
-import type { TrackSummary } from "@lull/media-sdk";
+import type { TrackSummary } from "@lull-ext/media-sdk";
 import { Heart, Pencil, Play, Plus, Square, Trash2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";

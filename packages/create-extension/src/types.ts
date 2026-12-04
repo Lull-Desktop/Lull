@@ -1,7 +1,7 @@
 /**
  * 创建器共享类型：扩展类型、子进程结果、命令行结果与结构化错误。
  *
- * JSON 契约（schemaVersion 1）与 `@lull/extension-tools` 的 CLI 保持一致：
+ * JSON 契约（schemaVersion 1）与 `@lull-ext/extension-tools` 的 CLI 保持一致：
  * stdout 只出现单个 JSON 对象，进度与子进程日志走 stderr。
  */
 

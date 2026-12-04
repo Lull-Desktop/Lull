@@ -5,11 +5,11 @@
  * `connectLullGameRender()` 在浏览器预览、游戏未运行等场景返回 `null`，
  * 此时绘制静态回退画面，而不是报错。
  */
-import type { GameSnapshot } from "@lull/game-sdk";
+import type { GameSnapshot } from "@lull-ext/game-sdk";
 import {
   connectLullGameRender,
   type LullGameRenderClient,
-} from "@lull/game-sdk/scene";
+} from "@lull-ext/game-sdk/scene";
 
 const MAX_WATER = 30;
 

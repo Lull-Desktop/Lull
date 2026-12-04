@@ -1,4 +1,4 @@
-import type { SceneFrame } from "@lull/scene-sdk";
+import type { SceneFrame } from "@lull-ext/scene-sdk";
 import { beforeEach, describe, expect, test } from "vitest";
 import { applyEnvironment, applySceneFrame, canvasFont } from "./scene";
 

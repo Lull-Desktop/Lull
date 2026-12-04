@@ -64,7 +64,7 @@ the-hill/
     ├── js/script.js
     ├── js/three.min.js
     ├── js/jquery.min.js
-    └── vendor/scene-sdk/         # @lull/scene-sdk 运行时副本
+    └── vendor/scene-sdk/         # @lull-ext/scene-sdk 运行时副本
 ```
 
 ## 维护提示

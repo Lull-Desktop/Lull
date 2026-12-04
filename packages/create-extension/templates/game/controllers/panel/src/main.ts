@@ -4,11 +4,11 @@
  * 宿主用 `/game-controller` 壳加载本页，注入 `init`（含 context 与首份快照）。
  * 控制器只能读快照、发命令，不能写状态；游戏未运行时显示「游戏未运行」。
  */
-import type { GameSnapshot } from "@lull/game-sdk";
+import type { GameSnapshot } from "@lull-ext/game-sdk";
 import {
   connectLullGameController,
   type LullGameControllerClient,
-} from "@lull/game-sdk/controller";
+} from "@lull-ext/game-sdk/controller";
 
 const SEED_COMMAND = "seed.plant";
 const WATER_COMMAND = "water.plant";

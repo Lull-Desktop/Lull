@@ -72,7 +72,7 @@
 | 新功能槽位 | 宿主发布 Slot 定义 + Host Service / 能力 | 宿主决定 | 未来「睡眠定时器」Slot |
 
 > 可安装的最小参考实现：[`examples/widgets/mini-player`](../examples/widgets/mini-player)。
-> 它只使用 `@lull/widget-sdk` + `@lull/media-sdk/widget`，声明 `music-player`，可用来验证
+> 它只使用 `@lull-ext/widget-sdk` + `@lull-ext/media-sdk/widget`，声明 `music-player`，可用来验证
 > 替换、切回、关闭、结束、停用与卸载。构建/安装命令见该目录的 README。
 
 > Slot 互斥只约束声明了 `provides` 的扩展。一个声明了 `media.player.control` 但未声明
@@ -134,7 +134,7 @@
 | 已知 Slot 但缺必需能力 | 安装 / 预览拒绝 `manifest.provider-capability-missing` |
 
 `provides` 不参与能力授权，不新增 `widget.provider` 能力。插件仍只能通过
-`@lull/widget-sdk` 与 `@lull/media-sdk` 访问宿主；不能切换 Slot、停止其他扩展、修改
+`@lull-ext/widget-sdk` 与 `@lull-ext/media-sdk` 访问宿主；不能切换 Slot、停止其他扩展、修改
 `.slots.json`。
 
 ## 4. Slot 注册表
@@ -273,7 +273,7 @@ unavailable（Selected 存在但资格不足）──启用/补授权──► s
 
 - `widget_package_ready`：宿主壳页在 iframe load / SDK ready 后调用，通知 Rust；
   加入 `window-widgets` capability，插件 iframe 不能直接调用。
-- Provider 包必须通过 `@lull/widget-sdk` 连接；SDK 收到宿主 `init` 后会**补发一次** `ready`，
+- Provider 包必须通过 `@lull-ext/widget-sdk` 连接；SDK 收到宿主 `init` 后会**补发一次** `ready`，
   避免首次 ready 先于宿主监听器而丢失。宿主壳对 Provider 只认 SDK ready，不把 iframe
   load 当作可用。
 

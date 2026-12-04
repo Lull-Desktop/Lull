@@ -1,6 +1,6 @@
 /**
  * 示例脚本场景：Setting 改参数 → 宿主热更 URL 哈希 → SceneHost 重算帧 →
- * `@lull/scene-sdk` 的 `onFrame` 把新参数送到这里。
+ * `@lull-ext/scene-sdk` 的 `onFrame` 把新参数送到这里。
  *
  * 构建：pnpm scenes:samples:build
  */
@@ -8,7 +8,7 @@ import {
   connectLullScene,
   type SceneFrame,
   syncedDelayMs,
-} from "@lull/scene-sdk";
+} from "@lull-ext/scene-sdk";
 
 function apply(frame: SceneFrame): void {
   const root = document.documentElement;

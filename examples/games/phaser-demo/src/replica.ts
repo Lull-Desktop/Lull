@@ -2,10 +2,10 @@
  * Ambient Embers · Phaser replica（`entry.replica`）。
  *
  * 一个包同时包含 authority 与 replica；本页只读渲染，使用
- * `@lull/game-adapter-phaser` 把 LULL 生命周期接到 Phaser 的 loop/scale。
+ * `@lull-ext/game-adapter-phaser` 把 LULL 生命周期接到 Phaser 的 loop/scale。
  */
-import { createPhaserGameAdapter } from "@lull/game-adapter-phaser";
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { createPhaserGameAdapter } from "@lull-ext/game-adapter-phaser";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 import Phaser from "phaser";
 
 type Ember = { x: number; y: number; size: number; hue: number };

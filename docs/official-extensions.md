@@ -30,7 +30,7 @@
 
 官方扩展 = **按同一套 Widget 标准构建、由安装包携带、由宿主按来源识别的包**。
 它仍运行在 `sandbox="allow-scripts"` 的不透明源 iframe 里，宿主能力仍只能走
-`@lull/widget-sdk` 的 postMessage 桥；与第三方扩展的唯一区别是**分发方式与授权策略**。
+`@lull-ext/widget-sdk` 的 postMessage 桥；与第三方扩展的唯一区别是**分发方式与授权策略**。
 
 ## 1. 目标与边界
 
@@ -184,7 +184,7 @@ extensions/dist/lull.bamboo/
 extensions/
   official/
     _shared/                  # 构建期声明（virtual messages 类型等）
-    noise/                    # P3 已迁移：React + CSS Modules，只依赖 @lull/*-sdk
+    noise/                    # P3 已迁移：React + CSS Modules，只依赖 @lull-ext/*-sdk
       widget.json
       index.html
       src/
@@ -224,7 +224,7 @@ extensions/
 2. Widget：Vite 构建 `index.html` 到 `extensions/dist/<id>/`，复制 `widget.json` / `assets/`；
    Scene：Vite 构建到 `extensions/dist/<id>/<entry 目录>/`，复制 `catalog.json` 到产物根目录；
 3. Vite 配置：`base: "./"`、`target: es2022`、React 插件、CSS Modules 原生支持；
-   `@lull/widget-sdk` / `@lull/scene-sdk` / `@lull/media-sdk` alias 到
+   `@lull-ext/widget-sdk` / `@lull-ext/scene-sdk` / `@lull-ext/media-sdk` alias 到
    `packages/*/dist`（构建前由 `ensureSdkDist` 按需编译）；
 4. Widget 的 `messages.js` 由 `virtual:lull-messages` 插件生成；Scene 不强制使用消息表；
 5. 校验：`Skill/lull-extension/lib/validate.mjs`（strict）+ 无远程 URL、无

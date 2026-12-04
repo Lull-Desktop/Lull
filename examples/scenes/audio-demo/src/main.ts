@@ -3,7 +3,7 @@
  *
  * 数据链路：Media Engine（20Hz 特征提取）→ Rust Audio Reactive Service
  * （归一化 + 平滑 + 多屏共享）→ Tauri 定向事件 → 壁纸页 → `postMessage`
- * → `@lull/scene-sdk` 的 `scene.audio`。
+ * → `@lull-ext/scene-sdk` 的 `scene.audio`。
  *
  * 映射约定：
  * - `level.normalized` → 整体呼吸/亮度（连续量，按 rAF 插值）；
@@ -18,7 +18,7 @@ import {
   connectLullScene,
   type SceneFrame,
   smoothAudioValue,
-} from "@lull/scene-sdk";
+} from "@lull-ext/scene-sdk";
 
 type AudioKey =
   | "energy"

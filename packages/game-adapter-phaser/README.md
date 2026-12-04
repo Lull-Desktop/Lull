@@ -1,4 +1,4 @@
-# @lull/game-adapter-phaser
+# @lull-ext/game-adapter-phaser
 
 Phaser 渲染适配器（P4）。**宿主不加载、不依赖**本包；由游戏包的 `entry.replica` 自己 import 并打包。
 
@@ -12,8 +12,8 @@ Phaser 渲染适配器（P4）。**宿主不加载、不依赖**本包；由游�
 
 ```ts
 import Phaser from "phaser";
-import { createPhaserGameAdapter } from "@lull/game-adapter-phaser";
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { createPhaserGameAdapter } from "@lull-ext/game-adapter-phaser";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 
 const game = await connectLullGameRender();
 if (game) {

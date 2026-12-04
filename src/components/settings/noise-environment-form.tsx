@@ -1,6 +1,6 @@
 // biome-ignore-all lint/correctness/noUndeclaredDependencies: workspace package
 "use client";
-import type { LullMediaClient } from "@lull/media-sdk";
+import type { LullMediaClient } from "@lull-ext/media-sdk";
 import { type SetStateAction, useEffect, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {

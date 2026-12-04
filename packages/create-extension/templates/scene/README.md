@@ -1,6 +1,6 @@
 # __EXT_NAME__
 
-Lull 壁纸场景（scene）模板：TypeScript + Vite + [`@lull/scene-sdk`](https://www.npmjs.com/package/@lull/scene-sdk)，
+Lull 壁纸场景（scene）模板：TypeScript + Vite + [`@lull-ext/scene-sdk`](https://www.npmjs.com/package/@lull-ext/scene-sdk)，
 零运行时依赖。画布渲染一个由宿主参数驱动的光晕环与漂浮粒子，可直接 `npm run dev` 预览、`npm run pack`
 产出可安装 ZIP。
 

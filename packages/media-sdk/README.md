@@ -1,11 +1,11 @@
-# @lull/media-sdk
+# @lull-ext/media-sdk
 
 Lull Media Service 的 TypeScript 客户端。
 
 ## 官方窗口
 
 ```ts
-import { createMediaClient } from "@lull/media-sdk";
+import { createMediaClient } from "@lull-ext/media-sdk";
 
 const media = createMediaClient();
 await media.connect({ topics: ["noise.session.changed"] });
@@ -23,8 +23,8 @@ Tauri 环境自动使用 `media_call` / `media_connect`；测试传入 `transpor
 拿不到 Tauri IPC 或 bridge token。
 
 ```ts
-import { connectLullWidget } from "@lull/widget-sdk";
-import { createWidgetMediaClient } from "@lull/media-sdk/widget";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
+import { createWidgetMediaClient } from "@lull-ext/media-sdk/widget";
 
 const lull = await connectLullWidget();
 const media = createWidgetMediaClient({
@@ -37,7 +37,7 @@ await media.connect({ topics: ["noise.session.changed"] });
 ## React
 
 ```tsx
-import { LullMediaProvider, useNoiseSession } from "@lull/media-sdk/react";
+import { LullMediaProvider, useNoiseSession } from "@lull-ext/media-sdk/react";
 
 function Mixer() {
   const session = useNoiseSession();

@@ -16,7 +16,7 @@
 
 ## 0. 一句话
 
-生产环境只有一套契约：**标准 Widget 包 + `@lull/widget-sdk` / `@lull/media-sdk` +
+生产环境只有一套契约：**标准 Widget 包 + `@lull-ext/widget-sdk` / `@lull-ext/media-sdk` +
 不透明源 iframe**。开发环境分三级：构建监听（零宿主改动）→ Vite 开发服务器 + HMR
 （仅 debug 构建、仅 loopback）→ 单命令编排。React 侧只有一个根 Provider 和一个
 **共享媒体连接 Hub**；禁止每个 hook 各自 `connect` / `disconnect`。
@@ -38,18 +38,18 @@
 
 | 原内置依赖 | 包内替代 |
 | --- | --- |
-| `@/hooks/use-media-client`、`createMediaClient` | `createWidgetMediaClient({ request, onMediaEvent })`（`@lull/media-sdk/widget`） |
-| `@/hooks/use-player-session` | `usePlayerSession` from `@lull/media-sdk/react`（共享媒体 Hub，见 2.4） |
-| `@/sdk/widget`（hide / minimize / drag / resize / align） | `@lull/widget-sdk` 的 `lull.close() / minimize() / startDrag() / requestResize() / alignPlayer()` |
-| `@/sdk/widget/react`（theme / fit / state） | `@lull/widget-sdk/react` + 包内 `_shared` 钩子 |
+| `@/hooks/use-media-client`、`createMediaClient` | `createWidgetMediaClient({ request, onMediaEvent })`（`@lull-ext/media-sdk/widget`） |
+| `@/hooks/use-player-session` | `usePlayerSession` from `@lull-ext/media-sdk/react`（共享媒体 Hub，见 2.4） |
+| `@/sdk/widget`（hide / minimize / drag / resize / align） | `@lull-ext/widget-sdk` 的 `lull.close() / minimize() / startDrag() / requestResize() / alignPlayer()` |
+| `@/sdk/widget/react`（theme / fit / state） | `@lull-ext/widget-sdk/react` + 包内 `_shared` 钩子 |
 | `@/paraglide/messages` | 构建期 `virtual:lull-messages`（来自 `i18n/messages/*.json`） |
 | `widgetStorageKey` / `readWidgetStorage` | `lull.getState / setState`（异步，prefs 合并成单键） |
 | `@/components/ui/*`、`@/lib/*` | 包内自绘（CSS Modules）或只依赖 `lucide-react` 等 npm 包 |
 
 强制规则（构建与 CI 检查）：
 
-- 只允许 `@lull/widget-sdk`、`@lull/widget-sdk/react`、`@lull/media-sdk`、
-  `@lull/media-sdk/react`、`@lull/media-sdk/widget`；测试可用 `@lull/*/testing`。
+- 只允许 `@lull-ext/widget-sdk`、`@lull-ext/widget-sdk/react`、`@lull-ext/media-sdk`、
+  `@lull-ext/media-sdk/react`、`@lull-ext/media-sdk/widget`；测试可用 `@lull-ext/*/testing`。
 - 禁止 `@/`、`../src`、`@tauri-apps/api`、`window.__TAURI_INTERNALS__`、`localStorage`、
   `sessionStorage`、`eval`、远程 URL。
 - React / ReactDOM 打进包内（iframe 是独立文档），不要 externalize 到宿主。
@@ -128,7 +128,7 @@ useLibrary     ──┘        │
 5. **能力过滤**：hub 只请求清单已声明且已授权的能力对应 topic；未授权的域保持空状态，
    `capability.denied` 在诊断面板可见。
 
-公开 API（`@lull/media-sdk/react`，Experimental）：
+公开 API（`@lull-ext/media-sdk/react`，Experimental）：
 
 ```ts
 const status = useMediaStatus();            // { connected, error, revision }
@@ -139,7 +139,7 @@ useMediaEvent("library.changed", () => {});
 
 `useNoiseSession` / `useNoiseLibrary` / `useNoisePresets` 的现有签名保持不变，内部从
 `NoiseStore` 迁到 hub；新增 `usePlayerSession` / `useQueue`，供官方播放器与第三方复用。
-`@lull/media-sdk/widget` 的传输层不变。
+`@lull-ext/media-sdk/widget` 的传输层不变。
 
 ### 2.5 桥协议与版本握手
 
@@ -256,7 +256,7 @@ Tauri 的 `devCsp` 是否实际注入。任一不成立就回退 Tier 1（watch 
 | --- | --- |
 | 扩展组件 / 样式 / 文案 | Tier 2 HMR，无需重启 |
 | 扩展入口、Provider、SDK 调用方式 | iframe 整页 reload；必要时 `extensions_dev_reload` |
-| `@lull/*-sdk` 源码 | 另起 `pnpm sdk:watch`（tsc --watch）更新 dist；Vite 监听 dist 后整页刷新；改了桥协议同时重启宿主 |
+| `@lull-ext/*-sdk` 源码 | 另起 `pnpm sdk:watch`（tsc --watch）更新 dist；Vite 监听 dist 后整页刷新；改了桥协议同时重启宿主 |
 | 宿主壳 / Rust / 命令 / CSP | 重启 `pnpm dev`；`widgets:check` 校验命令与 capability |
 | `widget.json` 能力 / 窗口 | 重开窗口或重新挂载；授权在扩展中心逐项确认 |
 | i18n 消息 | Vite 插件监听 `i18n/messages/*.json`，重新生成 `virtual:lull-messages`；宿主侧需 `pnpm i18n:compile` 或重启 |
@@ -302,7 +302,7 @@ esbuild 继续服务 `examples/widgets/*` 的第三方示例。新增 `vite` 为
 
 - `scripts/lib/extension-vite.config.mjs`：导出 `createExtensionConfig({ id, port })`：
   - `root` = 扩展目录，`base: "./"`（生产）、`build.outDir` = `extensions/dist/<id>`；
-  - `resolve.alias`：`@lull/widget-sdk` / `@lull/media-sdk` → `packages/*/dist`
+  - `resolve.alias`：`@lull-ext/widget-sdk` / `@lull-ext/media-sdk` → `packages/*/dist`
     （与发布物一致；不要把源码 alias 进 Vite，SDK 源码用 `.js` 扩展名导入，
     需要额外的 `.js→.ts` 插件，容易造成 dev/prod 两套解析）；
   - `server.fs.allow: [repoRoot]`（无 pnpm workspace，默认 allow 可能挡住 `packages/`）；
@@ -326,13 +326,13 @@ esbuild 继续服务 `examples/widgets/*` 的第三方示例。新增 `vite` 为
 ### 4.3 类型、lint 与边界检查
 
 - 根 `tsconfig.json` 的 `include` 已覆盖 `**/*.ts(x)`，扩展源码直接参与 `pnpm typecheck`；
-  `@lull/*` 走现有 paths。
+  `@lull-ext/*` 走现有 paths。
 - `biome.json` 的 `files.includes` 增加 `extensions/**`；注意仓库基线已有存量 lint 报错，
   新目录按「不新增错误」验收。
 - `scripts/check-extension-imports.mjs`（新）：扫描源码里的禁用导入 / API；`extensions:check`
   先跑它，再跑 `Skill/lull-extension/lib/validate.mjs`（strict，能力白名单按 P2 补齐）。
-- `vitest` 自动收集 `extensions/**/*.test.tsx`；组件测试用 `@lull/widget-sdk/testing`
-  的 `createMemoryTransport` 与 `@lull/media-sdk/testing`，不需要真宿主。
+- `vitest` 自动收集 `extensions/**/*.test.tsx`；组件测试用 `@lull-ext/widget-sdk/testing`
+  的 `createMemoryTransport` 与 `@lull-ext/media-sdk/testing`，不需要真宿主。
 
 ### 4.4 独立 UI 预览（mock 模式）
 
@@ -419,7 +419,7 @@ esbuild 继续服务 `examples/widgets/*` 的第三方示例。新增 `vite` 为
 1. **官方扩展统一用 Vite（替代 P0 文档里的 esbuild）**：建议是；esbuild 只保留给
    `examples/widgets/*`。理由是 React Fast Refresh、CSS Modules、资源处理与 dev server
    共用一套配置。
-2. **Hub 先放包内还是直接进 media-sdk**：建议 P2 就进 `@lull/media-sdk/react`（第三方
+2. **Hub 先放包内还是直接进 media-sdk**：建议 P2 就进 `@lull-ext/media-sdk/react`（第三方
    React 组合会遇到同样问题），官方 `_shared` 只做薄封装；若风险高，先包内、P4 上游。
 3. **Tier 3 是否自动挂载**：建议不自动；首次挂载必须用户在设置页确认。
 4. **是否允许第三方用 dev server**：建议允许（同一套 `extension::dev`，release 禁用），
@@ -428,7 +428,7 @@ esbuild 继续服务 `examples/widgets/*` 的第三方示例。新增 `vite` 为
 
 ## 10. 验收
 
-- [ ] 官方扩展只依赖 `@lull/*`；`check-extension-imports` 对 `@/`、Tauri API、存储 API 零命中。
+- [ ] 官方扩展只依赖 `@lull-ext/*`；`check-extension-imports` 对 `@/`、Tauri API、存储 API 零命中。
 - [ ] Tier 1：改组件 → 点重载 → 生效；Tier 2：改组件 < 1s 可见，改 CSS 即时。
 - [ ] HMR 整页 reload 后：握手成功、KV 读取正确、媒体快照恢复、主题/语言保持。
 - [ ] 同一窗口同时使用 player + queue + library（或 noise）hook 时，连接不被互相覆盖。

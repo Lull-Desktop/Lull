@@ -2,7 +2,7 @@
  * React 适配层：把客户端放进 Context，并提供状态/主题/视口 hooks。
  *
  * 用 `createElement` 而不是 JSX，消费者不需要额外配置 JSX 转换；
- * 本模块只在 `@lull/widget-sdk/react` 子路径里引用 `react`。
+ * 本模块只在 `@lull-ext/widget-sdk/react` 子路径里引用 `react`。
  */
 import {
   createContext,

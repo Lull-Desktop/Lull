@@ -173,8 +173,8 @@ describe("widget 模板展开", () => {
       typecheck: "tsc --noEmit",
       check: "npm run build && lull-ext-tools check dist --strict",
     });
-    expect(pkg.dependencies?.["@lull/widget-sdk"]).toBe("0.3.1");
-    expect(pkg.devDependencies?.["@lull/extension-tools"]).toBe("0.1.0");
+    expect(pkg.dependencies?.["@lull-ext/widget-sdk"]).toBe("0.3.1");
+    expect(pkg.devDependencies?.["@lull-ext/extension-tools"]).toBe("0.1.0");
     expect(pkg.devDependencies?.vite).toBe("7.3.1");
     expect(pkg.devDependencies?.typescript).toBe("5.9.3");
 
@@ -220,7 +220,7 @@ describe("scene 模板展开", () => {
 
     const pkg = readJson(join(target, "package.json")) as GeneratedPackageJson;
     expect(pkg.name).toBe("lull-scene-demo");
-    expect(pkg.dependencies?.["@lull/scene-sdk"]).toBe("0.4.0");
+    expect(pkg.dependencies?.["@lull-ext/scene-sdk"]).toBe("0.4.0");
     expect(created.files).toContain("scenes/garden/src/style.css");
   });
 });
@@ -256,8 +256,8 @@ describe("game 模板展开", () => {
 
     const pkg = readJson(join(target, "package.json")) as GeneratedPackageJson;
     expect(pkg.name).toBe("lull-game-garden");
-    expect(pkg.dependencies?.["@lull/game-sdk"]).toBe("0.1.0");
-    expect(pkg.devDependencies?.["@lull/extension-tools"]).toBe("0.1.0");
+    expect(pkg.dependencies?.["@lull-ext/game-sdk"]).toBe("0.1.0");
+    expect(pkg.devDependencies?.["@lull-ext/extension-tools"]).toBe("0.1.0");
   });
 });
 

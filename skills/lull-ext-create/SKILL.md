@@ -1,8 +1,8 @@
 ---
 name: lull-ext-create
-description: "Creates a new local Lull extension development project from an empty directory: confirms exactly one type (game, scene, or widget), runs the non-interactive @lull/create-extension CLI with --json, parses the result, handles argument/generation/install/verification failures without deleting anything, starts the Vite mock-host preview, and hands over to the generated AGENTS.md and installed SDK docs. Use when the user wants to create, set up, scaffold, or initialize a Lull extension project or environment; when they ask for a Lull plugin, tool window, wallpaper scene, ambient game, or content package project; or when an empty directory should become a Lull extension. Not for deploying or publishing, editing the Lull app (src/, src-tauri/), writing code in an existing project, or debugging the host."
+description: "Creates a new local Lull extension development project from an empty directory: confirms exactly one type (game, scene, or widget), runs the non-interactive @lull-ext/create-extension CLI with --json, parses the result, handles argument/generation/install/verification failures without deleting anything, starts the Vite mock-host preview, and hands over to the generated AGENTS.md and installed SDK docs. Use when the user wants to create, set up, scaffold, or initialize a Lull extension project or environment; when they ask for a Lull plugin, tool window, wallpaper scene, ambient game, or content package project; or when an empty directory should become a Lull extension. Not for deploying or publishing, editing the Lull app (src/, src-tauri/), writing code in an existing project, or debugging the host."
 license: GPL-3.0-or-later
-compatibility: "Requires Node.js >= 22.12 (default 24 LTS), npm/npx on PATH, and network access to the npm registry (npm view @lull/create-extension version). Works from any empty directory on Windows PowerShell, Linux, and macOS. No Lull checkout, Rust/Tauri, pnpm, or browser automation needed; the Lull desktop app is only required to install and test the packed ZIP. The creator writes only inside the chosen project directory."
+compatibility: "Requires Node.js >= 22.12 (default 24 LTS), npm/npx on PATH, and network access to the npm registry (npm view @lull-ext/create-extension version). Works from any empty directory on Windows PowerShell, Linux, and macOS. No Lull checkout, Rust/Tauri, pnpm, or browser automation needed; the Lull desktop app is only required to install and test the packed ZIP. The creator writes only inside the chosen project directory."
 metadata:
   version: "0.1.0"
   argument-hint: "create one Lull extension project (game | scene | widget) in this empty directory"
@@ -16,11 +16,11 @@ entry point of the three-layer flow:
 | Layer | Owns |
 | --- | --- |
 | this skill (`lull-ext-create`) | understanding the request, confirming one type, invoking the creator, handling failures, starting the preview, handing over |
-| `@lull/create-extension` | deterministic scaffold + `npm install` + `npm run check`, returning one JSON result |
+| `@lull-ext/create-extension` | deterministic scaffold + `npm install` + `npm run check`, returning one JSON result |
 | the generated project (`AGENTS.md`, `README.md`, installed SDKs) | project structure, host hard rules, commands, SDK API docs |
 
 **Do not duplicate SDK API documentation here.** Once the project exists, the generated
-`AGENTS.md` and the installed `node_modules/@lull/*-sdk/README.md` + `*.d.ts` own every API
+`AGENTS.md` and the installed `node_modules/@lull-ext/*-sdk/README.md` + `*.d.ts` own every API
 detail. This skill only creates and validates the project.
 
 ## When to use / when not to
@@ -40,7 +40,7 @@ the host. A non-empty directory that already contains `widget.json`, `catalog.js
    -Recurse -Force`, or "clean the directory first" to get past a failure. If the directory is
    not empty, stop and talk to the user.
 2. **Never hand-write the scaffold and never copy templates from the Lull repo.** The
-   `@lull/create-extension` CLI is the only supported entry point. No manual `widget.json`,
+   `@lull-ext/create-extension` CLI is the only supported entry point. No manual `widget.json`,
    `catalog.json`, `game.json`, `vite.config.ts`, or `package.json`.
 3. **Never vendor SDKs or use a Lull SDK cache.** Dependencies come from the npm registry at
    the exact versions the generated `package.json` pins. (`npx`'s own package cache is normal
@@ -71,7 +71,7 @@ Get-Location
 Get-ChildItem -Force
 node -v
 npm -v
-npm view @lull/create-extension version
+npm view @lull-ext/create-extension version
 ```
 
 ```bash
@@ -80,7 +80,7 @@ pwd
 ls -A
 node -v
 npm -v
-npm view @lull/create-extension version
+npm view @lull-ext/create-extension version
 ```
 
 The directory must be **effectively empty**: empty, or containing only `.git`, `.gitignore`, or
@@ -97,7 +97,7 @@ Environment gate:
 - `node -v` must report **>= 22.12** (default target: 24 LTS). An older Node is an environment
   failure — report the required version; do not try to install Node yourself.
 - `npm -v` must succeed (`npx` ships with npm).
-- `npm view @lull/create-extension version` must return a version. `E404` means the public
+- `npm view @lull-ext/create-extension version` must return a version. `E404` means the public
   package/mirror is not published yet: report it and stop — do not hand-write the scaffold.
   `ENOTFOUND` / `ETIMEDOUT` / proxy errors mean the registry is unreachable: report the
   configured registry (`npm config get registry`) and the network/proxy problem.
@@ -117,12 +117,12 @@ and ask them to pick **one**:
 
 | Option | `--type` | What it is | Default SDK |
 | --- | --- | --- | --- |
-| **Game** | `game` | A desktop ambient game package: authority logic, replica renderer, and controller windows in one package. | `@lull/game-sdk` |
-| **Scene** | `scene` | A wallpaper scene content package with user-tunable parameters, shipped as one scene. | `@lull/scene-sdk` |
-| **Widget** | `widget` | A small sandboxed tool window (timer, player, counter...) drawn inside a host window. | `@lull/widget-sdk` |
+| **Game** | `game` | A desktop ambient game package: authority logic, replica renderer, and controller windows in one package. | `@lull-ext/game-sdk` |
+| **Scene** | `scene` | A wallpaper scene content package with user-tunable parameters, shipped as one scene. | `@lull-ext/scene-sdk` |
+| **Widget** | `widget` | A small sandboxed tool window (timer, player, counter...) drawn inside a host window. | `@lull-ext/widget-sdk` |
 
 Even if the user's prompt already names a type, **still confirm once**: echo the type back
-("You asked for a widget — confirm this project is a widget with `@lull/widget-sdk`?") and
+("You asked for a widget — confirm this project is a widget with `@lull-ext/widget-sdk`?") and
 wait for the answer. If the user is unsure, explain the difference above; do not choose for
 them. If they describe a game that also needs a control panel, explain that the controller is
 part of the game package, not a separate widget project.
@@ -154,7 +154,7 @@ concurrently, and never leave a half-created project behind on purpose.
 Run inside the confirmed empty directory:
 
 ```bash
-npx --yes @lull/create-extension@latest . --type game --json
+npx --yes @lull-ext/create-extension@latest . --type game --json
 ```
 
 Swap `game` for the confirmed `scene` or `widget`. **`--type` is mandatory in `--json` mode**;
@@ -265,7 +265,7 @@ Project directory: <absolute path>
 Type:              game | scene | widget
 Extension id:      <id>
 Project name:      <name> (package: <projectName>)
-SDK:               @lull/<type>-sdk <sdkVersion>
+SDK:               @lull-ext/<type>-sdk <sdkVersion>
 Preview:           http://127.0.0.1:5173/__lull__/preview  (or the confirmed <port>)
 Stop preview:      Ctrl+C in the dev-server terminal / stop the background job
 Restart:           cd <directory> && npm run dev
@@ -298,8 +298,8 @@ Read the generated `AGENTS.md` (and `README.md`) fully. Then tell the user:
 - From now on, development follows **the project's own `AGENTS.md`**: file map, commands, hard
   host rules, preview/verify workflow, and release checks.
 - SDK API documentation is installed with the project:
-  `node_modules/@lull/<type>-sdk/README.md` and the `.d.ts` files under
-  `node_modules/@lull/<type>-sdk/dist/`. Read those instead of relying on this skill.
+  `node_modules/@lull-ext/<type>-sdk/README.md` and the `.d.ts` files under
+  `node_modules/@lull-ext/<type>-sdk/dist/`. Read those instead of relying on this skill.
 - The template already passes `npm run check`; keep that baseline green and do not hand-edit
   `dist/` or integrity files.
 - `npm run check` must exit 0 and `npm run pack` produces the ZIP before installing into Lull.
@@ -311,7 +311,7 @@ skill — that content lives in the project and in the packages.
 
 | Symptom | Check first |
 | --- | --- |
-| `npx` cannot find `@lull/create-extension` | `npm view @lull/create-extension version`; registry/proxy (`npm config get registry`). The package may not be published yet; report it, never scaffold by hand. |
+| `npx` cannot find `@lull-ext/create-extension` | `npm view @lull-ext/create-extension version`; registry/proxy (`npm config get registry`). The package may not be published yet; report it, never scaffold by hand. |
 | Creator says the directory is not empty | Did you redirect stdout/stderr into it, or is it a real existing project? If a manifest is present, hand over to `AGENTS.md`; otherwise pick a new empty directory. |
 | Creator fails during install | Keep the project, `cd` in, retry `npm install` (`E_INSTALL`), then `npm run check`. Report if it persists. |
 | Preview page 404 / blank | `node_modules` installed? dev server output? readiness endpoint (`/__lull__/ready`) first, then `/__lull__/preview`. |

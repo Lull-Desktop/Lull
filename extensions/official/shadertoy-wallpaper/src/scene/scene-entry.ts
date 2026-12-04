@@ -4,7 +4,7 @@
  * 与宿主的分工（RFC §4.3）：宿主只负责「把源码字符串送进来」；识别、适配、
  * 编译、渲染、错误展示都在这里完成。扩展不访问 Tauri、不读本地文件。
  */
-import type { SceneFrame, ScenePointer } from "@lull/scene-sdk";
+import type { SceneFrame, ScenePointer } from "@lull-ext/scene-sdk";
 import { buildUniforms } from "../adapter/uniform-adapter";
 import { toLogMessage } from "../runtime/diagnostics";
 import { createPerformanceGuard } from "../runtime/performance-guard";

@@ -27,7 +27,7 @@ npm run pack       # check + 打包 → artifacts/<id>-<version>.lull-widget.zip
 ## 硬规则（宿主会拒绝或运行时必然失败）
 
 1. **禁止 `@tauri-apps/api` / `__TAURI_INTERNALS__`**：插件跑在 sandbox iframe 里，所有能力只能走
-   `@lull/widget-sdk` 的 postMessage 桥。
+   `@lull-ext/widget-sdk` 的 postMessage 桥。
 2. **禁止 `localStorage` / `sessionStorage` / Cookie / IndexedDB**：iframe 是不透明源，浏览器存储不可用。
    状态一律用宿主 KV：`getState` / `setState` / `removeState`。
 3. **禁止远程 CDN 资源**（脚本、字体、图片、`@import`）：生产环境的 CSP 只允许包内资源。
@@ -44,7 +44,7 @@ npm run pack       # check + 打包 → artifacts/<id>-<version>.lull-widget.zip
 
 - `npm run dev` 启动真实开发服务器：插件注入模拟宿主，`/__lull__/ready` 返回 `{ok, kind, ...}`，
   `/__lull__/preview` 是可视预览页（改主题、可见性、语言、尺寸、状态都在那里操作）。
-  iframe 通过真实 `@lull/widget-sdk` 协议通信，和装上后的宿主行为一致。
+  iframe 通过真实 `@lull-ext/widget-sdk` 协议通信，和装上后的宿主行为一致。
 - 不在 iframe 里直接打开页面时，SDK 抛 `not-embedded`，界面应展示“未在宿主中运行”而不是白屏；
   这是模板已有的降级路径，不要删。
 - 提交前：`npm run check` 必须退出码 0（strict 模式下 warning 也算失败），`npm run pack` 生成 ZIP。
@@ -57,8 +57,8 @@ npm run pack       # check + 打包 → artifacts/<id>-<version>.lull-widget.zip
 
 ## SDK 文档与下一步
 
-- `@lull/widget-sdk` 的文档随包发布：`node_modules/@lull/widget-sdk/README.md`，
-  类型签名以 `node_modules/@lull/widget-sdk/dist/*.d.ts` 为准（本模板只用了 `connectLullWidget`）。
+- `@lull-ext/widget-sdk` 的文档随包发布：`node_modules/@lull-ext/widget-sdk/README.md`，
+  类型签名以 `node_modules/@lull-ext/widget-sdk/dist/*.d.ts` 为准（本模板只用了 `connectLullWidget`）。
 - 可以接着做：换成自己的业务 UI；用 `onTheme` 的 `tokens` 适配更多宿主主题；
   需要媒体/音频时先加能力再用 `has()` 判断授权；用 `requestResize` 按内容高度调整需要
   `window.fit: "content"` 与 `widget.chrome` 能力。

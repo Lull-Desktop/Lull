@@ -2,7 +2,7 @@
 
 > 目标：让创作者**不修改 Lull 核心代码**就能开发、测试并分发壁纸场景。
 > 首版范围：内置媒体壁纸 + 随包官方场景（竹影）+ 外部内容包（静态 HTML/CSS 或声明
-> `wallpaper.script` 的沙箱脚本场景）。脚本场景通过 `@lull/scene-sdk` 的 postMessage 桥
+> `wallpaper.script` 的沙箱脚本场景）。脚本场景通过 `@lull-ext/scene-sdk` 的 postMessage 桥
 > 读取参数、画布几何、同步相位与鼠标位置。
 
 ## 1. 场景分类
@@ -73,7 +73,7 @@ WebView2 可能把 Tauri 初始化脚本注入子帧；壁纸窗口的 ACL 只�
 | `author` | — | 创作者署名 |
 | `theme.background` | — | 首帧防闪背景色（`#RRGGBB`） |
 | `theme.accent` | — | 目录/设置页强调色 |
-| `params` | — | 可选参数声明；每项含 `key/type/label/default`，number 可带 `min/max/step`，enum 必须带 `options`（`text` 见 §2.2）。声明参数时必须同时声明 `wallpaper.params`；内置场景经 `SceneProps` 读取，外部脚本场景经 `@lull/scene-sdk` 读取，外部静态包必须省略 |
+| `params` | — | 可选参数声明；每项含 `key/type/label/default`，number 可带 `min/max/step`，enum 必须带 `options`（`text` 见 §2.2）。声明参数时必须同时声明 `wallpaper.params`；内置场景经 `SceneProps` 读取，外部脚本场景经 `@lull-ext/scene-sdk` 读取，外部静态包必须省略 |
 | `performance` | — | 性能提示：`tier` 为 `low/medium/high`，可选 `targetFps`（1-240） |
 | `compatibility` | — | 宿主兼容范围：`hostApi` 必填，可选 `maxHostApi` 与 `platforms` |
 | `game` | — | 只读游戏绑定：`{ id, role: "replica" }`；声明时必须同时声明 `wallpaper.script`，且 `compatibility.hostApi >= 2` |
@@ -201,7 +201,7 @@ public/content/
 静态包不能声明 `params` 或 `wallpaper.sync`（校验器会拒绝），因为没有任何通道能把值送进去。
 示例见 [`examples/scenes/demo-fireflies`](../examples/scenes/demo-fireflies)。
 
-### 4.3 脚本场景与 `@lull/scene-sdk`
+### 4.3 脚本场景与 `@lull-ext/scene-sdk`
 
 声明 `wallpaper.script` 的包改用 `sandbox="allow-scripts"`（不带 `allow-same-origin`），
 由宿主建立一条最小 postMessage 桥：
@@ -249,10 +249,10 @@ type ScenePointer = {
 };
 ```
 
-场景侧用 [`@lull/scene-sdk`](../packages/scene-sdk/README.md) 消费：
+场景侧用 [`@lull-ext/scene-sdk`](../packages/scene-sdk/README.md) 消费：
 
 ```ts
-import { connectLullScene } from "@lull/scene-sdk";
+import { connectLullScene } from "@lull-ext/scene-sdk";
 
 const scene = await connectLullScene();
 scene.onFrame((frame) => {
@@ -301,7 +301,7 @@ Win32 GetPhysicalCursorPos / WindowFromPoint（Rust 30Hz 采样、去重、idle 
   → Tauri 定向事件 wallpaper-pointer（emit_to label=wallpaper-N）
   → 壁纸顶层页面按 frame.view / frame.canvas / dpr 换算成本地 CSS 像素
   → iframe postMessage { v:1, type:"pointer", pointer }
-  → @lull/scene-sdk 校验并回调 onPointer
+  → @lull-ext/scene-sdk 校验并回调 onPointer
 ```
 
 点击过滤与桌面安全：
@@ -363,7 +363,7 @@ Media Engine（Shared AudioGraph 的 music/noise/mix/master 分析点，20Hz 特
   → Tauri 定向事件 wallpaper-audio（每个壁纸窗一份）
   → 壁纸顶层页按 Manifest 授权裁剪
   → postMessage { v:1, type:"audio.frame", frames }
-  → @lull/scene-sdk 校验并回调 scene.audio.onData
+  → @lull-ext/scene-sdk 校验并回调 scene.audio.onData
 ```
 
 - 消息：宿主 → 场景 `audio.init` / `audio.frame` / `audio.status` / `audio.snapshot`；
@@ -450,11 +450,11 @@ Media Engine（Shared AudioGraph 的 music/noise/mix/master 分析点，20Hz 特
   `game.render`、`game.lifecycle`、`game.unavailable`；重复 `game.init` 用于 iframe 重载/重连。
 - 场景 → 宿主：`game.ready`、`game.requestSnapshot`、`game.reportError`、`game.detach`。
 - 场景只能读：没有 `commitState` / 命令发送 / `publishEvent` 入口。
-- SDK：`@lull/game-sdk/scene` 的 `connectLullGameRender()`；完整契约见 [Game SDK](./game-sdk.md) §5。
+- SDK：`@lull-ext/game-sdk/scene` 的 `connectLullGameRender()`；完整契约见 [Game SDK](./game-sdk.md) §5。
   示例：[`examples/scenes/living-world`](../examples/scenes/living-world)。
 
 ```ts
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 
 const game = await connectLullGameRender();
 if (game) {
@@ -498,7 +498,7 @@ pnpm content:hash    # 重算并写回包摘要
 pnpm content:pack    # 打成可安装 zip（正斜杠 + UTF-8）
 pnpm content:sign    # 给 catalog.json 原始字节签名
 pnpm content:check   # 清单 + 摘要 + 签名一次性校验
-pnpm scenes:sdk      # 构建 @lull/scene-sdk（dist + .d.ts）
+pnpm scenes:sdk      # 构建 @lull-ext/scene-sdk（dist + .d.ts）
 pnpm extensions:build # 构建官方场景包（竹影）到 extensions/dist
 pnpm extensions:check # 校验官方场景摘要 / 清单 / 产物边界
 ```
@@ -546,7 +546,7 @@ Vitest 还会解析随包目录与示例场景，防止文档与实现漂移。
   也不提供浏览器 DOM `mousemove` 回退；
 - 不允许场景在首版访问麦克风、文件系统或网络；
 - 不允许外部场景使用 `MediaSurface`、视频会话命令或读取宿主媒体 token；视频壁纸是内置 `lull.video`，本地素材由设置页登记，细节见 [Media Runtime](media-runtime.md)；
-- 不把 React 组件直接分发给第三方；外部场景用静态 HTML/CSS 或 `@lull/scene-sdk` 的
+- 不把 React 组件直接分发给第三方；外部场景用静态 HTML/CSS 或 `@lull-ext/scene-sdk` 的
   沙箱脚本包，不能直接复用宿主 React 组件（官方竹影也已改写为脚本场景包）。
 
 ## 9. 许可

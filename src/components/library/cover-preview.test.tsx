@@ -1,5 +1,5 @@
 // biome-ignore-all lint/correctness/noUndeclaredDependencies: workspace package is resolved by the app build.
-import type { LullMediaClient, TrackSummary } from "@lull/media-sdk";
+import type { LullMediaClient, TrackSummary } from "@lull-ext/media-sdk";
 import { render, screen, waitFor } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { CoverPreview } from "./cover-preview";

@@ -54,11 +54,11 @@ jobs:
         run: pnpm compat:check
 
       - name: Build SDK + toolchain packages
-        # 三个发布组各构建一次：8 个 SDK、@lull/extension-tools、@lull/create-extension。
+        # 三个发布组各构建一次：8 个 SDK、@lull-ext/extension-tools、@lull-ext/create-extension。
         run: |
           node scripts/sdk-packages.mjs build
-          pnpm --filter @lull/extension-tools build
-          pnpm --filter @lull/create-extension build
+          pnpm --filter @lull-ext/extension-tools build
+          pnpm --filter @lull-ext/create-extension build
 
       - name: Unit tests for toolchain packages
         run: npx vitest run packages/extension-tools packages/create-extension

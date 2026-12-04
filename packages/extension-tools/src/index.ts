@@ -1,5 +1,5 @@
 /**
- * `@lull/extension-tools` 公共入口：摘要、ZIP、校验与打包。
+ * `@lull-ext/extension-tools` 公共入口：摘要、ZIP、校验与打包。
  *
  * 设计意图：创建器、生成的工程与仓库内脚本共用同一份实现，避免摘要/ZIP
  * 出现 Node 侧多套算法。Vite 插件与模拟宿主在 `./vite` 子入口（开发模式专用）。

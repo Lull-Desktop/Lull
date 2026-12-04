@@ -81,8 +81,8 @@ Tier 2 需要在扩展源码目录放 `.lull-dev.json`（点号文件，不进�
 
 ## 注意
 
-- `extensions/official` 的源码只能依赖 `@lull/widget-sdk` / `@lull/scene-sdk` /
-  `@lull/media-sdk`；禁止 `@/`、Tauri IPC、localStorage、远程 URL。`pnpm extensions:check`
+- `extensions/official` 的源码只能依赖 `@lull-ext/widget-sdk` / `@lull-ext/scene-sdk` /
+  `@lull-ext/media-sdk`；禁止 `@/`、Tauri IPC、localStorage、远程 URL。`pnpm extensions:check`
   会扫描源码。`extensions/bundled` 是预构建包，不参与源码边界扫描，由 strict validator
   与产物 URL 扫描把关。
 - widget 构建期写入 `.lull-integrity.json`（`source: declared`）；scene 的整包摘要写进

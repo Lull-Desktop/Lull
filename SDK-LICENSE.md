@@ -47,11 +47,11 @@ remain available under Apache-2.0 for reuse in other projects.
   see [`TRADEMARK.md`](TRADEMARK.md).
 - Static content packages are HTML/CSS-only. Packages that declare
   `wallpaper.script` run in an opaque-origin iframe and use
-  `@lull/scene-sdk` to receive parameters and frames; the bridge is the only
+  `@lull-ext/scene-sdk` to receive parameters and frames; the bridge is the only
   supported scene host API.
-- Third-party tool windows use `@lull/widget-sdk` in an opaque-origin iframe;
+- Third-party tool windows use `@lull-ext/widget-sdk` in an opaque-origin iframe;
   the postMessage bridge is the only supported widget host API.
-- Game packages use `@lull/game-sdk` plus one optional rendering adapter from
+- Game packages use `@lull-ext/game-sdk` plus one optional rendering adapter from
   `packages/game-adapter-*`; authority, replica and controller windows all talk
   to the host through the documented game bridge only.
 

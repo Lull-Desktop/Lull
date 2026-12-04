@@ -15,7 +15,7 @@ pnpm widget:pack examples/widgets/liquid-pomodoro/dist
 
 说明：
 
-- 只依赖 `@lull/widget-sdk`，不访问宿主 `@/` 或 Tauri IPC。
+- 只依赖 `@lull-ext/widget-sdk`，不访问宿主 `@/` 或 Tauri IPC。
 - 偏好通过 SDK KV 保存；旧内置版的 localStorage 偏好不会自动迁移。
 - 示例包用全局 `style.css`（iframe 内隔离），`src/styles.ts` 保留 `styles.foo` 写法。
 - 清单声明 `window.fit: "content"`，宿主会在第一次贴高后显示窗口。

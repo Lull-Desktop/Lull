@@ -2,7 +2,7 @@
  * widget 模拟宿主：在顶层页面里扮演 `widget-plugin-shell`。
  *
  * 扩展页面在 `sandbox="allow-scripts"` 的 iframe 里，只通过 postMessage 说话；
- * 这里完整实现宿主侧协议（`@lull/widget-sdk` 的 protocol v1）：init / theme /
+ * 这里完整实现宿主侧协议（`@lull-ext/widget-sdk` 的 protocol v1）：init / theme /
  * visibility / locale / viewport / response，以及状态 KV、窗口尺寸、窗口控制等
  * 方法。媒体与音频能力在纯浏览器里没有对应实现，返回明确错误。
  */

@@ -1,7 +1,7 @@
 /**
  * Lull 自定义插件示例：番茄钟（原生 TypeScript，无框架）。
  *
- * 只依赖 @lull/widget-sdk（构建时由 esbuild 解析到包产物，再打进单文件）：
+ * 只依赖 @lull-ext/widget-sdk（构建时由 esbuild 解析到包产物，再打进单文件）：
  * - 状态：宿主 Rust KV（停止运行/关闭窗口后仍在）
  * - 主题：宿主下发的主题令牌
  * - 音频：宿主授权后播放提示音
@@ -14,7 +14,7 @@ import {
   connectLullWidget,
   type LullWidgetClient,
   type WidgetTheme,
-} from "@lull/widget-sdk";
+} from "@lull-ext/widget-sdk";
 
 type Phase = "focus" | "break";
 

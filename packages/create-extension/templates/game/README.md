@@ -16,7 +16,7 @@
 ## 快速开始
 
 ```bash
-npm install        # 安装 @lull/game-sdk 与开发工具
+npm install        # 安装 @lull-ext/game-sdk 与开发工具
 npm run dev        # 启动 Vite + 模拟宿主预览（http://127.0.0.1:5173/__lull__/preview）
 npm run typecheck  # tsc --noEmit
 npm run build      # typecheck + vite build → dist/
@@ -55,9 +55,9 @@ tsconfig.json                  # 严格类型检查（noEmit）
 
 | 角色 | 入口 | SDK | 职责 |
 | --- | --- | --- | --- |
-| authority | `authority/index.html` | `@lull/game-sdk` | 接收 tick 与命令、提交状态；不渲染 |
-| replica | `replica/index.html` | `@lull/game-sdk/scene` | 只读渲染快照/事件；不写状态 |
-| controller | `controllers/panel/index.html` | `@lull/game-sdk/controller` | 读快照、发命令；不写状态 |
+| authority | `authority/index.html` | `@lull-ext/game-sdk` | 接收 tick 与命令、提交状态；不渲染 |
+| replica | `replica/index.html` | `@lull-ext/game-sdk/scene` | 只读渲染快照/事件；不写状态 |
+| controller | `controllers/panel/index.html` | `@lull-ext/game-sdk/controller` | 读快照、发命令；不写状态 |
 
 ## 改成你自己的游戏
 
@@ -80,8 +80,8 @@ tsconfig.json                  # 严格类型检查（noEmit）
 
 ## 文档
 
-- SDK 文档随依赖安装：`node_modules/@lull/game-sdk/README.md`（协议、角色 API、
-  错误码）；`node_modules/@lull/extension-tools/README.md`（Vite 插件、校验、打包）。
+- SDK 文档随依赖安装：`node_modules/@lull-ext/game-sdk/README.md`（协议、角色 API、
+  错误码）；`node_modules/@lull-ext/extension-tools/README.md`（Vite 插件、校验、打包）。
 - 仓库源码附带 `docs/game-sdk.md` 与 `docs/game-runtime.md`（若拿到主仓）。
 
 ## 常见问题

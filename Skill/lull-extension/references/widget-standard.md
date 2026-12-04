@@ -152,7 +152,7 @@ window label = widget-<id>
   `- host shell (owns the Tauri IPC)
        |- chrome: host   -> host draws the title bar
        |- chrome: custom -> nothing drawn, the plugin does it
-       `- iframe (opaque origin) -> plugin page + @lull/widget-sdk
+       `- iframe (opaque origin) -> plugin page + @lull-ext/widget-sdk
 ```
 
 - Handshake: `ready` -> host `init { id, hostApi, capabilities, window, theme, viewport, token }`;

@@ -6,7 +6,7 @@
 //!
 //! 数据流：`GetPhysicalCursorPos` / `WindowFromPoint` → `Tracker`（去重、
 //! moving/idle）→ Tauri 定向事件 `wallpaper-pointer` → 壁纸顶层页面 → iframe
-//! 里的 `@lull/scene-sdk`。
+//! 里的 `@lull-ext/scene-sdk`。
 #![allow(unsafe_code)]
 
 use tauri::AppHandle;

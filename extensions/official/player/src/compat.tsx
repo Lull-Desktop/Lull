@@ -1,15 +1,15 @@
 /**
  * 官方播放器包的宿主兼容层：窗口 chrome、主题、fit、KV 与消息表。
- * 播放器会话直接走 `@lull/media-sdk/react` 的 `usePlayerSession`。
+ * 播放器会话直接走 `@lull-ext/media-sdk/react` 的 `usePlayerSession`。
  */
 "use client";
 
 import { m } from "virtual:lull-messages";
-import type { LullWidgetClient } from "@lull/widget-sdk";
+import type { LullWidgetClient } from "@lull-ext/widget-sdk";
 import {
   useLullTheme,
   useWidgetFit as useSdkWidgetFit,
-} from "@lull/widget-sdk/react";
+} from "@lull-ext/widget-sdk/react";
 import type { RefObject } from "react";
 import { installStorageWriter, seedStorage } from "./storage";
 

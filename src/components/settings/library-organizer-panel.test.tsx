@@ -5,9 +5,9 @@ import type {
   PlayerState,
   TagView,
   TrackSummary,
-} from "@lull/media-sdk";
-import { createMediaClient, LullMediaError } from "@lull/media-sdk";
-import { createMemoryTransport } from "@lull/media-sdk/testing";
+} from "@lull-ext/media-sdk";
+import { createMediaClient, LullMediaError } from "@lull-ext/media-sdk";
+import { createMemoryTransport } from "@lull-ext/media-sdk/testing";
 import {
   fireEvent,
   render,

@@ -1,5 +1,5 @@
 /**
- * `@lull/create-extension` 公共入口：创建流程（`run` / `main`）与可复用的纯逻辑。
+ * `@lull-ext/create-extension` 公共入口：创建流程（`run` / `main`）与可复用的纯逻辑。
  *
  * 生成工程依赖包内 `templates/`；npm 包不读取主仓的 extension-compat.json，
  * 版本常量在 `versions.ts` 里硬编码，并由主仓脚本 `scripts/check-extension-compat.mjs` 核对。

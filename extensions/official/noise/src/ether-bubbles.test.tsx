@@ -3,7 +3,7 @@
  * - 齿轮必须把设置窗口唤起到「音境」页签，而不再展开窗内二级菜单；
  * - 交互护栏要吃掉框选 / 拖拽 / 右键，但不能吃掉泡泡开关与音量手势。
  */
-import { LullProvider } from "@lull/widget-sdk/react";
+import { LullProvider } from "@lull-ext/widget-sdk/react";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 

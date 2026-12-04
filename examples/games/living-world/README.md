@@ -21,4 +21,4 @@ P1/P4 的最小可运行示例：一个零构建的**单包完整游戏**，同�
 ## 说明
 
 示例直接使用 `docs/game-runtime.md` 定义的宿主壳 ↔ 游戏 iframe 协议，不依赖打包工具；
-正式游戏应改用 `@lull/game-sdk`。它刻意不做失败惩罚、签到或倒计时，符合 Ambient Game 定位。
+正式游戏应改用 `@lull-ext/game-sdk`。它刻意不做失败惩罚、签到或倒计时，符合 Ambient Game 定位。

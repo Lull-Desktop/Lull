@@ -9,7 +9,7 @@
  */
 "use client";
 
-import type { NoiseSession, NoiseTrack } from "@lull/media-sdk";
+import type { NoiseSession, NoiseTrack } from "@lull-ext/media-sdk";
 import {
   ChevronsLeftRight,
   CloudRain,

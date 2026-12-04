@@ -25,7 +25,7 @@ pnpm games:samples:install pixi-demo
 ## 它演示了什么
 
 - 单包双入口：`entry.authority`（隐藏窗口，host-tick）与 `entry.replica`（可见壁纸）。
-- `@lull/game-adapter-pixi`：`render.viewport` → `Application.init/resize`（`resolution = dpr`、
+- `@lull-ext/game-adapter-pixi`：`render.viewport` → `Application.init/resize`（`resolution = dpr`、
   `autoDensity: true`）、`suspended/stopped/failed` → `app.ticker.stop()`、
   `resumed/running` → `app.ticker.start()`、`destroy` → `app.destroy()`。
 - 权威只下发**世界参数**（火星布局、`phase`、`intensity`），replica 用本地时间插值动画。

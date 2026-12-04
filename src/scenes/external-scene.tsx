@@ -3,7 +3,7 @@
 /**
  * 外部场景容器：静态包继续用空 sandbox；声明 `wallpaper.script` 的包改用
  * `allow-scripts` + postMessage 桥，把 SceneFrame（参数、几何、同步相位）
- * 推给 `@lull/scene-sdk`。
+ * 推给 `@lull-ext/scene-sdk`。
  *
  * 安全边界：
  * - iframe 不带 allow-same-origin，脚本拿不到宿主 DOM / 存储；
@@ -381,7 +381,7 @@ function ScriptedScene({
       if (readyRef.current) return;
       console.warn(
         `[scene:${entry.manifest.id}] 未在 ${SCENE_READY_TIMEOUT_MS / 1000}s 内响应场景桥；` +
-          "参数与同步不会生效。请确认场景使用了 @lull/scene-sdk。",
+          "参数与同步不会生效。请确认场景使用了 @lull-ext/scene-sdk。",
       );
     }, SCENE_READY_TIMEOUT_MS);
     return () => window.clearTimeout(timer);

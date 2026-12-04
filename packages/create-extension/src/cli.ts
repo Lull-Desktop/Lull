@@ -69,7 +69,7 @@ const HELP_TEXT = `create-lull-extension v${CREATE_VERSION} — Lull 扩展工�
   --json             只输出单个 JSON 结果对象（stdout），进度与子进程日志走 stderr
   --no-install       跳过 npm install（同时也不会执行校验）
   --no-verify        跳过 npm run check（仅当执行了安装）
-  --deps <dir>       本地 tarball 模式：把 @lull/* 依赖改写为 file:<dir>/<tarball>.tgz
+  --deps <dir>       本地 tarball 模式：把 @lull-ext/* 依赖改写为 file:<dir>/<tarball>.tgz
   --help, -h         显示帮助
   --version, -v      显示版本
 
@@ -226,7 +226,7 @@ function typeRecoverCommands(
     command: "npx",
     args: [
       "-y",
-      "@lull/create-extension",
+      "@lull-ext/create-extension",
       dirArgument,
       "--type",
       choice.type,
@@ -240,7 +240,7 @@ function usageRecoverCommands(cwd: string): RecoverCommand[] {
   return [
     {
       command: "npx",
-      args: ["-y", "@lull/create-extension", "--help"],
+      args: ["-y", "@lull-ext/create-extension", "--help"],
       cwd,
     },
   ];
@@ -475,7 +475,7 @@ export function run(
           command: "npx",
           args: [
             "-y",
-            "@lull/create-extension",
+            "@lull-ext/create-extension",
             dirArgument,
             "--type",
             type,
@@ -556,7 +556,7 @@ export function run(
           command: "npx",
           args: [
             "-y",
-            "@lull/create-extension",
+            "@lull-ext/create-extension",
             freshDirectory,
             "--type",
             type,
@@ -625,12 +625,12 @@ export function run(
     );
   }
 
-  // 7) 本地 tarball 模式：改写 @lull/* 依赖为 file: 规格（发布前 smoke 专用）。
+  // 7) 本地 tarball 模式：改写 @lull-ext/* 依赖为 file: 规格（发布前 smoke 专用）。
   if (depsDirectory !== undefined) {
     try {
       const rewrite = rewriteLocalDependencies(targetDirectory, depsDirectory);
       note(
-        `[deps] 已把 @lull/* 依赖改写为本地 tarball：${Object.keys(rewrite.rewritten).join(", ")}`,
+        `[deps] 已把 @lull-ext/* 依赖改写为本地 tarball：${Object.keys(rewrite.rewritten).join(", ")}`,
       );
     } catch (error) {
       if (error instanceof MissingTarballError) {

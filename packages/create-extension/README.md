@@ -1,15 +1,15 @@
-# @lull/create-extension
+# @lull-ext/create-extension
 
 Lull 扩展工程创建器：从 `widget` / `scene` / `game` 三类模板生成 **Vite + TypeScript** 工程，
 安装依赖并运行工程自检。面向 Coding Agent 与脚本，默认不交互、输出结构化 JSON。
 
 ```bash
-npx @lull/create-extension my-widget --type widget
-npx @lull/create-extension . --type scene --name "极光" --json
-npx @lull/create-extension demo --type game --deps artifacts/sdk --json
+npx @lull-ext/create-extension my-widget --type widget
+npx @lull-ext/create-extension . --type scene --name "极光" --json
+npx @lull-ext/create-extension demo --type game --deps artifacts/sdk --json
 ```
 
-生成的工程自带 `@lull/extension-tools` 的 Vite 插件与模拟宿主（`npm run dev` → `/__lull__/preview`）、
+生成的工程自带 `@lull-ext/extension-tools` 的 Vite 插件与模拟宿主（`npm run dev` → `/__lull__/preview`）、
 工程内 `AGENTS.md`（交给后续 Coding Agent 的说明），以及完整的 `check` / `pack` 脚本。
 
 ## 用法
@@ -29,7 +29,7 @@ create-lull-extension [dir] [--type game|scene|widget] [--name <name>] [--id <id
 | `--json` | 只输出单个 JSON 结果对象（stdout）；进度与子进程日志走 stderr |
 | `--no-install` | 跳过 `npm install`（因此也不会执行校验） |
 | `--no-verify` | 跳过 `npm run check`（仅当执行了安装） |
-| `--deps <dir>` | 本地 tarball 模式：把 `@lull/*` 依赖改写为 `file:<dir>/<tarball>.tgz`（见下） |
+| `--deps <dir>` | 本地 tarball 模式：把 `@lull-ext/*` 依赖改写为 `file:<dir>/<tarball>.tgz`（见下） |
 | `--help` / `-h`、`--version` / `-v` | 帮助 / 版本 |
 
 **退出码**：`0` 成功；`1` 运行失败（`E_ENV` / `E_DIR_NOT_EMPTY` / `E_EXISTS` / `E_GENERATE` /
@@ -67,9 +67,9 @@ scene 模板的 `scenes/__SLUG__/` 目录同时重命名为 `scenes/<slug>/`。�
 
 | 模板 | 初始功能 | 清单 | 依赖 |
 | --- | --- | --- | --- |
-| widget | 主题跟随、宿主 KV 计数器、可见性/语言/视口订阅 | `widget.json` | `@lull/widget-sdk` |
-| scene | Canvas 光晕与粒子动画、`glow/tint/speed/paused` 参数 | `catalog.json` | `@lull/scene-sdk` |
-| game | authority 花园模拟 + replica 渲染 + 包内控制器 | `game.json` | `@lull/game-sdk` |
+| widget | 主题跟随、宿主 KV 计数器、可见性/语言/视口订阅 | `widget.json` | `@lull-ext/widget-sdk` |
+| scene | Canvas 光晕与粒子动画、`glow/tint/speed/paused` 参数 | `catalog.json` | `@lull-ext/scene-sdk` |
+| game | authority 花园模拟 + replica 渲染 + 包内控制器 | `game.json` | `@lull-ext/game-sdk` |
 
 模板写入的版本来自包内 `src/versions.ts` 的精确常量（与主仓 `extension-compat.json` 由
 `scripts/check-extension-compat.mjs` 强制对齐）；不使用 `^` / `latest`。
@@ -140,22 +140,22 @@ scene 模板的 `scenes/__SLUG__/` 目录同时重命名为 `scenes/<slug>/`。�
 
 ## 本地 tarball 模式（发布前 smoke）
 
-`@lull/*` 尚未发布到公共 registry 时，用 `--deps` 指向 `pnpm sdk:pack` 产出的目录：
+`@lull-ext/*` 尚未发布到公共 registry 时，用 `--deps` 指向 `pnpm sdk:pack` 产出的目录：
 
 ```bash
 node packages/create-extension/bin/create-extension.mjs %TEMP%\lull-create-widget \
   --type widget --deps F:\TK\GameProjects\lull-app\artifacts\sdk --json
 ```
 
-生成后、安装前，创建器会把工程 `package.json` 里 `@lull/*` 的精确版本改写为
-`file:<dir>/<实际 tarball 文件名>`（例如 `file:F:/.../artifacts/sdk/lull-widget-sdk-0.3.1.tgz`），
+生成后、安装前，创建器会把工程 `package.json` 里 `@lull-ext/*` 的精确版本改写为
+`file:<dir>/<实际 tarball 文件名>`（例如 `file:F:/.../artifacts/sdk/lull-ext-widget-sdk-0.3.1.tgz`），
 `vite` / `typescript` 仍是精确版本。这条路径只用于本地预发布验证，不改变正常 `npx` 流程。
 
 ## 开发
 
 ```bash
-pnpm --filter @lull/create-extension build   # tsc → dist/
-pnpm --filter @lull/create-extension check   # tsc -p tsconfig.check.json（含测试）
+pnpm --filter @lull-ext/create-extension build   # tsc → dist/
+pnpm --filter @lull-ext/create-extension check   # tsc -p tsconfig.check.json（含测试）
 npx vitest run packages/create-extension     # 单元测试（离线、无网络）
 node scripts/check-extension-compat.mjs      # 版本常量与兼容矩阵一致性
 ```

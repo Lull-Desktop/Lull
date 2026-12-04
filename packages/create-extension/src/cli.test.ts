@@ -482,10 +482,10 @@ describe("--no-install 成功 JSON（三类模板）", () => {
         "pack",
         "typecheck",
       ]);
-      expect(pkg.devDependencies?.["@lull/extension-tools"]).toBe("0.1.0");
+      expect(pkg.devDependencies?.["@lull-ext/extension-tools"]).toBe("0.1.0");
       expect(pkg.devDependencies?.vite).toBe("7.3.1");
       expect(pkg.devDependencies?.typescript).toBe("5.9.3");
-      expect(pkg.dependencies?.[`@lull/${testCase.type}-sdk`]).toBe(
+      expect(pkg.dependencies?.[`@lull-ext/${testCase.type}-sdk`]).toBe(
         testCase.sdkVersion,
       );
 
@@ -625,13 +625,13 @@ describe("--deps 本地 tarball 模式", () => {
       writeFile(join(directory, file), "dummy tarball bytes");
   }
 
-  test("把 @lull/* 改写为 file: tarball，vite/typescript 保持精确版本", () => {
+  test("把 @lull-ext/* 改写为 file: tarball，vite/typescript 保持精确版本", () => {
     const cwd = tempDir();
     const target = join(cwd, "smoke");
     const deps = join(cwd, "artifacts");
     writeTarballs(deps, [
-      "lull-widget-sdk-0.3.1.tgz",
-      "lull-extension-tools-0.1.0.tgz",
+      "lull-ext-widget-sdk-0.3.1.tgz",
+      "lull-ext-extension-tools-0.1.0.tgz",
     ]);
     const { runner } = makeRunner();
     const result = run(
@@ -645,11 +645,11 @@ describe("--deps 本地 tarball 模式", () => {
 
     const pkg = readPackageJson(target);
     const depsDir = resolve(deps).replace(/\\/g, "/");
-    expect(pkg.dependencies?.["@lull/widget-sdk"]).toBe(
-      `file:${depsDir}/lull-widget-sdk-0.3.1.tgz`,
+    expect(pkg.dependencies?.["@lull-ext/widget-sdk"]).toBe(
+      `file:${depsDir}/lull-ext-widget-sdk-0.3.1.tgz`,
     );
-    expect(pkg.devDependencies?.["@lull/extension-tools"]).toBe(
-      `file:${depsDir}/lull-extension-tools-0.1.0.tgz`,
+    expect(pkg.devDependencies?.["@lull-ext/extension-tools"]).toBe(
+      `file:${depsDir}/lull-ext-extension-tools-0.1.0.tgz`,
     );
     expect(pkg.devDependencies?.vite).toBe("7.3.1");
     expect(pkg.devDependencies?.typescript).toBe("5.9.3");
@@ -659,7 +659,7 @@ describe("--deps 本地 tarball 模式", () => {
     const cwd = tempDir();
     const target = join(cwd, "smoke-missing");
     const deps = join(cwd, "artifacts");
-    writeTarballs(deps, ["lull-extension-tools-0.1.0.tgz"]);
+    writeTarballs(deps, ["lull-ext-extension-tools-0.1.0.tgz"]);
     const { runner } = makeRunner();
     const result = run(
       [target, "--type", "widget", "--json", "--deps", deps, "--no-install"],
@@ -669,7 +669,7 @@ describe("--deps 本地 tarball 模式", () => {
     const payload = parseJson(result);
     expect(payload.error?.code).toBe("E_ENV");
     expect(payload.error?.stage).toBe("deps");
-    expect(payload.error?.packageName).toBe("@lull/widget-sdk");
-    expect(payload.error?.message).toContain("lull-widget-sdk");
+    expect(payload.error?.packageName).toBe("@lull-ext/widget-sdk");
+    expect(payload.error?.message).toContain("lull-ext-widget-sdk");
   });
 });

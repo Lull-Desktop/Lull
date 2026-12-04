@@ -4,7 +4,7 @@
  * 直开页面（没有宿主 init）时保留占位提示，不抛未捕获异常；SceneHost 通过
  * iframe 的 ready 消息判断是否真正可用。
  */
-import { connectLullScene } from "@lull/scene-sdk";
+import { connectLullScene } from "@lull-ext/scene-sdk";
 import "./scene.css";
 import { mountShaderScene } from "./scene/scene-entry";
 

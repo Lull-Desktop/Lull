@@ -1,14 +1,14 @@
 /**
  * 指针 → iMouse（RFC §7.1）。
  *
- * 输入是 `@lull/scene-sdk` 的 `ScenePointer`：场景绘制坐标系里的 CSS 像素，
+ * 输入是 `@lull-ext/scene-sdk` 的 `ScenePointer`：场景绘制坐标系里的 CSS 像素，
  * 原点是左上角；`iMouse.xy` 需要绘制缓冲像素、原点左下（与 gl_FragCoord 一致）。
  *
  * Shadertoy 的 `iMouse` 在指针离开画布后保留最后位置，而不是清零；宿主只在
  * `inside=true` 时给出有效坐标，因此这里单独记住最后一个有效样本。Lull 的指针
  * 通道没有按键字段，`zw` 恒为 0（Shadertoy 的初始/未点击状态）。
  */
-import type { ScenePointer } from "@lull/scene-sdk";
+import type { ScenePointer } from "@lull-ext/scene-sdk";
 
 export type MouseUniform = [number, number, number, number];
 

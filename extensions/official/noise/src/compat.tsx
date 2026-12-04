@@ -3,14 +3,14 @@
  *
  * 组件原本直接 import 宿主的 `@/sdk/widget` / `@/paraglide/messages` /
  * `@/hooks/use-media-client`；迁移成标准 Widget 包后，这些入口换成
- * `@lull/widget-sdk`、`@lull/media-sdk/widget` 与构建期消息表。
+ * `@lull-ext/widget-sdk`、`@lull-ext/media-sdk/widget` 与构建期消息表。
  */
 "use client";
 
 import { m } from "virtual:lull-messages";
-import type { LullMediaClient } from "@lull/media-sdk";
-import type { LullWidgetClient } from "@lull/widget-sdk";
-import { useLullTheme } from "@lull/widget-sdk/react";
+import type { LullMediaClient } from "@lull-ext/media-sdk";
+import type { LullWidgetClient } from "@lull-ext/widget-sdk";
+import { useLullTheme } from "@lull-ext/widget-sdk/react";
 
 let widget: LullWidgetClient | null = null;
 let media: LullMediaClient | null = null;

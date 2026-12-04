@@ -4,7 +4,7 @@ import type {
   LullMediaClient,
   NoiseAsset,
   NoiseCategory,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {

@@ -54,10 +54,10 @@ Lull 是一个开源的 Windows 桌面应用：让动态场景铺在桌面图标
 
 | 想做什么 | 当前源码中的 SDK | 从这里开始 |
 | --- | --- | --- |
-| 交互壁纸与音频响应场景 | [`@lull/scene-sdk`](packages/scene-sdk)，**0.4.0** | [参数示例](examples/scenes/param-demo) · [鼠标响应](examples/scenes/pointer-demo) · [音频响应](examples/scenes/audio-demo) · [Scene 指南](docs/scene-sdk.md) |
-| 浮窗工具 | [`@lull/widget-sdk`](packages/widget-sdk)，**0.3.1** | [首个工具（English）](docs/en/getting-started.md#build-your-first-widget) · [液态番茄钟](examples/widgets/liquid-pomodoro) · [Widget 指南](docs/widget-sdk.md) |
-| 音乐播放器与音境控制器 | [`@lull/media-sdk`](packages/media-sdk)，**0.3.1**，配合 Widget SDK | [Mini Player](examples/widgets/mini-player) · [媒体服务](docs/media-service.md) |
-| 桌面游戏 | [`@lull/game-sdk`](packages/game-sdk)，**0.1.0** | [游戏示例](examples/games) · [Game 指南](docs/game-sdk.md) · [`packages/`](packages) 中的 Canvas、Phaser、PixiJS、Three.js 适配器 |
+| 交互壁纸与音频响应场景 | [`@lull-ext/scene-sdk`](packages/scene-sdk)，**0.4.0** | [参数示例](examples/scenes/param-demo) · [鼠标响应](examples/scenes/pointer-demo) · [音频响应](examples/scenes/audio-demo) · [Scene 指南](docs/scene-sdk.md) |
+| 浮窗工具 | [`@lull-ext/widget-sdk`](packages/widget-sdk)，**0.3.1** | [首个工具（English）](docs/en/getting-started.md#build-your-first-widget) · [液态番茄钟](examples/widgets/liquid-pomodoro) · [Widget 指南](docs/widget-sdk.md) |
+| 音乐播放器与音境控制器 | [`@lull-ext/media-sdk`](packages/media-sdk)，**0.3.1**，配合 Widget SDK | [Mini Player](examples/widgets/mini-player) · [媒体服务](docs/media-service.md) |
+| 桌面游戏 | [`@lull-ext/game-sdk`](packages/game-sdk)，**0.1.0** | [游戏示例](examples/games) · [Game 指南](docs/game-sdk.md) · [`packages/`](packages) 中的 Canvas、Phaser、PixiJS、Three.js 适配器 |
 
 四个 SDK 均处于 **Experimental（实验性）** 阶段，独立演进。请使用与宿主源码版本匹配的 SDK；源码公开不等于承诺跨版本兼容。场景音频响应要求宿主 API 5 和 `wallpaper.audio` 能力，提供的是 Lull 音频的视觉分析数据，不是系统音频采集或播放控制接口。
 

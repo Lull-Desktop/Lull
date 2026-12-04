@@ -1,4 +1,4 @@
-# @lull/game-adapter-pixi
+# @lull-ext/game-adapter-pixi
 
 PixiJS 渲染适配器（P4）。**宿主不加载、不依赖**本包；由游戏包的 `entry.replica` 自己 import 并打包。
 
@@ -12,8 +12,8 @@ PixiJS 渲染适配器（P4）。**宿主不加载、不依赖**本包；由游�
 
 ```ts
 import { Application } from "pixi.js";
-import { createPixiGameAdapter } from "@lull/game-adapter-pixi";
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { createPixiGameAdapter } from "@lull-ext/game-adapter-pixi";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 
 const game = await connectLullGameRender();
 if (game) {

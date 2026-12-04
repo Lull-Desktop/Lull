@@ -1,6 +1,6 @@
 // biome-ignore-all lint/correctness/noUndeclaredDependencies: workspace package is resolved by the app build.
 /**
- * 开发调试面板：直接驱动 @lull/media-sdk 的 P3 API，并把结果与 media:event
+ * 开发调试面板：直接驱动 @lull-ext/media-sdk 的 P3 API，并把结果与 media:event
  * 原样展示出来，方便在音乐管理窗口内手工验收歌单/收藏/历史/队列/M3U。
  *
  * 这不是面向用户的正式 UI；媒体连接由外层资料库窗口统一建立，这里只订阅事件。
@@ -14,7 +14,7 @@ import type {
   PlaylistSummary,
   QueueState,
   TrackSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SmartShuffleApiPanel } from "@/components/settings/smart-shuffle-api-panel";
 import { Button } from "@/components/ui/button";
@@ -287,7 +287,7 @@ export function MediaApiTestPanel({
         <CardHeader>
           <CardTitle>媒体 API 测试面板</CardTitle>
           <CardDescription>
-            开发调试用：直接调用 @lull/media-sdk，下方日志显示 API 结果与
+            开发调试用：直接调用 @lull-ext/media-sdk，下方日志显示 API 结果与
             media:event。媒体连接由音乐管理窗口统一维护，这里不会重复连接。
           </CardDescription>
         </CardHeader>

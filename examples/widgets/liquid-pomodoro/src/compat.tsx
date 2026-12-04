@@ -1,13 +1,13 @@
 /**
- * 普通示例包的宿主兼容层：窗口 chrome、主题、fit、KV 都只通过 @lull/widget-sdk。
+ * 普通示例包的宿主兼容层：窗口 chrome、主题、fit、KV 都只通过 @lull-ext/widget-sdk。
  */
 "use client";
 
-import type { LullWidgetClient } from "@lull/widget-sdk";
+import type { LullWidgetClient } from "@lull-ext/widget-sdk";
 import {
   useLullTheme,
   useWidgetFit as useSdkWidgetFit,
-} from "@lull/widget-sdk/react";
+} from "@lull-ext/widget-sdk/react";
 import type { RefObject } from "react";
 import {
   installStorageWriter,

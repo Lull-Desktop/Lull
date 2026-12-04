@@ -1162,7 +1162,7 @@ function scanAssets(root, report, add, files, kind) {
           "warn",
           "P-PARENT",
           `${rel}: touches the host window object (window.top/parent)`,
-          "Scenes talk through the @lull/scene-sdk bridge only; do not read host DOM",
+          "Scenes talk through the @lull-ext/scene-sdk bridge only; do not read host DOM",
         );
       }
     }

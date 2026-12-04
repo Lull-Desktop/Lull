@@ -115,10 +115,10 @@
 
 ### 5.2 页面级探针
 
-`@lull/game-sdk/diagnostics`：
+`@lull-ext/game-sdk/diagnostics`：
 
 ```ts
-import { createStabilityProbe } from "@lull/game-sdk/diagnostics";
+import { createStabilityProbe } from "@lull-ext/game-sdk/diagnostics";
 
 const probe = createStabilityProbe({ canvas: webglCanvas });
 probe.start();

@@ -15,7 +15,7 @@
   "engine": {
     "id": "pixi",
     "version": "8.22.0",
-    "adapter": "@lull/game-adapter-pixi",
+    "adapter": "@lull-ext/game-adapter-pixi",
     "renderMode": "webgl"
   },
   "runtime": {

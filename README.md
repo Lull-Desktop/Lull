@@ -54,10 +54,10 @@ Extensions are web packages loaded through scoped host bridges. You can start wi
 
 | Build | SDK in this checkout | Start from |
 | --- | --- | --- |
-| Interactive and audio-reactive wallpapers | [`@lull/scene-sdk`](packages/scene-sdk), **0.4.0** | [Parameter demo](examples/scenes/param-demo) · [Pointer demo](examples/scenes/pointer-demo) · [Audio demo](examples/scenes/audio-demo) · [Scene guide (中文)](docs/scene-sdk.md) |
-| Floating tools | [`@lull/widget-sdk`](packages/widget-sdk), **0.3.1** | [First widget, in English](docs/en/getting-started.md#build-your-first-widget) · [Liquid Pomodoro](examples/widgets/liquid-pomodoro) · [Widget guide (中文)](docs/widget-sdk.md) |
-| Music players and ambient controllers | [`@lull/media-sdk`](packages/media-sdk), **0.3.1**, with Widget SDK | [Mini Player](examples/widgets/mini-player) · [Media service (中文)](docs/media-service.md) |
-| Desktop games | [`@lull/game-sdk`](packages/game-sdk), **0.1.0** | [Game examples](examples/games) · [Game guide (中文)](docs/game-sdk.md) · Canvas, Phaser, PixiJS, and Three.js adapters under [`packages/`](packages) |
+| Interactive and audio-reactive wallpapers | [`@lull-ext/scene-sdk`](packages/scene-sdk), **0.4.0** | [Parameter demo](examples/scenes/param-demo) · [Pointer demo](examples/scenes/pointer-demo) · [Audio demo](examples/scenes/audio-demo) · [Scene guide (中文)](docs/scene-sdk.md) |
+| Floating tools | [`@lull-ext/widget-sdk`](packages/widget-sdk), **0.3.1** | [First widget, in English](docs/en/getting-started.md#build-your-first-widget) · [Liquid Pomodoro](examples/widgets/liquid-pomodoro) · [Widget guide (中文)](docs/widget-sdk.md) |
+| Music players and ambient controllers | [`@lull-ext/media-sdk`](packages/media-sdk), **0.3.1**, with Widget SDK | [Mini Player](examples/widgets/mini-player) · [Media service (中文)](docs/media-service.md) |
+| Desktop games | [`@lull-ext/game-sdk`](packages/game-sdk), **0.1.0** | [Game examples](examples/games) · [Game guide (中文)](docs/game-sdk.md) · Canvas, Phaser, PixiJS, and Three.js adapters under [`packages/`](packages) |
 
 All four SDKs are **experimental** and versioned independently. Use the SDKs from the source revision matching your host; public source is not a promise of compatibility across versions. Scene audio features require host API 5 and the `wallpaper.audio` capability; they expose visual analysis of Lull audio, not system-wide audio capture or playback control.
 

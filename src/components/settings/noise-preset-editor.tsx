@@ -4,7 +4,7 @@ import type {
   LullMediaClient,
   NoisePresetDetail,
   NoisePresetUpdatePatch,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import {
   type ReactNode,
   useCallback,

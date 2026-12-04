@@ -1,14 +1,14 @@
-# `@lull/widget-sdk`
+# `@lull-ext/widget-sdk`
 
 Lull 第三方 Widget（工具窗口）的**插件侧 SDK**：TypeScript 源码、类型声明随包发布。
 
 插件运行在宿主窗口的 sandbox iframe 里，拿不到宿主 DOM、`localStorage` 与 Tauri IPC；
 所有能力都通过 `postMessage` 桥由宿主校验后转发。这个包只负责那一层通信，不依赖 React / Vue。
 
-- 无框架依赖：`@lull/widget-sdk`
-- React 适配：`@lull/widget-sdk/react`
-- Vue 3 适配：`@lull/widget-sdk/vue`
-- 测试辅助：`@lull/widget-sdk/testing`
+- 无框架依赖：`@lull-ext/widget-sdk`
+- React 适配：`@lull-ext/widget-sdk/react`
+- Vue 3 适配：`@lull-ext/widget-sdk/vue`
+- 测试辅助：`@lull-ext/widget-sdk/testing`
 
 ## 安装
 
@@ -33,7 +33,7 @@ React / Vue 适配是**可选 peer 依赖**，不用框架的插件不会被强�
 ## 快速开始
 
 ```ts
-import { connectLullWidget } from "@lull/widget-sdk";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
 
 const lull = await connectLullWidget();
 
@@ -58,8 +58,8 @@ if (lull.has("widget.audio") && (await lull.requestAudio())) {
 React：
 
 ```tsx
-import { connectLullWidget } from "@lull/widget-sdk";
-import { LullProvider, useLullState, useLullTheme } from "@lull/widget-sdk/react";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
+import { LullProvider, useLullState, useLullTheme } from "@lull-ext/widget-sdk/react";
 
 const client = await connectLullWidget();
 
@@ -80,8 +80,8 @@ Vue 3：
 
 ```ts
 import { createApp, defineComponent, h } from "vue";
-import { connectLullWidget } from "@lull/widget-sdk";
-import { createLullPlugin, useLullState } from "@lull/widget-sdk/vue";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
+import { createLullPlugin, useLullState } from "@lull-ext/widget-sdk/vue";
 
 const client = await connectLullWidget();
 const App = defineComponent({
@@ -167,11 +167,11 @@ pnpm test               # 根 vitest 会跑 packages/widget-sdk/src/*.test.ts
 ```
 
 测试覆盖握手、typed request、状态回退、订阅、超时、销毁与线上格式锁定；
-React / Vue 适配各有组件级用例。测试辅助在 `@lull/widget-sdk/testing`：
+React / Vue 适配各有组件级用例。测试辅助在 `@lull-ext/widget-sdk/testing`：
 
 ```ts
-import { createInitMessage, createMemoryTransport } from "@lull/widget-sdk/testing";
-import { createLullWidgetClient } from "@lull/widget-sdk";
+import { createInitMessage, createMemoryTransport } from "@lull-ext/widget-sdk/testing";
+import { createLullWidgetClient } from "@lull-ext/widget-sdk";
 
 const transport = createMemoryTransport();
 const client = createLullWidgetClient(createInitMessage({ id: "my-widget" }), { transport });

@@ -4,7 +4,7 @@
  * 全程 TypeScript：Prefs 形状、ref 泛型与 SDK 返回值都有类型。
  */
 
-import { connectLullWidget, type WidgetTheme } from "@lull/widget-sdk";
+import { connectLullWidget, type WidgetTheme } from "@lull-ext/widget-sdk";
 import {
   createLullPlugin,
   useLull,
@@ -12,7 +12,7 @@ import {
   useLullTheme,
   useLullViewport,
   useLullVisibility,
-} from "@lull/widget-sdk/vue";
+} from "@lull-ext/widget-sdk/vue";
 import {
   computed,
   createApp,

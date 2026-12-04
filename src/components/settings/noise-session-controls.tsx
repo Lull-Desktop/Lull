@@ -12,7 +12,7 @@
  */
 "use client";
 
-import type { LullMediaClient, NoiseSession } from "@lull/media-sdk";
+import type { LullMediaClient, NoiseSession } from "@lull-ext/media-sdk";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";

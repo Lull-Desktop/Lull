@@ -21,34 +21,34 @@
     ],
     "paths": {
       "@/*": ["./src/*"],
-      "@lull/widget-sdk": ["./packages/widget-sdk/src/index.ts"],
-      "@lull/widget-sdk/react": ["./packages/widget-sdk/src/react.ts"],
-      "@lull/widget-sdk/vue": ["./packages/widget-sdk/src/vue.ts"],
-      "@lull/widget-sdk/testing": ["./packages/widget-sdk/src/testing.ts"],
-      "@lull/scene-sdk": ["./packages/scene-sdk/src/index.ts"],
-      "@lull/scene-sdk/testing": ["./packages/scene-sdk/src/testing.ts"],
-      "@lull/game-sdk": ["./packages/game-sdk/src/index.ts"],
-      "@lull/game-sdk/widget": ["./packages/game-sdk/src/widget.ts"],
-      "@lull/game-sdk/controller": ["./packages/game-sdk/src/controller.ts"],
-      "@lull/game-sdk/scene": ["./packages/game-sdk/src/scene.ts"],
-      "@lull/game-sdk/diagnostics": ["./packages/game-sdk/src/diagnostics.ts"],
-      "@lull/game-sdk/testing": ["./packages/game-sdk/src/testing.ts"],
-      "@lull/game-adapter-canvas": [
+      "@lull-ext/widget-sdk": ["./packages/widget-sdk/src/index.ts"],
+      "@lull-ext/widget-sdk/react": ["./packages/widget-sdk/src/react.ts"],
+      "@lull-ext/widget-sdk/vue": ["./packages/widget-sdk/src/vue.ts"],
+      "@lull-ext/widget-sdk/testing": ["./packages/widget-sdk/src/testing.ts"],
+      "@lull-ext/scene-sdk": ["./packages/scene-sdk/src/index.ts"],
+      "@lull-ext/scene-sdk/testing": ["./packages/scene-sdk/src/testing.ts"],
+      "@lull-ext/game-sdk": ["./packages/game-sdk/src/index.ts"],
+      "@lull-ext/game-sdk/widget": ["./packages/game-sdk/src/widget.ts"],
+      "@lull-ext/game-sdk/controller": ["./packages/game-sdk/src/controller.ts"],
+      "@lull-ext/game-sdk/scene": ["./packages/game-sdk/src/scene.ts"],
+      "@lull-ext/game-sdk/diagnostics": ["./packages/game-sdk/src/diagnostics.ts"],
+      "@lull-ext/game-sdk/testing": ["./packages/game-sdk/src/testing.ts"],
+      "@lull-ext/game-adapter-canvas": [
         "./packages/game-adapter-canvas/src/index.ts"
       ],
-      "@lull/game-adapter-phaser": [
+      "@lull-ext/game-adapter-phaser": [
         "./packages/game-adapter-phaser/src/index.ts"
       ],
-      "@lull/game-adapter-pixi": ["./packages/game-adapter-pixi/src/index.ts"],
-      "@lull/game-adapter-three": [
+      "@lull-ext/game-adapter-pixi": ["./packages/game-adapter-pixi/src/index.ts"],
+      "@lull-ext/game-adapter-three": [
         "./packages/game-adapter-three/src/index.ts"
       ],
-      "@lull/media-sdk": ["./packages/media-sdk/src/index.ts"],
-      "@lull/media-sdk/react": ["./packages/media-sdk/src/react.tsx"],
-      "@lull/media-sdk/widget": ["./packages/media-sdk/src/widget.ts"],
-      "@lull/media-sdk/testing": ["./packages/media-sdk/src/testing.ts"],
-      "@lull/extension-tools": ["./packages/extension-tools/src/index.ts"],
-      "@lull/extension-tools/vite": ["./packages/extension-tools/src/vite.ts"]
+      "@lull-ext/media-sdk": ["./packages/media-sdk/src/index.ts"],
+      "@lull-ext/media-sdk/react": ["./packages/media-sdk/src/react.tsx"],
+      "@lull-ext/media-sdk/widget": ["./packages/media-sdk/src/widget.ts"],
+      "@lull-ext/media-sdk/testing": ["./packages/media-sdk/src/testing.ts"],
+      "@lull-ext/extension-tools": ["./packages/extension-tools/src/index.ts"],
+      "@lull-ext/extension-tools/vite": ["./packages/extension-tools/src/vite.ts"]
     }
   },
   "include": [

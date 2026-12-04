@@ -1,4 +1,4 @@
-# @lull/* npm 包发布流水线（仅手动触发）。
+# @lull-ext/* npm 包发布流水线（仅手动触发）。
 #
 # 为什么是 workflow_dispatch：npm 发布不可撤销（同一版本一旦发布，内容就不能覆盖），
 # 必须由人确认「版本、渠道、内容摘要」后再执行。默认 dry_run=true，只打印计划。
@@ -9,11 +9,11 @@
 #     提升，或直接以 latest 发布（见 docs/release-pipeline.md）。
 #
 # 需要的仓库 secret：
-#   NPM_TOKEN —— @lull scope 的 npm Automation token（发布权限）。
+#   NPM_TOKEN —— @lull-ext scope 的 npm Automation token（发布权限）。
 # 不需要 GITHUB_TOKEN 写权限：本工作流只上传 artifact。
 #
 # 发布脚本自身的安全策略（scripts/release-publish.mjs）：
-#   - 顺序固定 SDK → @lull/extension-tools → @lull/create-extension；
+#   - 顺序固定 SDK → @lull-ext/extension-tools → @lull-ext/create-extension；
 #   - registry 已有同版本且 integrity 相同 → SKIP；不同 → 失败，绝不覆盖；
 #   - dry-run 不需要凭据；--apply 前会检查 npm 登录态并在失败时给出处理说明。
 
@@ -48,7 +48,7 @@ concurrency:
 
 jobs:
   publish:
-    name: Build, smoke and publish @lull packages
+    name: Build, smoke and publish @lull-ext packages
     runs-on: ubuntu-latest
     timeout-minutes: 45
 
@@ -114,7 +114,7 @@ jobs:
             echo "::notice::dry_run=true：只打印发布计划，不会写 npm registry"
           else
             args+=(--apply)
-            echo "::notice::dry_run=false：将向 registry.npmjs.org 发布 @lull/*（tag=$CHANNEL）"
+            echo "::notice::dry_run=false：将向 registry.npmjs.org 发布 @lull-ext/*（tag=$CHANNEL）"
           fi
 
           # 脚本自己会输出 JSON 计划；退出码 1 表示冲突/失败，交给 Actions 标红。

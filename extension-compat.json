@@ -34,22 +34,22 @@
   "units": {
     "skill": "lull-ext-create",
     "skillRepo": "Lull-Desktop/skills",
-    "createCli": "@lull/create-extension",
-    "extensionTools": "@lull/extension-tools"
+    "createCli": "@lull-ext/create-extension",
+    "extensionTools": "@lull-ext/extension-tools"
   },
   "sdk": {
-    "@lull/game-sdk": "0.1.0",
-    "@lull/scene-sdk": "0.4.0",
-    "@lull/widget-sdk": "0.3.1",
-    "@lull/media-sdk": "0.3.1",
-    "@lull/game-adapter-canvas": "0.1.0",
-    "@lull/game-adapter-phaser": "0.1.0",
-    "@lull/game-adapter-pixi": "0.1.0",
-    "@lull/game-adapter-three": "0.1.0"
+    "@lull-ext/game-sdk": "0.1.0",
+    "@lull-ext/scene-sdk": "0.4.0",
+    "@lull-ext/widget-sdk": "0.3.1",
+    "@lull-ext/media-sdk": "0.3.1",
+    "@lull-ext/game-adapter-canvas": "0.1.0",
+    "@lull-ext/game-adapter-phaser": "0.1.0",
+    "@lull-ext/game-adapter-pixi": "0.1.0",
+    "@lull-ext/game-adapter-three": "0.1.0"
   },
   "tools": {
-    "@lull/create-extension": "0.1.0",
-    "@lull/extension-tools": "0.1.0"
+    "@lull-ext/create-extension": "0.1.0",
+    "@lull-ext/extension-tools": "0.1.0"
   },
   "toolchain": {
     "node": {

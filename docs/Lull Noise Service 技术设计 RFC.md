@@ -742,8 +742,8 @@ export interface NoisePresetAPI {
   ): Promise<NoisePresetSnapshot>;
 }
 6.4 建议 SDK 的实际使用方式
-import { createMediaClient } from "@lull/media-sdk";
-import { createWidgetAdapter } from "@lull/media-sdk/widget";
+import { createMediaClient } from "@lull-ext/media-sdk";
+import { createWidgetAdapter } from "@lull-ext/media-sdk/widget";
 const media = createMediaClient({
   adapter: createWidgetAdapter()
 });

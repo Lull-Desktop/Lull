@@ -5,11 +5,11 @@
  * 以原生 ESM 直接送给 iframe 之外的顶层页面。
  */
 
-/** 与 `@lull/widget-sdk` 的 `WIDGET_PROTOCOL` 一致。 */
+/** 与 `@lull-ext/widget-sdk` 的 `WIDGET_PROTOCOL` 一致。 */
 export const WIDGET_PROTOCOL = 1;
-/** 与 `@lull/scene-sdk` 的 `SCENE_PROTOCOL` 一致。 */
+/** 与 `@lull-ext/scene-sdk` 的 `SCENE_PROTOCOL` 一致。 */
 export const SCENE_PROTOCOL = 1;
-/** 与 `@lull/game-sdk` 的 `GAME_PROTOCOL` 一致。 */
+/** 与 `@lull-ext/game-sdk` 的 `GAME_PROTOCOL` 一致。 */
 export const GAME_PROTOCOL = 1;
 
 export interface MockViewport {

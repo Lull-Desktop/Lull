@@ -6,7 +6,7 @@ import type {
   LullMediaClient,
   NoisePresetDetail,
   PlaybackSnapshot,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, expect, test, vi } from "vitest";
 import { NoiseLibraryWindow } from "./noise-library-window";

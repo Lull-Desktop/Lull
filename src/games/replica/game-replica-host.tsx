@@ -113,7 +113,7 @@ function GameReplicaFrame({
       if (readyRef.current) return;
       console.warn(
         `[game:${entry.gameId}] replica 未在 ${SCENE_READY_TIMEOUT_MS / 1000}s 内响应 game.ready；` +
-          "请确认渲染入口使用了 @lull/game-sdk。",
+          "请确认渲染入口使用了 @lull-ext/game-sdk。",
       );
     }, SCENE_READY_TIMEOUT_MS);
     return () => window.clearTimeout(timer);

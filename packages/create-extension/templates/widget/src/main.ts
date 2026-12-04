@@ -1,7 +1,7 @@
 /**
  * Lull Widget 模板入口（原生 TypeScript，无框架）。
  *
- * - 通过 `@lull/widget-sdk` 的 postMessage 桥连接宿主；
+ * - 通过 `@lull-ext/widget-sdk` 的 postMessage 桥连接宿主；
  * - 主题、视口、可见性、语言都由宿主下发，这里只做即时反映；
  * - 计数存宿主 KV（`getState` / `setState` / `removeState`），关窗重开仍在。
  *
@@ -13,7 +13,7 @@ import {
   type LullWidgetClient,
   LullWidgetError,
   type WidgetTheme,
-} from "@lull/widget-sdk";
+} from "@lull-ext/widget-sdk";
 
 const STATE_KEY = "count";
 

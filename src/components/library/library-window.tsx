@@ -5,7 +5,7 @@
  * 「音乐」页签（见 `components/library/music-browser.tsx`），这个窗口只留
  * 目录与工具类页签，宽度仍是 1080px。
  *
- * 只通过 `@lull/media-sdk` 访问 Media Service；不直接 invoke、不读 SQLite、
+ * 只通过 `@lull-ext/media-sdk` 访问 Media Service；不直接 invoke、不读 SQLite、
  * 不解析音频文件。窗口关闭不停止播放，重开时重新取快照。
  */
 "use client";
@@ -18,7 +18,7 @@ import type {
   SmartPlaylistView,
   TagView,
   TrackSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import {

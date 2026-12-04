@@ -96,10 +96,10 @@ my-scene/
 ## 脚本包：接入 SDK
 
 需要参数、几何或跨屏同步时，需要声明 `wallpaper.params`、`wallpaper.sync` 与 `wallpaper.script`，
-并在包里打包 `@lull/scene-sdk`：
+并在包里打包 `@lull-ext/scene-sdk`：
 
 ```ts
-import { connectLullScene } from "@lull/scene-sdk";
+import { connectLullScene } from "@lull-ext/scene-sdk";
 
 const scene = await connectLullScene();
 scene.onFrame((frame) => {
@@ -121,7 +121,7 @@ scene.onFrame((frame) => {
 可以用 `onPointer` 接收鼠标移动：
 
 ```ts
-import { connectLullScene } from "@lull/scene-sdk";
+import { connectLullScene } from "@lull-ext/scene-sdk";
 
 const scene = await connectLullScene();
 scene.onPointer((pointer) => {

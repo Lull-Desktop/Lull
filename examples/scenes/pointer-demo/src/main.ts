@@ -2,12 +2,12 @@
  * 鼠标光晕示例：`wallpaper.pointer` 只下发移动状态与本地坐标。
  *
  * 宿主链路：Win32 位置采样 → Tauri 定向事件 → 顶层壁纸页面换算 →
- * `postMessage({type:"pointer"})` → `@lull/scene-sdk` 的 `onPointer`。
+ * `postMessage({type:"pointer"})` → `@lull-ext/scene-sdk` 的 `onPointer`。
  * 没有 click / dblclick 通道，壁纸也保持输入穿透，所以点击照常作用于桌面。
  *
  * 构建：pnpm scenes:samples:build
  */
-import { connectLullScene, type ScenePointer } from "@lull/scene-sdk";
+import { connectLullScene, type ScenePointer } from "@lull-ext/scene-sdk";
 
 function apply(pointer: ScenePointer): void {
   const root = document.documentElement;

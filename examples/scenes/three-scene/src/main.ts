@@ -6,7 +6,7 @@
  *
  * 构建：pnpm scenes:samples:build
  */
-import { connectLullScene, type SceneFrame } from "@lull/scene-sdk";
+import { connectLullScene, type SceneFrame } from "@lull-ext/scene-sdk";
 import * as THREE from "three";
 
 const renderer = new THREE.WebGLRenderer({

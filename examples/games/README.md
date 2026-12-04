@@ -42,9 +42,9 @@ release/
 
 | 示例 | 引擎 | 适配器 | 包大小（replica 产物） |
 | --- | --- | --- | --- |
-| `phaser-demo` | Phaser 3.90 | `@lull/game-adapter-phaser` | 1.2 MiB |
-| `pixi-demo` | PixiJS 8.22 | `@lull/game-adapter-pixi` | 565 KiB |
-| `three-demo` | Three.js r186 | `@lull/game-adapter-three` | 556 KiB |
+| `phaser-demo` | Phaser 3.90 | `@lull-ext/game-adapter-phaser` | 1.2 MiB |
+| `pixi-demo` | PixiJS 8.22 | `@lull-ext/game-adapter-pixi` | 565 KiB |
+| `three-demo` | Three.js r186 | `@lull-ext/game-adapter-three` | 556 KiB |
 
 三者玩法与 host-tick authority 结构一致（火星布局 + `phase` + `intensity`），
 replica 各自用引擎渲染；但各自有独立的控制器 id / label、初始 seed、火星数量和
@@ -70,7 +70,7 @@ replica 本地插值"的写法。
 ```
 
 - **包内载体**（`entry`）：UI 随游戏包分发，宿主用 `/game-controller` 壳 + sandbox
-  iframe 承载；页面用 `@lull/game-sdk/controller`（或直接实现壳协议）。
+  iframe 承载；页面用 `@lull-ext/game-sdk/controller`（或直接实现壳协议）。
 - 运行时仍支持 `widgetId` 载体（UI 在独立 Widget 包），但示例不再分发控制器 Widget；
   第三方游戏需要时仍可按 `docs/game-sdk.md` §6.3 声明。
 - 只有**运行中**的游戏能打开/连接控制器：停止/失败时宿主先广播

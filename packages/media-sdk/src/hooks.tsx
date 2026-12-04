@@ -686,7 +686,7 @@ function requireReact(): {
 } {
   // 由 ./react 在导入时注入，避免循环依赖。
   if (!mediaClientHook) {
-    throw new Error("媒体 hooks 必须从 @lull/media-sdk/react 导入");
+    throw new Error("媒体 hooks 必须从 @lull-ext/media-sdk/react 导入");
   }
   return { useMediaClient: mediaClientHook };
 }

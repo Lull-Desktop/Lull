@@ -6,15 +6,15 @@
   "kind": "creation",
   "homepage": "https://github.com/Lull-Desktop/Lull",
   "targets": [
-    "game (desktop ambient game package, @lull/game-sdk)",
-    "scene (wallpaper content package, @lull/scene-sdk)",
-    "widget (sandboxed tool-window plugin, @lull/widget-sdk)"
+    "game (desktop ambient game package, @lull-ext/game-sdk)",
+    "scene (wallpaper content package, @lull-ext/scene-sdk)",
+    "widget (sandboxed tool-window plugin, @lull-ext/widget-sdk)"
   ],
   "requires": {
     "required": {
       "node": ">= 22.12 (default 24 LTS)",
       "npm": "npm/npx on PATH; dependencies are installed from the registry",
-      "network": "npm registry reachable (npm view @lull/create-extension version)",
+      "network": "npm registry reachable (npm view @lull-ext/create-extension version)",
       "directory": "an empty target directory, or one containing only .git / .gitignore / .DS_Store; never an existing Lull project"
     },
     "conditional": {

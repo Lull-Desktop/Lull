@@ -1,7 +1,7 @@
 /**
  * Canvas2D 渲染适配器（P4）。
  *
- * 输入是 `@lull/game-sdk/scene` 提供的只读客户端；这里不依赖具体 SDK 类型，
+ * 输入是 `@lull-ext/game-sdk/scene` 提供的只读客户端；这里不依赖具体 SDK 类型，
  * 用结构化类型接收 `render` / `getSnapshot` / `onSnapshot` / `onRenderState` /
  * `onLifecycle`，方便测试与第三方引擎适配器复用。
  *

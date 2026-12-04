@@ -289,7 +289,7 @@ export function createGameEventMessage(
 }
 
 // ---------------------------------------------------------------------------
-// Scene 渲染桥（`@lull/game-sdk/scene`）的测试辅助
+// Scene 渲染桥（`@lull-ext/game-sdk/scene`）的测试辅助
 // ---------------------------------------------------------------------------
 
 export type MemorySceneGameTransport = SceneGameTransport & {

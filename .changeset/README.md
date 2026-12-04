@@ -9,9 +9,9 @@
 
 | 组 | 发布单元 |
 | --- | --- |
-| SDK（8 个） | `@lull/game-sdk`、`@lull/scene-sdk`、`@lull/widget-sdk`、`@lull/media-sdk`、`@lull/game-adapter-{canvas,phaser,pixi,three}` |
-| 工具链 | `@lull/extension-tools` |
-| 创建器 | `@lull/create-extension` |
+| SDK（8 个） | `@lull-ext/game-sdk`、`@lull-ext/scene-sdk`、`@lull-ext/widget-sdk`、`@lull-ext/media-sdk`、`@lull-ext/game-adapter-{canvas,phaser,pixi,three}` |
+| 工具链 | `@lull-ext/extension-tools` |
+| 创建器 | `@lull-ext/create-extension` |
 
 `extension-compat.json` 里的 `sdk` / `tools` 版本表由 `pnpm compat:check` 强制与各包
 `package.json` 一致；用 changesets 改版本后必须同步矩阵（见 `docs/release-pipeline.md`）。
@@ -35,6 +35,6 @@ pnpm version-packages          # 消费 changeset：改 package.json 版本（�
   `pnpm exec changeset status --since=<branch>`。
 - `changelog: false`：本仓库当前没有包级 `CHANGELOG.md`，先不生成，避免每个 PR 都
   产生 changelog 噪声；需要时再打开（改成 `"@changesets/cli/changelog"`）。
-- `access: "public"`：所有 `@lull/*` 包都发布到公共 registry。
+- `access: "public"`：所有 `@lull-ext/*` 包都发布到公共 registry。
 - 只给**真正变化的发布单元**加 changeset；没有用户可见变化的内部重构不需要 changeset。
 - 不给根包 `lull` 加 changeset（`private: true`，Changesets 会自动忽略）。

@@ -3,7 +3,7 @@
  *
  * Hard constraints (from docs/widget-sdk.md, read it before editing):
  * - runs in an opaque-origin iframe: no localStorage / cookie / host DOM / Tauri IPC;
- * - every host capability goes through the @lull/widget-sdk postMessage bridge;
+ * - every host capability goes through the @lull-ext/widget-sdk postMessage bridge;
  * - inline event handlers are unavailable, always use addEventListener;
  * - all assets use relative paths (a package is not served from the site root).
  *

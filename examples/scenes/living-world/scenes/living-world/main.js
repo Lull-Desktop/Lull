@@ -2,7 +2,7 @@
  * Living World · 森林（零构建只读 Replica 示例）。
  *
  * 直接实现 docs/game-runtime.md 的 game.* 场景桥消息，用于在没有打包工具的
- * 情况下验证 P2 链路；正式场景应使用 `@lull/game-sdk/scene`。
+ * 情况下验证 P2 链路；正式场景应使用 `@lull-ext/game-sdk/scene`。
  *
  * 只读：这里没有 commitState / command / publishEvent。
  */

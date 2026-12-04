@@ -1,5 +1,5 @@
 {
-  "name": "@lull/create-extension",
+  "name": "@lull-ext/create-extension",
   "version": "0.1.0",
   "private": false,
   "description": "Lull 扩展创建器：从 widget / scene / game 模板生成 Vite + TypeScript 工程、安装依赖并校验。",

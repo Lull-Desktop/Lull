@@ -49,7 +49,7 @@ prints these codes directly), section 2 is toolchain trouble, section 3 is host 
 | `P-STORAGE` | uses localStorage etc. | Switch to `getState/setState` |
 | `P-EVAL` | `eval` / `new Function` | Replace the implementation |
 | `P-DARK-SCHEME` | `color-scheme: dark` in a transparent window | Scope dark colors to a local container |
-| `P-PARENT` | a scene touches `window.top/parent` | Go through `@lull/scene-sdk` |
+| `P-PARENT` | a scene touches `window.top/parent` | Go through `@lull-ext/scene-sdk` |
 | `S-PARAM-DEFAULT-RANGE` | default is outside min/max | The host clamps it, so the UI disagrees with reality |
 | `S-COMPAT-FUTURE` | `hostApi` above the current host | Filtered out at the catalog layer |
 | `S-CAPS-VIEWPORT` | neither viewport nor canvas | Cannot run in mirror mode |

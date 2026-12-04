@@ -265,7 +265,7 @@ Media API 协议保持 1；新增走 `media_call` 的 `namespace:"noise"`，不�
 ### 5.4 SDK 与 React
 
 - `packages/media-sdk` 保持扁平核心，新增 `noise.library/session/tracks/presets`；旧 `noise.*` 保留 deprecated。
-- `./widget`：`createWidgetTransport()`，通过 `@lull/widget-sdk` 桥发 `media.call/connect/disconnect`，订阅 `media-event`。
+- `./widget`：`createWidgetTransport()`，通过 `@lull-ext/widget-sdk` 桥发 `media.call/connect/disconnect`，订阅 `media-event`。
 - React hooks：共享事件 store，`useNoiseSession`、`useNoiseTracks`、`useNoiseLibrary`、`useNoisePresets`；单次 connect、snapshot+pending、卸载 disconnect。
 - 补 `packages/media-sdk/README.md`。
 
@@ -443,7 +443,7 @@ pnpm widgets:check
 - 更新 `docs/widget-sdk.md`：8 个 `media.noise.*` capability、媒体桥、token、软约束。
 - 新增 `packages/media-sdk/README.md`。
 - website docs sync：内部设计稿登记 `NOT_ON_SITE` 或补站点页。
-- 新增 `examples/widgets/noise-mixer`，扩展 `scripts/build-widget-examples.mjs` 解析 `@lull/media-sdk`。
+- 新增 `examples/widgets/noise-mixer`，扩展 `scripts/build-widget-examples.mjs` 解析 `@lull-ext/media-sdk`。
 - 代码交付：迁移、Rust 模块、TS 引擎、SDK、设置面板、EtherBubbles 迁移、测试。
 
 ## 13. 假设与非目标
@@ -534,7 +534,7 @@ N5/P5 已落地（待手工验收）：
 - Snapshot：Widget `media_connect` 返回 redacted snapshot（output/noise/noiseSession），topic 按 read capability 过滤；player/queue/output 事件不向 Widget 开放。
 - 官方矩阵：settings 全部；noise Noise 读写但禁止 Asset 写与 Preset 文件导入导出；player 仅播放/队列；library 读取 Noise Library。
 - Widget SDK：新增 `media.call/connect/disconnect` 桥方法、`media.event` 转发、`onMediaEvent`；manifest 允许 15 个能力（7 个 widget + 8 个 Noise）。
-- Media SDK：`@lull/media-sdk/widget` 的 `createWidgetTransport/createWidgetMediaClient`；`@lull/media-sdk/react` 新增 `useNoiseSession/useNoiseTracks/useNoiseLibrary/useNoisePresets`，按 client 共享一次连接。
+- Media SDK：`@lull-ext/media-sdk/widget` 的 `createWidgetTransport/createWidgetMediaClient`；`@lull-ext/media-sdk/react` 新增 `useNoiseSession/useNoiseTracks/useNoiseLibrary/useNoisePresets`，按 client 共享一次连接。
 - 示例：新增 `examples/widgets/noise-mixer`，演示 session read/control、track read/write、volume write、睡眠定时；新增 `examples/widgets/noise-hooks` 验证共享连接、重渲染与卸载 disconnect。构建脚本加入 media-sdk resolver，并改为 esbuild 内存产物由 Node 写盘以规避 esbuild 子进程写权限问题。
 - 验证：`cargo test --lib` 185 项、`cargo clippy`、`pnpm test` 266 项、`pnpm typecheck`、`pnpm build:next`、SDK checks 均通过；5 个 widget 示例 dist 已构建。
 - 下一阶段：N6 官方 Noise Mixer/Library/Preset UI，或 P4/P6。

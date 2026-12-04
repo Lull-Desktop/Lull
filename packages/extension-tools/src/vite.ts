@@ -1,5 +1,5 @@
 /**
- * `@lull/extension-tools/vite`：扩展开发工程的 Vite 插件。
+ * `@lull-ext/extension-tools/vite`：扩展开发工程的 Vite 插件。
  *
  * 职责：
  * 1. 探测工程类型（`widget.json` / `catalog.json` / `game.json`）与入口；
@@ -646,7 +646,7 @@ function sendText(
  * ```ts
  * // vite.config.ts
  * import { defineConfig } from "vite";
- * import { lullExtension } from "@lull/extension-tools/vite";
+ * import { lullExtension } from "@lull-ext/extension-tools/vite";
  * export default defineConfig({ plugins: [lullExtension()] });
  * ```
  */
@@ -690,7 +690,7 @@ export function lullExtension(options: LullExtensionOptions = {}): Plugin[] {
       );
       if (!existsSync(mockHostDir())) {
         server.config.logger.warn(
-          `  [lull] 未找到模拟宿主产物 ${mockHostDir()}；请先执行 pnpm --filter @lull/extension-tools build`,
+          `  [lull] 未找到模拟宿主产物 ${mockHostDir()}；请先执行 pnpm --filter @lull-ext/extension-tools build`,
         );
       }
       server.middlewares.use((request, response, next) => {

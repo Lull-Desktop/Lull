@@ -12,7 +12,7 @@
  */
 "use client";
 
-import type { LullMediaClient, PlaybackSnapshot } from "@lull/media-sdk";
+import type { LullMediaClient, PlaybackSnapshot } from "@lull-ext/media-sdk";
 import { invoke } from "@tauri-apps/api/core";
 import { emit, listen } from "@tauri-apps/api/event";
 import {

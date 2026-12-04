@@ -15,7 +15,7 @@
   "engine": {
     "id": "phaser",
     "version": "3.90.0",
-    "adapter": "@lull/game-adapter-phaser",
+    "adapter": "@lull-ext/game-adapter-phaser",
     "renderMode": "webgl"
   },
   "runtime": {

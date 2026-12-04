@@ -2,7 +2,7 @@
 
 > 面向第三方 Widget（工具窗口）插件作者：包结构 → 清单 → SDK 接入 → 能力边界。
 > 插件是**静态 Web 包**，装到用户目录后由宿主创建独立窗口，运行在 `sandbox="allow-scripts"` 的
-> 不透明源 iframe 里；所有宿主能力都通过 `@lull/widget-sdk` 走 postMessage 桥，由宿主校验后转发。
+> 不透明源 iframe 里；所有宿主能力都通过 `@lull-ext/widget-sdk` 走 postMessage 桥，由宿主校验后转发。
 > 内置工具（资料库 / 设置）走另一套编译期契约；官方播放器/音境走标准 Widget 包；番茄钟已迁为 `examples/widgets/liquid-pomodoro` 普通扩展。见[与内置工具的关系](#与内置工具的关系)。
 
 ## 这是什么
@@ -24,7 +24,7 @@ window label = widget-<id>
   └─ 宿主壳页                      # 拥有 Tauri IPC，只按清单与授权调命令
        ├─ chrome: "host"           # 宿主绘制顶栏：拖拽 / 最小化 / 关闭
        ├─ chrome: "custom"         # 不渲染顶栏，由插件自绘拖拽区与按钮
-       └─ iframe（不透明源）        # 插件页面 + @lull/widget-sdk
+       └─ iframe（不透明源）        # 插件页面 + @lull-ext/widget-sdk
 ```
 
 ### 能力词汇
@@ -71,7 +71,7 @@ window label = widget-<id>
 | --- | --- | --- |
 | 信任级 | 与宿主同级 | 不可信静态代码 |
 | 清单 | `src/widgets/manifests/*.json`，编译期注册 | 包内 `widget.json`（schemaVersion 2） |
-| SDK | `src/sdk/widget` | `@lull/widget-sdk` |
+| SDK | `src/sdk/widget` | `@lull-ext/widget-sdk` |
 | 状态 | 同源 `localStorage` | Rust KV（`.state/<id>.json`） |
 | 窗口 | 宿主创建，可调宽 / 换边 | 宿主创建，只能操作自己的窗口，不能调宽 / 换边 |
 
@@ -168,14 +168,14 @@ window label = widget-<id>
 
 ### 2. 接入 SDK
 
-`@lull/widget-sdk` 是插件侧唯一受支持的宿主入口，提供四个入口：
+`@lull-ext/widget-sdk` 是插件侧唯一受支持的宿主入口，提供四个入口：
 `.`（无框架依赖）、`./react`、`./vue`、`./testing`（内存传输，只给单测用）。
 完整 API、桥方法与错误码见 [`packages/widget-sdk/README.md`](../packages/widget-sdk/README.md)。
 
 原生：
 
 ```js
-import { connectLullWidget } from "@lull/widget-sdk";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
 
 const lull = await connectLullWidget();
 
@@ -210,8 +210,8 @@ await lull.setTransparent(false, "#0b1014"); // 不透明并指定背景色
 声明 `widget.media` 与需要的最小 Noise capability。宿主 init 里的 `bridgeToken` 由 Rust 生成并只注入顶层壳页；插件 iframe 拿不到 Tauri IPC 或 token。
 
 ```ts
-import { connectLullWidget } from "@lull/widget-sdk";
-import { createWidgetMediaClient } from "@lull/media-sdk/widget";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
+import { createWidgetMediaClient } from "@lull-ext/media-sdk/widget";
 
 const lull = await connectLullWidget();
 const media = createWidgetMediaClient({
@@ -229,15 +229,15 @@ await media.noise.tracks.setVolume("track-id", 0.4);
 - Widget snapshot 按读能力裁剪：`output`/`noise`/`noiseSession` 始终存在；`player` 需 `media.player.read`，`queue` 需 `media.queue.read`。
 - 可订阅 topic 受 read capability 限制；`player.*` / `queue.changed` / `library.changed` 在对应读能力授权后才下发。
 - `noise.presets.importPreset` / `exportPreset`、Asset 导入/编辑/删除/缺失检查不向 Widget 开放。
-- `useNoiseSession` / `useNoiseTracks` / `useNoiseLibrary` / `useNoisePresets` / `usePlayerSession` 可配合 `@lull/media-sdk/react` 使用；它们共享 MediaSessionHub，订阅归零也不主动断开。
+- `useNoiseSession` / `useNoiseTracks` / `useNoiseLibrary` / `useNoisePresets` / `usePlayerSession` 可配合 `@lull-ext/media-sdk/react` 使用；它们共享 MediaSessionHub，订阅归零也不主动断开。
 
 ### 游戏控制器（P1）
 
 声明 `game.state.read` 与 `game.command.send`（需要事件流时再加 `game.event.read`）。宿主壳新增四个桥方法：`game.connect` / `game.snapshot` / `game.command` / `game.disconnect`，并把 Tauri 的 `game:snapshot` / `game:event` / `game:lifecycle` 转发成同名 `game.*` 宿主消息。宿主壳按当前 Widget 窗口 label 定向订阅这些事件，多个游戏的控制器同时打开时不会互相串台。
 
 ```ts
-import { connectLullWidget } from "@lull/widget-sdk";
-import { connectLullGameWidget } from "@lull/game-sdk/widget";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
+import { connectLullGameWidget } from "@lull-ext/game-sdk/widget";
 
 const lull = await connectLullWidget();
 const game = await connectLullGameWidget(lull, { gameId: "community.living-world" });
@@ -253,8 +253,8 @@ await game.command("plant.seed", { seedId: "seed-1" });
 React：
 
 ```tsx
-import { connectLullWidget } from "@lull/widget-sdk";
-import { LullProvider, useLullState, useLullTheme } from "@lull/widget-sdk/react";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
+import { LullProvider, useLullState, useLullTheme } from "@lull-ext/widget-sdk/react";
 
 const client = await connectLullWidget();
 
@@ -274,7 +274,7 @@ createRoot(root).render(
 Vue 3：
 
 ```js
-import { createLullPlugin, useLullState } from "@lull/widget-sdk/vue";
+import { createLullPlugin, useLullState } from "@lull-ext/widget-sdk/vue";
 
 app.use(createLullPlugin(client));
 const prefs = useLullState("prefs", defaults);
@@ -303,7 +303,7 @@ const prefs = useLullState("prefs", defaults);
 ### 3. 构建与安装
 
 ```powershell
-pnpm widgets:sdk              # 构建 @lull/widget-sdk（dist + 类型声明）
+pnpm widgets:sdk              # 构建 @lull-ext/widget-sdk（dist + 类型声明）
 pnpm widgets:samples:build    # 构建 examples/widgets/*/dist
 pnpm widgets:samples:install  # 复制到 %APPDATA%\app.lull.desktop\widgets
 pnpm widget:pack <dir>        # 把构建好的目录打成 .lull-widget.zip

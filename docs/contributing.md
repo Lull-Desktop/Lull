@@ -150,7 +150,7 @@ Lull 采用分层许可，提交前请确认文件归属：
 - 官方壁纸：`extensions/official/<id>/`（`catalog.json` + `index.html` + `src/`），
   用 `pnpm extensions:build` 生成 `extensions/dist/<scene-id>`；当前包括竹影与着色器壁纸，播放器和音境为官方 Widget 扩展。
 - 外部静态场景：`public/content/scenes/<id>/index.html` + `catalog.json` + `pnpm content:check`。
-- 外部脚本场景：声明 `wallpaper.script`（参数/同步再加对应能力），用 `@lull/scene-sdk`
+- 外部脚本场景：声明 `wallpaper.script`（参数/同步再加对应能力），用 `@lull-ext/scene-sdk`
   打包进包内 ESM；改桥协议要同时改 `src/scenes/scene-bridge.ts`、`packages/scene-sdk` 与两边测试。
 - 内置工具：`src/widgets/manifests/<id>.json` + 路由 + `src/sdk/widget` + `pnpm widgets:gen`；托盘与设置页从清单自动生成。
 - 第三方插件：`examples/widgets/` 样例 + `packages/widget-sdk`；包格式、协议与 CSP 见 [Widget SDK](widget-sdk.md)。改桥协议要同时更新 SDK、宿主壳、Rust 命令与文档。

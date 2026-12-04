@@ -55,7 +55,7 @@ triangles-light/
     ├── main.js                  # Lull 适配层（参数映射 + 指针注入）
     ├── css/style.css
     ├── js/script.js             # 原作逻辑（已移除 dat.GUI）
-    └── vendor/scene-sdk/        # @lull/scene-sdk 运行时副本
+    └── vendor/scene-sdk/        # @lull-ext/scene-sdk 运行时副本
 ```
 
 ## 维护提示

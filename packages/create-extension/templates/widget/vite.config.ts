@@ -1,4 +1,4 @@
-import { lullExtension } from "@lull/extension-tools/vite";
+import { lullExtension } from "@lull-ext/extension-tools/vite";
 import { defineConfig } from "vite";
 
 /**

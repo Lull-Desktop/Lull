@@ -7,7 +7,7 @@ import {
 
 /**
  * 游戏 iframe 与宿主壳之间的传输层。默认实现是 `window.parent.postMessage`，
- * 内存实现用于不启动宿主的单元测试（见 `@lull/game-sdk/testing`）。
+ * 内存实现用于不启动宿主的单元测试（见 `@lull-ext/game-sdk/testing`）。
  */
 export type GameTransport = {
   post(message: GameClientMessage): void;

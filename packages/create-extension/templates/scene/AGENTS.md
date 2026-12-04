@@ -27,7 +27,7 @@ npm run pack       # check + 打包 → artifacts/<id>-<version>.zip
 ## 硬规则（宿主会拒绝或运行时必然失败）
 
 1. **禁止 `@tauri-apps/api` / `__TAURI_INTERNALS__`**：场景跑在 sandbox iframe 里，只能通过
-   `@lull/scene-sdk` 的桥读取宿主下发的数据。
+   `@lull-ext/scene-sdk` 的桥读取宿主下发的数据。
 2. **禁止 `localStorage` / `sessionStorage` / Cookie / IndexedDB**：iframe 是不透明源，浏览器存储不可用。
    场景是只读的，状态来自 `catalog.json` 的 `params`（用户改值由宿主写配置），不要自己持久化。
 3. **禁止远程 CDN 资源**（脚本、字体、图片、`@import`）：生产 CSP 只允许包内资源。
@@ -50,7 +50,7 @@ npm run pack       # check + 打包 → artifacts/<id>-<version>.zip
 
 - `npm run dev` 启动真实开发服务器：插件注入模拟宿主，`/__lull__/ready` 返回 `{ok, kind, ...}`，
   `/__lull__/preview` 是可视预览页，右侧控制面板按 `catalog.json.params` 生成滑杆/取色器/开关，
-  改参数后下一帧生效。iframe 走真实 `@lull/scene-sdk` 协议，和装上后的壁纸行为一致。
+  改参数后下一帧生效。iframe 走真实 `@lull-ext/scene-sdk` 协议，和装上后的壁纸行为一致。
 - 直接打开页面（不在 iframe 里）时 SDK 抛 `not-embedded`，应显示“未在壁纸宿主中运行”提示；这是
   模板已有的降级路径，不要删。
 - 提交前：`npm run check` 必须退出码 0（strict 模式下 warning 也算失败），`npm run pack` 生成 ZIP。
@@ -63,8 +63,8 @@ npm run pack       # check + 打包 → artifacts/<id>-<version>.zip
 
 ## SDK 文档与下一步
 
-- `@lull/scene-sdk` 的文档随包发布：`node_modules/@lull/scene-sdk/README.md`，
-  类型签名以 `node_modules/@lull/scene-sdk/dist/*.d.ts` 为准。本模板只用了 `connectLullScene`、
+- `@lull-ext/scene-sdk` 的文档随包发布：`node_modules/@lull-ext/scene-sdk/README.md`，
+  类型签名以 `node_modules/@lull-ext/scene-sdk/dist/*.d.ts` 为准。本模板只用了 `connectLullScene`、
   `onFrame`、`onVisibility`、`log` 与 `SceneFrame` 类型。
 - 可以接着做：用 `onPointer` 做鼠标交互（需 `wallpaper.pointer` + `hostApi ≥ 3`）；用 `audio`
   做音乐可视化（需 `wallpaper.audio` + `hostApi ≥ 5` 与 `audio` 字段）；用

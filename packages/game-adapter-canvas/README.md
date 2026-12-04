@@ -1,11 +1,11 @@
-# `@lull/game-adapter-canvas`
+# `@lull-ext/game-adapter-canvas`
 
-Game SDK 的 Canvas2D 渲染适配器（P4）。把 `@lull/game-sdk/scene` 的只读客户端
+Game SDK 的 Canvas2D 渲染适配器（P4）。把 `@lull-ext/game-sdk/scene` 的只读客户端
 接到 `canvas` 上：处理 dpr/backing store、rAF 节流、暂停/恢复与快照重绘。
 
 ```ts
-import { createCanvasGameRenderer } from "@lull/game-adapter-canvas";
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { createCanvasGameRenderer } from "@lull-ext/game-adapter-canvas";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 
 const game = await connectLullGameRender();
 if (game) {

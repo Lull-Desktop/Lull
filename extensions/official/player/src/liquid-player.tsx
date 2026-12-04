@@ -13,12 +13,12 @@ import {
   type SmartShuffleProfile,
   type SmartShuffleProfileSummary,
   type TrackSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import {
   useDirectoryBrowser,
   useMediaClient,
   usePlayerSession,
-} from "@lull/media-sdk/react";
+} from "@lull-ext/media-sdk/react";
 import {
   ArrowLeft,
   ChevronLeft,

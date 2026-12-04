@@ -3,7 +3,7 @@
 一个刻意做小的 `music-player` Provider，用来验证 Lull 的官方模块替换与 Slot 互斥：
 
 - `widget.json` 声明 `provides: [{ "slot": "music-player", "version": 1 }]`；
-- 只通过 `@lull/widget-sdk` + `@lull/media-sdk/widget` 访问宿主；
+- 只通过 `@lull-ext/widget-sdk` + `@lull-ext/media-sdk/widget` 访问宿主；
 - 不创建音频引擎、不读写本地文件、不调用 Tauri IPC；
 - 支持播放 / 暂停、上一首 / 下一首、进度、音量、静音，并在没有曲目时自动取曲库第一首。
 

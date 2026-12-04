@@ -2,7 +2,7 @@
  * 宿主兼容层的尺寸贴合出口：确认请求真的带着宽高与停靠锚点发给宿主，
  * 而不是在桥未安装时静默吃掉（那样窗口会停在清单里的初始宽度）。
  */
-import type { LullWidgetClient } from "@lull/widget-sdk";
+import type { LullWidgetClient } from "@lull-ext/widget-sdk";
 import { expect, test } from "vitest";
 import { installNoiseBridge, widgetRequestResize } from "./compat";
 

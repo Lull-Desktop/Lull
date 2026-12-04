@@ -8,11 +8,11 @@
 
 | SDK | Bridge protocol | Host API | Lull | Notes |
 | --- | --- | --- | --- | --- |
-| `@lull/widget-sdk` 0.2.x | 1 | 1 | 0.1.x | TypeScript rewrite; `setState`/`startDrag` return `void`; `getState` supports generics and fallback |
-| `@lull/widget-sdk` 0.1.x | 1 | 1 | 0.1.x | Hand-written JS, no type declarations |
-| `@lull/scene-sdk` 0.1.x | 1 | 1 | 0.1.x | Only for `wallpaper.script` scenes |
-| `@lull/scene-sdk` 0.3.x | 1 | 1–3 | 0.3.x | Adds `wallpaper.pointer` move-only pointer channel (host API 3) |
-| `@lull/scene-sdk` 0.4.x | 1 | 1–5 | 0.3.x+ | Adds `scene.audio` (`wallpaper.audio`, host API 5): `getSnapshot` / `onData` / `onStatus` / `destroy`, `smoothAudioValue` |
+| `@lull-ext/widget-sdk` 0.2.x | 1 | 1 | 0.1.x | TypeScript rewrite; `setState`/`startDrag` return `void`; `getState` supports generics and fallback |
+| `@lull-ext/widget-sdk` 0.1.x | 1 | 1 | 0.1.x | Hand-written JS, no type declarations |
+| `@lull-ext/scene-sdk` 0.1.x | 1 | 1 | 0.1.x | Only for `wallpaper.script` scenes |
+| `@lull-ext/scene-sdk` 0.3.x | 1 | 1–3 | 0.3.x | Adds `wallpaper.pointer` move-only pointer channel (host API 3) |
+| `@lull-ext/scene-sdk` 0.4.x | 1 | 1–5 | 0.3.x+ | Adds `scene.audio` (`wallpaper.audio`, host API 5): `getSnapshot` / `onData` / `onStatus` / `destroy`, `smoothAudioValue` |
 
 - During `0.x`, `minor` may bring breaking changes; read the diff before upgrading.
 - The bridge protocol `v` only increments on breaking field semantics; afterwards the host
@@ -76,7 +76,7 @@ Output requirements: every asset relative in `dist/index.html` (Vite: `base: "./
 single-entry HTML, hash routing. Next.js / Nuxt are not officially supported (their output
 carries inline bootstrap and absolute paths).
 
-## 4. `@lull/widget-sdk` API
+## 4. `@lull-ext/widget-sdk` API
 
 `connectLullWidget(options?)` -> `Promise<LullWidgetClient>` (repeated calls on one page
 return the same promise). `options`: `{ transport?, timeoutMs? }` (waits 10 s for `init`).
@@ -107,11 +107,11 @@ the `token` from `init`.
 Errors: `LullWidgetError`, branch on `code` (`not-embedded` / `init-timeout` / `bad-init` /
 `timeout` / `host-error` / `disposed`) - **never match on the message text**.
 
-React: `LullProvider` + `useLullState` / `useLullTheme` (`@lull/widget-sdk/react`).
-Vue: `createLullPlugin(client)` + `useLullState` (`@lull/widget-sdk/vue`).
+React: `LullProvider` + `useLullState` / `useLullTheme` (`@lull-ext/widget-sdk/react`).
+Vue: `createLullPlugin(client)` + `useLullState` (`@lull-ext/widget-sdk/vue`).
 Tests: `createInitMessage` / `createMemoryTransport` / `createLullWidgetClient` (`/testing`).
 
-## 5. `@lull/scene-sdk` API
+## 5. `@lull-ext/scene-sdk` API
 
 `connectLullScene(options?)` -> `Promise<LullSceneClient>` (singleton). `options`:
 `{ transport?, timeoutMs? }`.

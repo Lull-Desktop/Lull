@@ -2,7 +2,7 @@
  * Script scene skeleton (declares wallpaper.script).
  *
  * Runs in a sandbox="allow-scripts" opaque-origin iframe: no same-origin storage, no
- * Tauri IPC, and the only channel is the @lull/scene-sdk postMessage bridge that
+ * Tauri IPC, and the only channel is the @lull-ext/scene-sdk postMessage bridge that
  * delivers params, geometry and the sync phase.
  *
  * Rules:

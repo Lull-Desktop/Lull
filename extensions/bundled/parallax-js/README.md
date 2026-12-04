@@ -61,7 +61,7 @@ parallax-js/
     └── vendor/
         ├── libraries.min.js       # jQuery + Underscore + Hammer + FastClick
         ├── jquery.parallax.js     # parallax.js 插件（未压缩版）
-        └── scene-sdk/             # @lull/scene-sdk 运行时副本
+        └── scene-sdk/             # @lull-ext/scene-sdk 运行时副本
 ```
 
 `vendor/` 用来放**未改动的第三方运行时**，这样校验器对第三方库的

@@ -17,7 +17,7 @@
 
 ```text
 Playback UI / Library UI / Third-party Widget
-                  │  @lull/media-sdk
+                  │  @lull-ext/media-sdk
                   ▼
           Media API（protocol 1）
                   ▼
@@ -67,7 +67,7 @@ src-tauri/src/media/
 - 业务域：`library`、`playlists`、`favorites`、`tags`、`history`、`player`、`queue`、`noise`、`system`。
 - 查询在后端完成：关键词、艺术家/专辑/标签、歌单、喜欢、来源、格式、时长/年份、排序、分页。
 - 事件：`library.changed`、`library.scan.progress`、`playlists.changed`、`favorites.changed`、`tags.changed`、`history.changed`、`player.*`、`queue.*`、`noise.*`。
-- `@lull/media-sdk` 框架无关；官方用 Tauri transport，第三方用 Widget transport，单测用 memory transport；React/Vue 适配器只做绑定。
+- `@lull-ext/media-sdk` 框架无关；官方用 Tauri transport，第三方用 Widget transport，单测用 memory transport；React/Vue 适配器只做绑定。
 - 权限在 Rust 端按 `.grants.json` 校验；SDK 的 has() 只做体验。第三方永远拿不到路径、SQLite 或引擎实例。
 
 ## 6. 实施阶段

@@ -34,7 +34,7 @@ const DEFAULT_INIT_TIMEOUT_MS = 10_000;
 const DEFAULT_REQUEST_TIMEOUT_MS = 10_000;
 
 export type ConnectLullGameOptions = {
-  /** 替换传输层；测试用 `@lull/game-sdk/testing` 的内存实现。 */
+  /** 替换传输层；测试用 `@lull-ext/game-sdk/testing` 的内存实现。 */
   transport?: GameTransport;
   /** 等待宿主 init 的超时；默认 10s。 */
   timeoutMs?: number;

@@ -1,14 +1,14 @@
-# @lull/extension-tools
+# @lull-ext/extension-tools
 
 Lull 扩展开发工具：产物校验、完整性摘要、可安装 ZIP 打包，以及创建器与生成工程共用的实现。
 
 ## 安装
 
 ```bash
-npm install -D @lull/extension-tools
+npm install -D @lull-ext/extension-tools
 ```
 
-生成工程（`@lull/create-extension`）已经包含对应的 npm scripts；手工安装时按下面用法接入。
+生成工程（`@lull-ext/create-extension`）已经包含对应的 npm scripts；手工安装时按下面用法接入。
 
 ## 命令
 
@@ -31,7 +31,7 @@ npx lull-ext-tools kind <dir>           # 输出 game / scene / widget
 
 ```ts
 // vite.config.ts
-import { lullExtension } from "@lull/extension-tools/vite";
+import { lullExtension } from "@lull-ext/extension-tools/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({ plugins: [lullExtension()] });
@@ -54,7 +54,7 @@ import {
   packExtension,
   contentPackageDigest,
   writeIntegrity,
-} from "@lull/extension-tools";
+} from "@lull-ext/extension-tools";
 
 const report = validatePackage("./dist", { strict: true });
 if (!report.ok) {

@@ -14,7 +14,7 @@ import type {
   LullMediaClient,
   NoiseSession,
   NoiseTrack,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { environmentTypeLabel } from "@/components/settings/noise-environment-form";
 import { Button } from "@/components/ui/button";

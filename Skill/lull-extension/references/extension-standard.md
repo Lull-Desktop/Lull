@@ -18,7 +18,7 @@
 | State | host Rust KV | none (scenes do not persist anything) |
 | Integrity | `.lull-integrity.json` digest lock | `integrity` inside `catalog.json` (+ official catalog signature) |
 | Lifecycle | enable / disable / uninstall; close = hide | install / uninstall; loaded by wallpaper mode |
-| SDK | `@lull/widget-sdk` | `@lull/scene-sdk` |
+| SDK | `@lull-ext/widget-sdk` | `@lull-ext/scene-sdk` |
 | Artefact | `<id>-<version>.lull-widget.zip` | `<id>-<version>.zip` |
 
 ### Decision tree

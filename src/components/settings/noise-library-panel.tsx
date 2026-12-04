@@ -2,7 +2,7 @@
 /**
  * Noise 素材库面板（白噪音库窗口「噪音素材库」页签）。
  *
- * 导入、搜索、分类/标签、收藏、重命名与删除都走 `@lull/media-sdk` 的
+ * 导入、搜索、分类/标签、收藏、重命名与删除都走 `@lull-ext/media-sdk` 的
  * `noise.library.*`；下方内嵌 Preset 管理区块（保存/导入导出/映射）。
  * 当前混音的音轨编辑在设置窗的白噪音页签，这里只管素材资产。
  */
@@ -13,7 +13,7 @@ import type {
   NoiseAsset,
   NoiseCategory,
   NoiseTag,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import {
   FolderPlus,
   Heart,

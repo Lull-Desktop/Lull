@@ -11,7 +11,7 @@ import {
   connectLullScene,
   LullSceneError,
   type SceneFrame,
-} from "@lull/scene-sdk";
+} from "@lull-ext/scene-sdk";
 
 import "./style.css";
 

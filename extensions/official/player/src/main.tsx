@@ -1,12 +1,12 @@
 import { setLocale } from "virtual:lull-messages";
-import { LullMediaProvider } from "@lull/media-sdk/react";
-import { createWidgetMediaClient } from "@lull/media-sdk/widget";
-import { connectLullWidget } from "@lull/widget-sdk";
+import { LullMediaProvider } from "@lull-ext/media-sdk/react";
+import { createWidgetMediaClient } from "@lull-ext/media-sdk/widget";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
 import {
   LullProvider,
   useLullLocale,
   useLullTheme,
-} from "@lull/widget-sdk/react";
+} from "@lull-ext/widget-sdk/react";
 import { type ReactNode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { installPlayerBridge, preloadPlayerState } from "./compat";

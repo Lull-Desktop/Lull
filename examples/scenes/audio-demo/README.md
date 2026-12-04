@@ -71,7 +71,7 @@ gamma），方便对照 0.76 阈值线和排查“为什么这根柱子这么高
 ## 构建与安装
 
 ```bash
-pnpm scenes:sdk                 # 先构建 @lull/scene-sdk（含 dist）
+pnpm scenes:sdk                 # 先构建 @lull-ext/scene-sdk（含 dist）
 pnpm scenes:samples:build       # 本目录 src/main.ts → scenes/audio-demo/main.js
 pnpm content:hash --bundle examples/scenes/audio-demo
 pnpm content:pack examples/scenes/audio-demo --out artifacts

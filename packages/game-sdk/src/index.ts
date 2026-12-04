@@ -1,8 +1,8 @@
 /**
- * `@lull/game-sdk` 公共入口（Authority / Replica 通用）。
+ * `@lull-ext/game-sdk` 公共入口（Authority / Replica 通用）。
  *
- * Controller Widget 入口在 `@lull/game-sdk/widget`，测试辅助在
- * `@lull/game-sdk/testing`，避免游戏包被迫加载用不到的代码。
+ * Controller Widget 入口在 `@lull-ext/game-sdk/widget`，测试辅助在
+ * `@lull-ext/game-sdk/testing`，避免游戏包被迫加载用不到的代码。
  */
 export type {
   ConnectLullGameOptions,

@@ -13,7 +13,7 @@ import type {
   NoisePresetDetail,
   NoisePresetLoadResult,
   NoisePresetSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { Download, Loader2, Save, Star, Trash2, Upload } from "lucide-react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";

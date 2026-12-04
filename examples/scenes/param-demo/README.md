@@ -1,7 +1,7 @@
 # 参数演示（脚本场景示例）
 
 验证这条链路：**Setting 参数控件 → `wallpaper_set_scene_params` → URL 哈希热更 →
-`SceneHost` 重算帧 → `@lull/scene-sdk` `onFrame` → 外部场景更新 CSS**。
+`SceneHost` 重算帧 → `@lull-ext/scene-sdk` `onFrame` → 外部场景更新 CSS**。
 
 ## 文件
 
@@ -19,7 +19,7 @@ param-demo/
 ## 重新构建
 
 ```powershell
-pnpm scenes:samples:build     # 构建 main.js（内部先构建 @lull/scene-sdk）
+pnpm scenes:samples:build     # 构建 main.js（内部先构建 @lull-ext/scene-sdk）
 pnpm scenes:samples:hash      # 内容变了必须重算 catalog.json 的 integrity
 ```
 

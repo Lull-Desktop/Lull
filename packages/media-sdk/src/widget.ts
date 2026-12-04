@@ -1,5 +1,5 @@
 /**
- * 第三方 Widget 的 Media 传输：通过 `@lull/widget-sdk` 的桥调用宿主壳，
+ * 第三方 Widget 的 Media 传输：通过 `@lull-ext/widget-sdk` 的桥调用宿主壳，
  * 宿主壳再用 Rust bridge token 调 Media Service；插件 iframe 拿不到 Tauri IPC 或 token。
  */
 import { createMediaClient, type LullMediaClient } from "./client.js";

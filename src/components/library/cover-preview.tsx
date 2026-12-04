@@ -5,7 +5,7 @@
  */
 "use client";
 
-import type { LullMediaClient, TrackSummary } from "@lull/media-sdk";
+import type { LullMediaClient, TrackSummary } from "@lull-ext/media-sdk";
 import { ImageIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";

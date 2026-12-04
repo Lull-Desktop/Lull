@@ -11,7 +11,7 @@ import {
   type SmartShuffleProfile,
   type SmartShuffleProfileSummary,
   type TrackSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import {
   fireEvent,
   render,

@@ -108,8 +108,8 @@ packages/game-sdk               →  游戏包内代码（authority / replica / 
 | 子系统 | 现有职责 | 与 Game Runtime 的关系 | 改动方式 |
 | --- | --- | --- | --- |
 | `wallpaper` | 每屏 WebView、桌面挂载、URL 画面协议、显示器拓扑 | Replica 运行在其 WebView 内；显示器几何复用 `SceneFrame` | 窗口创建时追加注入 `__LULL_GAME_TOKEN__`（顶层帧）；`on_window_event::Destroyed` 调用 `game::on_window_destroyed` |
-| Scene / `@lull/scene-sdk` | `init/frame/visibility` 只读帧 | 追加 `game.*` 消息（协议不升版）；scene manifest 增加可选 `game` 绑定 | `src/scenes/scene-bridge.ts`、`src/scenes/external-scene.tsx`、`packages/scene-sdk/src/protocol.ts` 增量扩展 |
-| Widget / `@lull/widget-sdk` | 插件窗口、能力授权、postMessage 桥 | Controller 复用；新增 3 个游戏能力与 4 个桥方法 | `src/sdk/widget/types.ts`、`packages/widget-sdk/src/protocol.ts`、`widget-plugin-shell` 增量扩展 |
+| Scene / `@lull-ext/scene-sdk` | `init/frame/visibility` 只读帧 | 追加 `game.*` 消息（协议不升版）；scene manifest 增加可选 `game` 绑定 | `src/scenes/scene-bridge.ts`、`src/scenes/external-scene.tsx`、`packages/scene-sdk/src/protocol.ts` 增量扩展 |
+| Widget / `@lull-ext/widget-sdk` | 插件窗口、能力授权、postMessage 桥 | Controller 复用；新增 3 个游戏能力与 4 个桥方法 | `src/sdk/widget/types.ts`、`packages/widget-sdk/src/protocol.ts`、`widget-plugin-shell` 增量扩展 |
 | Extension Center | 安装/启停/授权/开发模式 | 增加第三类包 `game`；运行状态按钮接 `game_start/stop` | `extension::{Kind,install,mod}`、`content_trust::PackageKind` 增量扩展 |
 | `media` | 音乐/音境/视频壁纸 | **无耦合**；不复用 `media_call`，也不走 `media:event` | 不改 |
 | `config` | `display.json` | 游戏运行偏好单独放 `games.json`，不塞进显示配置 | 不改 |
@@ -251,27 +251,27 @@ src/components/settings/games-panel.tsx
 src/app/(games)/game-authority/page.tsx
 ```
 
-宿主侧类型**不从 SDK 源码推导**（SDK 独立发布），与 `src/scenes/scene-bridge.ts` 对 `@lull/scene-sdk` 的处理方式一致：两侧各自声明契约，由测试与联调钉住字段。
+宿主侧类型**不从 SDK 源码推导**（SDK 独立发布），与 `src/scenes/scene-bridge.ts` 对 `@lull-ext/scene-sdk` 的处理方式一致：两侧各自声明契约，由测试与联调钉住字段。
 
 ### 5.3 SDK 包
 
 | 包 | 入口 | 用途 | 阶段 |
 | --- | --- | --- | --- |
-| `@lull/game-sdk` | `.` | 游戏 authority 客户端、context / 快照 / 事件（replica 部分 P2） | P1 |
-| `@lull/game-sdk/widget` | `./widget` | 外部 Controller Widget 客户端（可选载体） | P1 |
-| `@lull/game-sdk/scene` | `./scene` | 只读渲染桥（场景绑定与包内 replica 共用客户端） | P2/P4 |
-| `@lull/game-sdk/testing` | `./testing` | 内存传输与样例消息 | P1 |
-| `@lull/game-adapter-canvas` | — | 原生 Canvas2D 适配器 | P4 已落地 |
-| `@lull/game-adapter-phaser` | — | Phaser 3 适配器（`loop.sleep/wake` + `scale.resize`） | P4 已落地 |
-| `@lull/game-adapter-pixi` | — | PixiJS 8 适配器（ticker + `renderer.resize`） | P4 已落地 |
-| `@lull/game-adapter-three` | — | Three.js 适配器（自驱 rAF + `setPixelRatio`） | P4 已落地 |
+| `@lull-ext/game-sdk` | `.` | 游戏 authority 客户端、context / 快照 / 事件（replica 部分 P2） | P1 |
+| `@lull-ext/game-sdk/widget` | `./widget` | 外部 Controller Widget 客户端（可选载体） | P1 |
+| `@lull-ext/game-sdk/scene` | `./scene` | 只读渲染桥（场景绑定与包内 replica 共用客户端） | P2/P4 |
+| `@lull-ext/game-sdk/testing` | `./testing` | 内存传输与样例消息 | P1 |
+| `@lull-ext/game-adapter-canvas` | — | 原生 Canvas2D 适配器 | P4 已落地 |
+| `@lull-ext/game-adapter-phaser` | — | Phaser 3 适配器（`loop.sleep/wake` + `scale.resize`） | P4 已落地 |
+| `@lull-ext/game-adapter-pixi` | — | PixiJS 8 适配器（ticker + `renderer.resize`） | P4 已落地 |
+| `@lull-ext/game-adapter-three` | — | Three.js 适配器（自驱 rAF + `setPixelRatio`） | P4 已落地 |
 
 SDK 与现有 `packages/*-sdk` 一样用 `tsc` 构建 `dist` + `.d.ts`，包 license 为 Apache-2.0，新增 `game:sdk` / `game:sdk:check` 脚本并纳入 `pnpm check`。
 
 ### 5.4 依赖规则
 
 - `src/games/**` 不得 import `src/app/**`、`src/components/**`。
-- 游戏包代码只能通过 `@lull/game-sdk` 与宿主说话；不得直接调用 Tauri IPC、不得读写宿主文件、不得创建窗口。
+- 游戏包代码只能通过 `@lull-ext/game-sdk` 与宿主说话；不得直接调用 Tauri IPC、不得读写宿主文件、不得创建窗口。
 - `game` 模块不得 import 具体引擎包。
 - `Scene SDK` 不依赖 `Game SDK`；`Widget SDK` 不依赖 `Game SDK`；`Game SDK` 不依赖任何宿主实现（只依赖 postMessage 与可注入 transport）。
 - 宿主不得把 `authorityToken` 放进任何发给游戏 iframe、Replica 或 Widget 的消息。
@@ -993,7 +993,7 @@ Scene manifest 增加可选字段：
 | `game.detach` | `{}` | 场景销毁时通知宿主移除 replica（宿主也会在窗口卸载时兜底 detach） |
 
 - 消息仍是 `{ v: 1, type: "...", ... }`，走既有 `postMessage` 与 `event.source === iframe.contentWindow` 校验。
-- `@lull/scene-sdk` 的 `isSceneHostMessage` 对未知类型返回 `false`，旧场景页面不受影响；新场景使用 `@lull/game-sdk/scene` 的 `connectLullGameRender()` 独立监听。
+- `@lull-ext/scene-sdk` 的 `isSceneHostMessage` 对未知类型返回 `false`，旧场景页面不受影响；新场景使用 `@lull-ext/game-sdk/scene` 的 `connectLullGameRender()` 独立监听。
 - 宿主在**只有 scene manifest 声明了 `game`** 时才发送这些消息。
 
 ### 13.3 时序
@@ -1033,7 +1033,7 @@ SDK 在类型层与运行时双重拒绝越权调用；即使绕过 SDK 直接 p
 ### 13.5 示例
 
 ```ts
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 
 const game = await connectLullGameRender();
 if (game) {
@@ -1382,7 +1382,7 @@ frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'
 4. `src-tauri/capabilities/`：新增 `window-game-authority.json`，其余三份重新生成。
 5. `src-tauri/src/extension/{mod,install}.rs`：`Kind::Game`、`MANIFESTS` 增 `game.json`、安装/卸载/启停/授权分支、体积预算参数化。
 6. `src-tauri/src/content_trust/verify.rs`：`PackageKind::Game`。
-7. `tsconfig.json`：`@lull/game-sdk*` 路径；`package.json`：`game:sdk*` 脚本。
+7. `tsconfig.json`：`@lull-ext/game-sdk*` 路径；`package.json`：`game:sdk*` 脚本。
 8. `src-tauri/src/webview.rs`：一般不改；若 P3 验证发现需要额外参数，先做实验再统一改，**不允许只给权威窗单独参数**（WebView2 environment options 必须一致）。
 9. `src-tauri/src/wallpaper/windows.rs`：创建壁纸窗时追加 `__LULL_GAME_TOKEN__`（顶层帧）。
 10. `src/app/(games)/game-authority/page.tsx` 与 `src/games/**`、`src/hooks/use-games.ts`、设置页页签。
@@ -1429,15 +1429,15 @@ frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'
 
 **目标**：单实例、单权威、无 replica 的闭环；设置页可启动/停止；控制器窗口可读状态、发命令；存档可恢复。
 
-**改动**：`game_package` 全套；`game` 的 manager/instance/authority/lease/state/repository/command/event/snapshot/permissions/lifecycle/error；`lullgame://`；`game-authority` 路由与壳；16 条命令与 8 个事件；`@lull/game-sdk`（authority + controller + testing）；设置页 games 页签与 i18n；Extension Center `Kind::Game`；`examples/games/living-world`（authority + 包内控制器）；Rust/前端测试；`gen-widgets.mjs` / `build.rs` / `lib.rs` / `tsconfig` / `package.json` 接线。
+**改动**：`game_package` 全套；`game` 的 manager/instance/authority/lease/state/repository/command/event/snapshot/permissions/lifecycle/error；`lullgame://`；`game-authority` 路由与壳；16 条命令与 8 个事件；`@lull-ext/game-sdk`（authority + controller + testing）；设置页 games 页签与 i18n；Extension Center `Kind::Game`；`examples/games/living-world`（authority + 包内控制器）；Rust/前端测试；`gen-widgets.mjs` / `build.rs` / `lib.rs` / `tsconfig` / `package.json` 接线。
 
 **退出标准**：RFC §16 Phase 1 五条验收全过；`game_state_commit` 的 epoch/lease/revision 拒绝用例齐全；重复 requestId 不重复执行；两个控制器看到同一份状态；停止后重启恢复到同一 revision 的存档。
 
-**P1 实现状态**：已落地 `game_package`（清单/摘要/授权/`lullgame://`）、`game` 运行时（实例、租约、提交、仓储、命令、ticker、隐藏权威窗、failover）、17 条 Tauri 命令、设置页「游戏」页签、`@lull/game-sdk`（authority + widget + testing）、Widget 游戏桥与 `examples/games/living-world`（零构建 authority 示例）。
+**P1 实现状态**：已落地 `game_package`（清单/摘要/授权/`lullgame://`）、`game` 运行时（实例、租约、提交、仓储、命令、ticker、隐藏权威窗、failover）、17 条 Tauri 命令、设置页「游戏」页签、`@lull-ext/game-sdk`（authority + widget + testing）、Widget 游戏桥与 `examples/games/living-world`（零构建 authority 示例）。
 
 P1 明确**未覆盖**、留给后续阶段：
 
-- Render Replica 与 Scene 绑定（P2）：`game_connect` 的 replica 分支已就绪，但壁纸窗尚未接入 `game.*` 场景桥；`@lull/game-sdk` 当前没有 `./scene` 入口。
+- Render Replica 与 Scene 绑定（P2）：`game_connect` 的 replica 分支已就绪，但壁纸窗尚未接入 `game.*` 场景桥；`@lull-ext/game-sdk` 当前没有 `./scene` 入口。
 - 暂停 / hidden / background 状态机（P2/P3）：暂停/恢复、hidden 自动停 tick 与 `game_set_background` 后台降频均已开放。
 - `self-loop` 权威、崩溃检测硬化、journal（P3）：**self-loop 已放行**（提交限流 4 次/秒），租约过期的 failover、稳定 60s 后重试计数复位、`resumeOnLaunch`、提交 journal 与稳定性工具链已落地；见 [稳定性报告](./game-runtime-webview-stability.md)（真机长跑待执行，暂不转正）。
 - `entry.replica` 独立副本与 Phaser/PixiJS/Three.js Adapter（P4）：包内 replica 入口、`GameReplicaHost`、壁纸内容源选择与四类适配器均已落地；缺引擎矩阵真机验收（见 P4 状态）。
@@ -1450,11 +1450,11 @@ P1 明确**未覆盖**、留给后续阶段：
 
 **目标**：一个游戏世界、多屏独立渲染；场景绑定；重建/热插拔不丢状态。
 
-**改动**：`game::replica`、`game:snapshot/event/render/lifecycle` 投递、`game_connect` 渲染上下文、`game_package` 的 scene 绑定校验；`src/sdk/scene/manifest.ts` 增加 `game` 字段与校验并把 `SCENE_HOST_API` 升到 2；`scene-bridge.ts` 追加 `game.*`、`external-scene.tsx` 挂 `useGameReplica`；`@lull/game-sdk/scene`；`examples/scenes/living-world`、`examples/games/living-world/controllers/panel`；暂停/恢复（`game_suspend` / `game_resume`）与 hidden 自动停 tick；`games.json`（autoStart / maxRunning / offlineMaxMs）与 `game_auto_start` 自动启动、设置页偏好。
+**改动**：`game::replica`、`game:snapshot/event/render/lifecycle` 投递、`game_connect` 渲染上下文、`game_package` 的 scene 绑定校验；`src/sdk/scene/manifest.ts` 增加 `game` 字段与校验并把 `SCENE_HOST_API` 升到 2；`scene-bridge.ts` 追加 `game.*`、`external-scene.tsx` 挂 `useGameReplica`；`@lull-ext/game-sdk/scene`；`examples/scenes/living-world`、`examples/games/living-world/controllers/panel`；暂停/恢复（`game_suspend` / `game_resume`）与 hidden 自动停 tick；`games.json`（autoStart / maxRunning / offlineMaxMs）与 `game_auto_start` 自动启动、设置页偏好。
 
 **退出标准**：RFC §16 Phase 2 四条验收全过；双屏 mirror/span 目视一致；任意一屏重建不影响实例；新 replica 加入后快照恢复一致；`independent` 壁纸模式下世界仍共享（有测试/文档说明）。
 
-**P2 实现状态**：场景绑定、`game_connect` replica、快照/事件/渲染态/生命周期转发、`useGameReplica`（含场景尺寸/DPI 变化重新 attach、实例停止后低频重试）、`@lull/game-sdk/scene`、`examples/scenes/living-world`、`examples/games/living-world/controllers/panel`、`games.json`（autoStart / maxRunning / offlineMaxMs）与随壁纸自动启动、暂停/恢复与 hidden 自动停 tick 已落地。**控制器已升级为多窗口 + 包内 UI**：`game.json.controllers[]`（1–8 个，`entry` 或 `widgetId` 二选一）、`GameView.controllers[]`、设置页运行中操作区的开关、托盘「设置 ▸ 游戏控制器」列出全部运行中游戏（壁纸激活的游戏排前）、`game_open_controller` / `game_close_controller`、`game_controller_request`（游戏侧）、`@lull/game-sdk/controller` 与 `/game-controller` 宿主壳；激活门禁统一为 `InstanceStatus::accepts_controller()`，停止/失败回收该游戏全部控制器窗口。示例见 `examples/games/{living-world,phaser-demo,pixi-demo,three-demo}/controllers/`（全部为包内页面，示例不再使用控制器 Widget）。尚未覆盖：多显示器真机目视验收。
+**P2 实现状态**：场景绑定、`game_connect` replica、快照/事件/渲染态/生命周期转发、`useGameReplica`（含场景尺寸/DPI 变化重新 attach、实例停止后低频重试）、`@lull-ext/game-sdk/scene`、`examples/scenes/living-world`、`examples/games/living-world/controllers/panel`、`games.json`（autoStart / maxRunning / offlineMaxMs）与随壁纸自动启动、暂停/恢复与 hidden 自动停 tick 已落地。**控制器已升级为多窗口 + 包内 UI**：`game.json.controllers[]`（1–8 个，`entry` 或 `widgetId` 二选一）、`GameView.controllers[]`、设置页运行中操作区的开关、托盘「设置 ▸ 游戏控制器」列出全部运行中游戏（壁纸激活的游戏排前）、`game_open_controller` / `game_close_controller`、`game_controller_request`（游戏侧）、`@lull-ext/game-sdk/controller` 与 `/game-controller` 宿主壳；激活门禁统一为 `InstanceStatus::accepts_controller()`，停止/失败回收该游戏全部控制器窗口。示例见 `examples/games/{living-world,phaser-demo,pixi-demo,three-demo}/controllers/`（全部为包内页面，示例不再使用控制器 Widget）。尚未覆盖：多显示器真机目视验收。
 
 ### P3 · Engine-authoritative（RFC Phase 3）
 
@@ -1462,7 +1462,7 @@ P1 明确**未覆盖**、留给后续阶段：
 
 **改动**：`runtime.authority = "self-loop"` 放行；心跳/超时/窗口销毁/错误上报的 failover 全链路；重试与降级；`journal/`（可选，逐提交追加、滚动裁剪）；隐藏 WebView2 稳定性测试与参数实验记录；系统休眠/锁屏的降频评估；`games.json.resumeOnLaunch`。
 
-**P3 实现状态**：`self-loop` authority 已放行（ticker 不驱动、提交限流 4 次/秒、`onTick` 不触发）；租约过期先尝试 epoch+1 重建权威，重试预算用尽才失败；稳定运行 60s 后重置重试计数；`games.json.resumeOnLaunch` 已落地（启动 1.5s 后在后台线程逐个恢复上次活动实例，单个失败不影响其余）；提交 journal（NDJSON，只记 revision/epoch/事件类型，512KB/256 行滚动裁剪）已落地；`game_set_background` 后台策略（tickMs×4）已落地；稳定性工具链（`game_runtime_diagnostics`、`@lull/game-sdk/diagnostics`、`scripts/game-stability-report.mjs`、`examples/games/stability-probe`）已就绪；self-loop 默认使用 **1×1 visible 权威窗**（`LULL_GAME_AUTHORITY_HIDDEN=1` 可回到隐藏对照组）。**真机 2h 长跑与多屏目视验收未执行，`self-loop` 保持 experimental**，详见 [隐藏 WebView2 / WebGL 稳定性报告](./game-runtime-webview-stability.md)。
+**P3 实现状态**：`self-loop` authority 已放行（ticker 不驱动、提交限流 4 次/秒、`onTick` 不触发）；租约过期先尝试 epoch+1 重建权威，重试预算用尽才失败；稳定运行 60s 后重置重试计数；`games.json.resumeOnLaunch` 已落地（启动 1.5s 后在后台线程逐个恢复上次活动实例，单个失败不影响其余）；提交 journal（NDJSON，只记 revision/epoch/事件类型，512KB/256 行滚动裁剪）已落地；`game_set_background` 后台策略（tickMs×4）已落地；稳定性工具链（`game_runtime_diagnostics`、`@lull-ext/game-sdk/diagnostics`、`scripts/game-stability-report.mjs`、`examples/games/stability-probe`）已就绪；self-loop 默认使用 **1×1 visible 权威窗**（`LULL_GAME_AUTHORITY_HIDDEN=1` 可回到隐藏对照组）。**真机 2h 长跑与多屏目视验收未执行，`self-loop` 保持 experimental**，详见 [隐藏 WebView2 / WebGL 稳定性报告](./game-runtime-webview-stability.md)。
 
 **退出标准**：RFC §16 Phase 3 四条验收全过；形成《隐藏 WebView2/WebGL 稳定性报告》（节流、GPU、上下文丢失、异常恢复四类），不达标则保持 `self-loop` 为 experimental 并默认关闭。
 
@@ -1470,16 +1470,16 @@ P1 明确**未覆盖**、留给后续阶段：
 
 **目标**：游戏自带 `entry.replica` 的独立副本路径；Canvas2D → Phaser → PixiJS → Three.js 适配器。
 
-**改动**：`src/games/replica/game-replica-host.tsx`、`entry.replica` 校验与服务、`@lull/game-adapter-canvas`、`-phaser`、`-pixi`、`-three`；示例 `examples/games/{canvas-demo,phaser-demo,pixi-demo,three-demo}`；安装体积预算复核（引擎包）。
+**改动**：`src/games/replica/game-replica-host.tsx`、`entry.replica` 校验与服务、`@lull-ext/game-adapter-canvas`、`-phaser`、`-pixi`、`-three`；示例 `examples/games/{canvas-demo,phaser-demo,pixi-demo,three-demo}`；安装体积预算复核（引擎包）。
 
 **退出标准**：RFC §16 Phase 4 四条验收全过；宿主 `cargo tree` 不出现任何引擎依赖；同一游戏包不同入口（authority/replica）可分别使用；引擎生命周期与 LULL 生命周期对齐。
 
 **P4 实现状态**：四个适配器全部落地，都是**零运行时依赖**（结构化类型接收引擎实例，宿主与 `cargo tree` 均不受影响）：
 
-- `@lull/game-adapter-canvas`：dpr/backing store、rAF 节流、暂停/恢复、快照/渲染态（4 项单测 + 与 `LullGameRenderClient` 的编译期契约测试）。
-- `@lull/game-adapter-phaser`：`render.viewport` → `scale.resize`，`suspended/stopped/failed` → `game.loop.sleep()`，`destroy` → `game.destroy(true)`（5 项单测）。
-- `@lull/game-adapter-pixi`：`Application.init/resize`（`resolution = dpr`）→ ticker 停/起，`destroy` → `app.destroy()`（5 项单测）。
-- `@lull/game-adapter-three`：自驱 rAF 并按 `maxFps` 节流、`setPixelRatio(dpr)` + `setSize(w,h,false)`、`destroy` → `renderer.dispose()`，渲染连续抛错时停帧（6 项单测）。
+- `@lull-ext/game-adapter-canvas`：dpr/backing store、rAF 节流、暂停/恢复、快照/渲染态（4 项单测 + 与 `LullGameRenderClient` 的编译期契约测试）。
+- `@lull-ext/game-adapter-phaser`：`render.viewport` → `scale.resize`，`suspended/stopped/failed` → `game.loop.sleep()`，`destroy` → `game.destroy(true)`（5 项单测）。
+- `@lull-ext/game-adapter-pixi`：`Application.init/resize`（`resolution = dpr`）→ ticker 停/起，`destroy` → `app.destroy()`（5 项单测）。
+- `@lull-ext/game-adapter-three`：自驱 rAF 并按 `maxFps` 节流、`setPixelRatio(dpr)` + `setSize(w,h,false)`、`destroy` → `renderer.dispose()`，渲染连续抛错时停帧（6 项单测）。
 
 **单包双入口已打通**：`GameView.entryReplicaUrl` / `game_replica_entry`、`GameReplicaHost`（不依赖 Scene）、`display.game` + `wallpaper_set_game` + 壁纸 hash `game=`、游戏包 16/128 MiB/1024 预算、`examples/games/stability-probe` 指标墙迁入 `replica/`；`examples/games/living-world` 1.1.3 也补齐 authority + replica，并修复首份空快照导致 tick 崩溃的问题。
 
@@ -1497,7 +1497,7 @@ P1 明确**未覆盖**、留给后续阶段：
 
 **P5 打包基础设施（已提前落地）**：`scripts/build-game-examples.mjs`、`scripts/pack-game.mjs`、`scripts/install-game-examples.mjs` 与 `scripts/lib/game-package.mjs`，生成 `.lull-game.zip` + `release/manifest.json`（sha256/包摘要/体积），并纳入 `pnpm check` 的 `games:samples:check`；CI 见 `.github/workflows/game-examples.yml`。详见 [`examples/games/README.md`](../examples/games/README.md)。
 
-**退出标准**：RFC §16 Phase 5 验收；第三方开发者只依赖 `@lull/game-sdk` 即可从零跑通示例；迁移失败可回滚且不丢存档。
+**退出标准**：RFC §16 Phase 5 验收；第三方开发者只依赖 `@lull-ext/game-sdk` 即可从零跑通示例；迁移失败可回滚且不丢存档。
 
 ## 20. 验收标准
 

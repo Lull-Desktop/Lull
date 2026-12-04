@@ -5,7 +5,7 @@
  * 内置五种声景（noise:builtin:*）保留定制字标/配色/图标；其余轨按名称、
  * assetId 哈希与素材分类派生外观，轨数完全跟随 `NoiseSession.tracks`。
  */
-import type { NoiseSession, NoiseTrack } from "@lull/media-sdk";
+import type { NoiseSession, NoiseTrack } from "@lull-ext/media-sdk";
 
 export type TrackIconKey =
   | "droplet"

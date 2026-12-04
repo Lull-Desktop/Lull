@@ -1,7 +1,7 @@
 /**
  * scene 模拟宿主：在顶层页面里扮演 `external-scene.tsx` 的脚本桥。
  *
- * 按 `@lull/scene-sdk` 的 protocol v1 下发 init / frame / visibility：
+ * 按 `@lull-ext/scene-sdk` 的 protocol v1 下发 init / frame / visibility：
  * - frame 约 30fps 推送（manifest 声明 `performance.targetFps` 时按它限速）；
  * - 参数面板由 `catalog.json.scenes[0].params` 生成，改值后下一帧生效；
  * - 暂停时下发 `visibility(false)` 并停止推帧，恢复时补一帧。

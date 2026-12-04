@@ -1,5 +1,5 @@
 {
-  "name": "@lull/extension-tools",
+  "name": "@lull-ext/extension-tools",
   "version": "0.1.0",
   "description": "Lull 扩展开发工具：Vite 插件、模拟宿主预览、产物校验、完整性摘要与可安装 ZIP 打包。",
   "keywords": [

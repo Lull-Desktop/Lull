@@ -1,6 +1,6 @@
 ---
 name: lull-extension
-description: "Builds extensions for the Lull desktop app: tool widgets (@lull/widget-sdk, sandboxed iframe + postMessage bridge) and wallpaper scene content packages (@lull/scene-sdk, static or script scenes). Covers the whole chain: fetch and compile the latest SDK from packages/ on GitHub, scaffold per the extension standard, validate the manifest and artefacts offline, and pack an installable zip; the skill itself follows the Agent Skills spec and installs into multiple agents with the generic skills CLI. Use when the user wants a Lull plugin / tool window / wallpaper / scene / content package, needs to compile or update widget-sdk / scene-sdk, is debugging why an extension will not install, is rejected by the host, shows a white screen, loses state, ignores parameter changes, or needs the extension packed as a zip."
+description: "Builds extensions for the Lull desktop app: tool widgets (@lull-ext/widget-sdk, sandboxed iframe + postMessage bridge) and wallpaper scene content packages (@lull-ext/scene-sdk, static or script scenes). Covers the whole chain: fetch and compile the latest SDK from packages/ on GitHub, scaffold per the extension standard, validate the manifest and artefacts offline, and pack an installable zip; the skill itself follows the Agent Skills spec and installs into multiple agents with the generic skills CLI. Use when the user wants a Lull plugin / tool window / wallpaper / scene / content package, needs to compile or update widget-sdk / scene-sdk, is debugging why an extension will not install, is rejected by the host, shows a white screen, loses state, ignores parameter changes, or needs the extension packed as a zip."
 license: GPL-3.0-or-later
 compatibility: "Requires Node.js >= 20 plus a built SDK (lull-ext sdk build); the SDK source comes from a local Lull checkout or from GitHub over the network. git and npm optional. The Lull desktop app is only needed to verify extensions on a real machine. No Rust, Tauri or pnpm required."
 metadata:
@@ -16,8 +16,8 @@ writing before anything else:
 
 | Kind | What it is | Where it runs | SDK | Manifest | Artefact |
 | --- | --- | --- | --- | --- | --- |
-| **widget** (tool) | A standalone small window tool (pomodoro / player / timer / clipboard...) | `sandbox="allow-scripts"` opaque-origin iframe inside a host shell window | `@lull/widget-sdk` | `widget.json` (schemaVersion 2) | `<id>-<version>.lull-widget.zip` |
-| **scene** (wallpaper) | A wallpaper-layer content package (static HTML/CSS or script scene) | Wallpaper window iframe (`sandbox=""` or `sandbox="allow-scripts"`) | `@lull/scene-sdk` | `catalog.json` + one scene (schemaVersion 1) | `<id>-<version>.zip` |
+| **widget** (tool) | A standalone small window tool (pomodoro / player / timer / clipboard...) | `sandbox="allow-scripts"` opaque-origin iframe inside a host shell window | `@lull-ext/widget-sdk` | `widget.json` (schemaVersion 2) | `<id>-<version>.lull-widget.zip` |
+| **scene** (wallpaper) | A wallpaper-layer content package (static HTML/CSS or script scene) | Wallpaper window iframe (`sandbox=""` or `sandbox="allow-scripts"`) | `@lull-ext/scene-sdk` | `catalog.json` + one scene (schemaVersion 1) | `<id>-<version>.zip` |
 
 Capability vocabulary, digest algorithm, install location and lifecycle all differ. **Never
 reuse one for the other.** Classic symptoms of picking wrong: building a tool as a scene (no
@@ -41,7 +41,7 @@ websites. Those do not follow this standard and forcing it produces wrong conclu
 
 ## Creating a new project: use `lull-ext-create`
 
-This skill owns work **inside an existing extension directory** — in-place development, validation, packaging, the `lull-ext` commands above, and the zero-build `widget` / `scene` / `scene-static` templates. Creating a brand-new standalone development project (Vite + TypeScript, all three types `game` / `scene` / `widget`) is handled by the separate **`lull-ext-create`** skill: it confirms exactly one type, scaffolds the project with `@lull/create-extension`, installs dependencies, runs the project's own `npm run check`, starts the mock-host preview, and hands over to the generated `AGENTS.md`. Both skills stay supported; use them for different stages, never as replacements for each other.
+This skill owns work **inside an existing extension directory** — in-place development, validation, packaging, the `lull-ext` commands above, and the zero-build `widget` / `scene` / `scene-static` templates. Creating a brand-new standalone development project (Vite + TypeScript, all three types `game` / `scene` / `widget`) is handled by the separate **`lull-ext-create`** skill: it confirms exactly one type, scaffolds the project with `@lull-ext/create-extension`, installs dependencies, runs the project's own `npm run check`, starts the mock-host preview, and hands over to the generated `AGENTS.md`. Both skills stay supported; use them for different stages, never as replacements for each other.
 
 Install the creation skill:
 
@@ -52,7 +52,7 @@ npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g
 If the skill is not installed, the creator CLI itself is the supported alternative — run it in the empty target directory:
 
 ```bash
-npx --yes @lull/create-extension@latest . --type game --json
+npx --yes @lull-ext/create-extension@latest . --type game --json
 ```
 
 Swap `game` for `scene` or `widget`. After creation, development continues from the generated project's `AGENTS.md`; come back to this skill for in-place edits, `lull-ext validate --strict`, and `lull-ext pack`.

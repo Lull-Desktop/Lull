@@ -2,7 +2,7 @@ import {
   DEFAULT_SMART_SHUFFLE_CONFIG,
   type SmartShuffleProfile,
   type SmartShuffleProfileSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { SmartShufflePanel } from "./smart-shuffle-panel";

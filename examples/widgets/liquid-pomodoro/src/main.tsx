@@ -1,5 +1,5 @@
-import { connectLullWidget } from "@lull/widget-sdk";
-import { LullProvider, useLullTheme } from "@lull/widget-sdk/react";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
+import { LullProvider, useLullTheme } from "@lull-ext/widget-sdk/react";
 import { type ReactNode, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { installWidgetBridge, preloadWidgetState } from "./compat";

@@ -62,7 +62,7 @@ my-game/
   "license": "MIT",
   "hostApi": 1,
   "entry": { "authority": "authority/index.html", "replica": "replica/index.html" },
-  "engine": { "id": "canvas2d", "adapter": "@lull/game-adapter-canvas", "renderMode": "canvas2d" },
+  "engine": { "id": "canvas2d", "adapter": "@lull-ext/game-adapter-canvas", "renderMode": "canvas2d" },
   "runtime": { "authority": "host-tick", "tickMs": 1000, "replicas": true, "maxReplicas": 8 },
   "display": { "policy": "shared", "modes": ["mirror", "span"] },
   "capabilities": ["game.state.read", "game.state.write", "game.command.receive", "game.event.publish"],
@@ -114,7 +114,7 @@ my-game/
 ## Authority 接入
 
 ```ts
-import { connectLullGame } from "@lull/game-sdk";
+import { connectLullGame } from "@lull-ext/game-sdk";
 
 const game = await connectLullGame();
 const snapshot = await game.getSnapshot<LivingWorldState>();

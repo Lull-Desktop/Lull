@@ -1,7 +1,7 @@
 /**
  * 本地 tarball 模式（`--deps <dir>`）：发布前的离线 smoke 专用。
  *
- * 把生成工程 `package.json` 里 `@lull/*` 的精确版本改写成
+ * 把生成工程 `package.json` 里 `@lull-ext/*` 的精确版本改写成
  * `file:<tarball 目录>/<实际文件名>.tgz`，其余依赖（vite / typescript）保持精确版本。
  * 只改 `dependencies` / `devDependencies`，不碰其他字段。
  */
@@ -11,7 +11,7 @@ import { join, resolve } from "node:path";
 export interface DependencyRewrite {
   /** tarball 目录的绝对路径。 */
   directory: string;
-  /** 改写后的 `@lull/*` 依赖：包名 → `file:` 规格。 */
+  /** 改写后的 `@lull-ext/*` 依赖：包名 → `file:` 规格。 */
   rewritten: Record<string, string>;
 }
 
@@ -26,7 +26,7 @@ export class MissingTarballError extends Error {
   }
 }
 
-/** `@lull/widget-sdk` → `lull-widget-sdk`（npm pack 的文件名前缀）。 */
+/** `@lull-ext/widget-sdk` → `lull-widget-sdk`（npm pack 的文件名前缀）。 */
 export function tarballPrefix(packageName: string): string {
   return packageName.replace(/^@/, "").replace(/\//g, "-");
 }
@@ -83,7 +83,7 @@ export function rewriteLocalDependencies(
     const dependencies = manifest[section];
     if (dependencies === undefined) continue;
     for (const [name, version] of Object.entries(dependencies)) {
-      if (!name.startsWith("@lull/")) continue;
+      if (!name.startsWith("@lull-ext/")) continue;
       const file = findLocalTarball(depsDirectory, name, version);
       if (file === null) {
         throw new MissingTarballError(

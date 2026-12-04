@@ -1,8 +1,8 @@
 /**
- * Controller Widget 侧客户端：通过 `@lull/widget-sdk` 的桥方法连接游戏，
+ * Controller Widget 侧客户端：通过 `@lull-ext/widget-sdk` 的桥方法连接游戏，
  * 再监听宿主壳转发的 `game.snapshot` / `game.event` / `game.lifecycle`。
  *
- * 这里不 import `@lull/widget-sdk`，避免 SDK 包构建依赖另一个包的产物；
+ * 这里不 import `@lull-ext/widget-sdk`，避免 SDK 包构建依赖另一个包的产物；
  * `GameWidgetHost` 只声明实际用到的 4 个桥方法与 `has()`，与
  * `LullWidgetClient` 结构兼容，控制器工程可以直接把 `connectLullWidget()`
  * 的返回值传进来。
@@ -24,7 +24,7 @@ import {
   isGameSnapshot,
 } from "./protocol.js";
 
-/** 只用到的 Widget 桥方法；字段与 `@lull/widget-sdk` 的 `WidgetBridgeMethods` 一致。 */
+/** 只用到的 Widget 桥方法；字段与 `@lull-ext/widget-sdk` 的 `WidgetBridgeMethods` 一致。 */
 export type GameWidgetBridgeMethods = {
   "game.connect": {
     params: { gameId?: string };

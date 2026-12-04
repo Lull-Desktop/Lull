@@ -1,6 +1,6 @@
 # __EXT_NAME__
 
-Lull 工具窗口（widget）扩展模板：TypeScript + Vite + [`@lull/widget-sdk`](https://www.npmjs.com/package/@lull/widget-sdk)，
+Lull 工具窗口（widget）扩展模板：TypeScript + Vite + [`@lull-ext/widget-sdk`](https://www.npmjs.com/package/@lull-ext/widget-sdk)，
 不依赖任何前端框架。生成后即可 `npm run dev` 预览、`npm run pack` 产出可安装 ZIP。
 
 ## 功能

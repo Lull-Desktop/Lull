@@ -1,7 +1,7 @@
 /**
  * game 模拟宿主：在顶层页面里同时扮演 authority / replica / controller 三个宿主壳。
  *
- * 协议来源：`@lull/game-sdk` 的 protocol v1（authority、replica、controller 三套
+ * 协议来源：`@lull-ext/game-sdk` 的 protocol v1（authority、replica、controller 三套
  * 方法表）。这里维护一份纯内存的游戏实例（gameId / instanceId / authorityId /
  * revision / simulationTimeMs / state / events / renderState），并用 iframe 的
  * 入口 URL 把窗口映射到角色：

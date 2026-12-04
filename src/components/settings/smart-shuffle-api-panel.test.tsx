@@ -4,7 +4,7 @@ import {
   type LullMediaClient,
   type SmartShuffleProfile,
   type SmartShuffleProfileSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { SmartShuffleApiPanel } from "./smart-shuffle-api-panel";

@@ -7,7 +7,7 @@
  * - 每秒把 frames/longFrames/worstFrameMs/contextLost/heap 提交到宿主；
  * - 每 30s publish 一次 probe.stats 事件，便于看 journal。
  *
- * 正式游戏应使用 @lull/game-sdk；这里直接实现 v1 协议以便零构建运行。
+ * 正式游戏应使用 @lull-ext/game-sdk；这里直接实现 v1 协议以便零构建运行。
  */
 (function () {
   "use strict";

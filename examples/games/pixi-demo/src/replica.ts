@@ -2,15 +2,15 @@
  * Ambient Embers · PixiJS replica（`entry.replica`）。
  *
  * 一个包同时包含 authority 与 replica；本页只读渲染，使用
- * `@lull/game-adapter-pixi` 把 LULL 生命周期接到 Application 的 ticker / renderer。
+ * `@lull-ext/game-adapter-pixi` 把 LULL 生命周期接到 Application 的 ticker / renderer。
  *
  * `pixi.js/unsafe-eval` 是 PixiJS 的 CSP 兼容入口：它把内部用 `new Function`
  * 生成的 uniform/UBO/shader 同步代码换成 polyfill。LULL 的游戏 CSP 不允许
  * `unsafe-eval`，所以必须先 import 它（名字相反，作用是不再需要 eval）。
  */
 import "pixi.js/unsafe-eval";
-import { createPixiGameAdapter } from "@lull/game-adapter-pixi";
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { createPixiGameAdapter } from "@lull-ext/game-adapter-pixi";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 import { Application, Container, Graphics } from "pixi.js";
 
 type Ember = { x: number; y: number; size: number; hue: number };

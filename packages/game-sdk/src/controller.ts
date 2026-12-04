@@ -1,5 +1,5 @@
 /**
- * 包内控制器客户端（`@lull/game-sdk/controller`）。
+ * 包内控制器客户端（`@lull-ext/game-sdk/controller`）。
  *
  * 运行在游戏包自带的控制器页面里：页面由宿主壳 `/game-controller` 以 sandbox
  * iframe 承载，宿主完成 `game_connect` 后通过 postMessage 下发 `init`。SDK 只

@@ -3,12 +3,12 @@
  *
  * 目的不是做完整播放器，而是验证：
  * - 声明 `provides: music-player` 后能与官方播放器替换；
- * - 只通过 @lull/widget-sdk + @lull/media-sdk 使用宿主媒体服务；
+ * - 只通过 @lull-ext/widget-sdk + @lull-ext/media-sdk 使用宿主媒体服务；
  * - 不需要 Tauri IPC、音频引擎或本地曲库实现。
  */
-import type { MediaEvent, PlayerState, QueueState } from "@lull/media-sdk";
-import { createWidgetMediaClient } from "@lull/media-sdk/widget";
-import { connectLullWidget } from "@lull/widget-sdk";
+import type { MediaEvent, PlayerState, QueueState } from "@lull-ext/media-sdk";
+import { createWidgetMediaClient } from "@lull-ext/media-sdk/widget";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
 
 function element<T extends HTMLElement>(id: string): T {
   const node = document.getElementById(id);

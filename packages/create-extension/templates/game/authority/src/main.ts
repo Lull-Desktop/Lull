@@ -16,8 +16,8 @@ import type {
   GameLifecycleEvent,
   GameTick,
   LullGameClient,
-} from "@lull/game-sdk";
-import { connectLullGame } from "@lull/game-sdk";
+} from "@lull-ext/game-sdk";
+import { connectLullGame } from "@lull-ext/game-sdk";
 
 const MAX_WATER = 30;
 const SEED_COST = 2;

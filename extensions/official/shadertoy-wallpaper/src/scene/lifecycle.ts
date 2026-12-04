@@ -1,7 +1,7 @@
 /**
  * 场景生命周期里的纯逻辑（便于单测）：参数还原与暂停判定。
  */
-import type { SceneParamValue } from "@lull/scene-sdk";
+import type { SceneParamValue } from "@lull-ext/scene-sdk";
 
 export type RuntimeParams = {
   source: string;

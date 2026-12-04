@@ -4,7 +4,7 @@ import {
   createMediaClient,
   isTauriRuntime,
   type LullMediaClient,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 
 let singleton: LullMediaClient | null = null;
 

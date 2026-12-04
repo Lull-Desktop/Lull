@@ -16,7 +16,7 @@ import type {
   NoiseSession,
   NoiseState,
   PlaybackSnapshot,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { Wind } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";

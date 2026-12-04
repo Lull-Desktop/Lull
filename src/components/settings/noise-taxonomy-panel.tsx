@@ -9,7 +9,7 @@
  */
 "use client";
 
-import type { LullMediaClient, NoiseCategory, NoiseTag } from "@lull/media-sdk";
+import type { LullMediaClient, NoiseCategory, NoiseTag } from "@lull-ext/media-sdk";
 import { Check, Pencil, Plus, Trash2, X } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";

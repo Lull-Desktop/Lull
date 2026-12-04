@@ -2,12 +2,12 @@
 /**
  * 「曲库整理」标签管理卡片：标签 CRUD 与标签↔曲目关联编辑。
  *
- * 只通过 `@lull/media-sdk` 的 `library.*` 访问 Media Service；标签列表与计数
+ * 只通过 `@lull-ext/media-sdk` 的 `library.*` 访问 Media Service；标签列表与计数
  * 由父面板统一加载，本卡片负责选中标签、成员列表与候选曲目搜索。
  */
 "use client";
 
-import type { LullMediaClient, TagView, TrackSummary } from "@lull/media-sdk";
+import type { LullMediaClient, TagView, TrackSummary } from "@lull-ext/media-sdk";
 import { Check, Pencil, Plus, Tags, Trash2, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";

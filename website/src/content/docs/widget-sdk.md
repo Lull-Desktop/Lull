@@ -106,23 +106,23 @@ widgets/<id>/
 | `media.library.sources.write` | 打开文件夹选择器并触发扫描 |
 
 > 插件运行在 `sandbox="allow-scripts"` 的不透明源 iframe 里；透明背景由 `window.transparent` / `setTransparent` 控制，与 sandbox 无关。
-> 通过 `@lull/widget-sdk`，所有宿主能力都走 `postMessage` 桥，由宿主校验后转发。
+> 通过 `@lull-ext/widget-sdk`，所有宿主能力都走 `postMessage` 桥，由宿主校验后转发。
 
 ## 与内置工具的关系
 
 资料库与设置使用宿主内部契约；官方播放器与音境控制器使用标准 Widget 包，
 可通过功能槽位切换为已安装的其他实现。液态番茄钟位于 `examples/widgets/liquid-pomodoro`，需要另行安装。
 
-开发替代播放器或音境控制器时，配合使用 [`@lull/media-sdk`](https://github.com/Lull-Desktop/Lull/tree/master/packages/media-sdk)，
+开发替代播放器或音境控制器时，配合使用 [`@lull-ext/media-sdk`](https://github.com/Lull-Desktop/Lull/tree/master/packages/media-sdk)，
 从 [Mini Player 示例](https://github.com/Lull-Desktop/Lull/tree/master/examples/widgets/mini-player) 开始。
 完整能力表与授权要求见[媒体服务](https://github.com/Lull-Desktop/Lull/blob/master/docs/media-service.md)。
 
 ## 接入 SDK
 
-`@lull/widget-sdk` 有四个入口：`.`、`./react`、`./vue`、`./testing`。
+`@lull-ext/widget-sdk` 有四个入口：`.`、`./react`、`./vue`、`./testing`。
 
 ```js
-import { connectLullWidget } from "@lull/widget-sdk";
+import { connectLullWidget } from "@lull-ext/widget-sdk";
 
 const lull = await connectLullWidget();
 
@@ -147,7 +147,7 @@ Vue 3 用:
 ## 开发工具
 
 ```powershell
-pnpm widgets:sdk              # 构建 @lull/widget-sdk（dist + 类型声明）
+pnpm widgets:sdk              # 构建 @lull-ext/widget-sdk（dist + 类型声明）
 pnpm widgets:samples:build    # 构建 examples/widgets/*/dist
 pnpm widgets:samples:install  # 装到本地用户目录
 pnpm widget:pack <dir>        # 打成 .lull-widget.zip
@@ -201,4 +201,4 @@ IndexedDB / Cookie，也没有 Service Worker，不能通过 `window.parent` 访
 - 可直接安装的示例：`examples/widgets/pomodoro-js`（原生）、`pomodoro-react`（React）、
   `pomodoro-vue`（Vue 3）。
 - 字段级规范：[Widget SDK](https://github.com/Lull-Desktop/Lull/blob/master/docs/widget-sdk.md) ·
-  [`@lull/widget-sdk` 说明](https://github.com/Lull-Desktop/Lull/blob/master/packages/widget-sdk/README.md)。
+  [`@lull-ext/widget-sdk` 说明](https://github.com/Lull-Desktop/Lull/blob/master/packages/widget-sdk/README.md)。

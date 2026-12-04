@@ -9,7 +9,7 @@ import type {
   SmartShuffleConfig,
   SmartShuffleProfile,
   SmartShuffleProfileSummary,
-} from "@lull/media-sdk";
+} from "@lull-ext/media-sdk";
 import { Lock, Trash2, X } from "lucide-react";
 import { type ReactElement, useEffect, useId, useRef, useState } from "react";
 import { BUILTIN_PROFILE_COPY, profileDescription } from "./smart-shuffle";

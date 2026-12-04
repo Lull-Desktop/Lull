@@ -25,7 +25,7 @@ Lull 目前仅支持 Windows 10/11。其他平台没有官方构建，也不在�
 
 1. **内容包隔离**：静态场景运行在 `sandbox=""` iframe（不执行 JavaScript）；声明
    `wallpaper.script` 的脚本场景运行在 `sandbox="allow-scripts"` 的 opaque-origin iframe，
-   只能通过 `@lull/scene-sdk` 桥读取帧；壁纸窗口只持有只读 `content_packages` 与事件订阅
+   只能通过 `@lull-ext/scene-sdk` 桥读取帧；壁纸窗口只持有只读 `content_packages` 与事件订阅
    capability。任何绕过 iframe / 访问宿主 DOM / 调用非授权 IPC / 路径穿越都属于安全问题。
    声明 `wallpaper.pointer` 的场景还会收到只读鼠标移动位置；未声明该能力的场景收到
    `pointer` 消息、或场景收到点击/按键字段，都按隔离失效处理。

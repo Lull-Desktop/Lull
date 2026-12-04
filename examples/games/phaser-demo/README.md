@@ -26,7 +26,7 @@ pnpm games:samples:install phaser-demo
 ## 它演示了什么
 
 - 单包双入口：`entry.authority`（隐藏窗口，host-tick）与 `entry.replica`（可见壁纸）。
-- `@lull/game-adapter-phaser`：`render.viewport` → Phaser 尺寸、`suspended/stopped/failed` →
+- `@lull-ext/game-adapter-phaser`：`render.viewport` → Phaser 尺寸、`suspended/stopped/failed` →
   `game.loop.sleep()`、`resumed/running` → `game.loop.wake()`、`destroy` → `game.destroy(true)`。
 - 权威只下发**世界参数**（火星布局、`phase`、`intensity`），replica 用本地时间插值，
   所以 1s tick 也保持顺滑；replica 永远不写状态。

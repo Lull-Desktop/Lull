@@ -11,10 +11,10 @@
     "pack": "npm run check && lull-ext-tools pack dist --out artifacts"
   },
   "dependencies": {
-    "@lull/widget-sdk": "__SDK_VERSION__"
+    "@lull-ext/widget-sdk": "__SDK_VERSION__"
   },
   "devDependencies": {
-    "@lull/extension-tools": "__TOOLS_VERSION__",
+    "@lull-ext/extension-tools": "__TOOLS_VERSION__",
     "typescript": "__TYPESCRIPT_VERSION__",
     "vite": "__VITE_VERSION__"
   }

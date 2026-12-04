@@ -1,4 +1,4 @@
-# @lull/game-adapter-three
+# @lull-ext/game-adapter-three
 
 Three.js 渲染适配器（P4）。**宿主不加载、不依赖**本包；由游戏包的 `entry.replica` 自己 import 并打包。
 
@@ -13,8 +13,8 @@ Three.js 没有自带主循环，所以适配器负责：
 
 ```ts
 import * as THREE from "three";
-import { createThreeGameAdapter } from "@lull/game-adapter-three";
-import { connectLullGameRender } from "@lull/game-sdk/scene";
+import { createThreeGameAdapter } from "@lull-ext/game-adapter-three";
+import { connectLullGameRender } from "@lull-ext/game-sdk/scene";
 
 const game = await connectLullGameRender();
 if (game) {

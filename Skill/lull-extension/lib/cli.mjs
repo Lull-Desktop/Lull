@@ -77,7 +77,7 @@ Usage
 
 Commands
   doctor               health check: node / git / npm / cache / SDK artefacts / skill install location
-  sdk build            fetch the Lull repo packages/ and compile @lull/widget-sdk and @lull/scene-sdk
+  sdk build            fetch the Lull repo packages/ and compile @lull-ext/widget-sdk and @lull-ext/scene-sdk
   sdk info             print the last SDK build manifest
   new widget <dir>     scaffold a tool extension (manifest + vendor)
   new scene <dir>      scaffold a wallpaper scene (script or static)

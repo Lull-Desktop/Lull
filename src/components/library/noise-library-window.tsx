@@ -10,7 +10,7 @@
  */
 "use client";
 
-import type { LullMediaClient, PlaybackSnapshot } from "@lull/media-sdk";
+import type { LullMediaClient, PlaybackSnapshot } from "@lull-ext/media-sdk";
 import { Tags, TestTube, Waves } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LibraryWindowFrame } from "@/components/library/library-window-frame";

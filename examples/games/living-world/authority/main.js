@@ -2,7 +2,7 @@
  * Living World Authority（零构建示例）。
  *
  * 这里直接实现 docs/game-runtime.md 里"宿主壳 ↔ 游戏 iframe"的 v1 协议，
- * 用于在没有打包工具的情况下跑通 P1 闭环。正式游戏应使用 @lull/game-sdk。
+ * 用于在没有打包工具的情况下跑通 P1 闭环。正式游戏应使用 @lull-ext/game-sdk。
  *
  * Ambient Game 约定：
  * - 只由宿主 tick 与命令驱动，不自己开定时器推进模拟；

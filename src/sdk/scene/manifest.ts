@@ -35,7 +35,7 @@ export const SCENE_CAPABILITIES = [
   "wallpaper.params",
   /**
    * 外部场景允许在 sandbox="allow-scripts" 的 iframe 内执行脚本，
-   * 并通过 `@lull/scene-sdk` 的 postMessage 桥读取画面帧与参数。
+   * 并通过 `@lull-ext/scene-sdk` 的 postMessage 桥读取画面帧与参数。
    * 内置场景由 React 组件直接渲染，不需要这个能力。
    */
   "wallpaper.script",

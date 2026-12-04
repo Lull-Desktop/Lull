@@ -23,7 +23,7 @@ pointer-demo/
 ## SDK 用法
 
 ```ts
-import { connectLullScene } from "@lull/scene-sdk";
+import { connectLullScene } from "@lull-ext/scene-sdk";
 
 const scene = await connectLullScene();
 scene.onPointer((pointer) => {
@@ -39,7 +39,7 @@ scene.onPointer((pointer) => {
 ## 重新构建
 
 ```powershell
-pnpm scenes:sdk              # 先生成 @lull/scene-sdk/dist
+pnpm scenes:sdk              # 先生成 @lull-ext/scene-sdk/dist
 pnpm scenes:samples:build    # 构建 main.js
 pnpm scenes:samples:hash     # 内容变了必须重算 catalog.json 的 integrity
 ```

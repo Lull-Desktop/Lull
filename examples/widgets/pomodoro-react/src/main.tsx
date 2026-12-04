@@ -3,7 +3,7 @@
  * 全程 TypeScript：状态形状、事件与 SDK 返回值都有类型。
  */
 
-import { connectLullWidget, type WidgetTheme } from "@lull/widget-sdk";
+import { connectLullWidget, type WidgetTheme } from "@lull-ext/widget-sdk";
 import {
   LullProvider,
   useLull,
@@ -11,7 +11,7 @@ import {
   useLullTheme,
   useLullViewport,
   useLullVisibility,
-} from "@lull/widget-sdk/react";
+} from "@lull-ext/widget-sdk/react";
 import {
   type PointerEvent as ReactPointerEvent,
   useCallback,

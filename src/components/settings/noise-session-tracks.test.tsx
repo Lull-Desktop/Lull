@@ -1,4 +1,4 @@
-import type { LullMediaClient, NoiseSession } from "@lull/media-sdk";
+import type { LullMediaClient, NoiseSession } from "@lull-ext/media-sdk";
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { NoiseSessionTracks } from "./noise-session-tracks";
