@@ -1,10 +1,18 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { afterEach, describe, expect, test } from "vitest";
 
 import {
   ALLOWED_DIRECTORY_ENTRIES,
+  canonicalDirectory,
   inspectTargetDirectory,
   MANIFEST_FILES,
 } from "./directory.js";
@@ -70,6 +78,31 @@ describe("目标目录规则", () => {
     const file = join(dir, "not-a-dir");
     touch(file, "x");
     expect(inspectTargetDirectory(file)).toEqual({ kind: "not-directory" });
+  });
+});
+
+describe("真实长路径规范化", () => {
+  test("已存在目录返回 realpath（解析符号链接）", () => {
+    const base = tempDir();
+    const real = join(base, "real");
+    mkdirSync(real);
+    const link = join(base, "link");
+    try {
+      symlinkSync(real, link, "dir");
+    } catch {
+      // 无创建符号链接权限（Windows 默认策略）时只校验已存在目录的路径本身。
+      expect(canonicalDirectory(base)).toBe(realpathSync.native(base));
+      return;
+    }
+    expect(canonicalDirectory(link)).toBe(realpathSync.native(real));
+  });
+
+  test("尚不存在的嵌套目录按最近的已存在祖先解析后拼回剩余段", () => {
+    const base = tempDir();
+    const nested = join(base, "a", "b", "c");
+    expect(canonicalDirectory(nested)).toBe(
+      join(realpathSync.native(base), "a", "b", "c"),
+    );
   });
 });
 

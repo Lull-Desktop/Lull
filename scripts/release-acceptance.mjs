@@ -33,6 +33,7 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
   statSync,
   writeFileSync,
@@ -647,8 +648,13 @@ async function main(argv) {
   );
 
   // 3) 临时根目录：必须在系统临时目录下、且不在仓库内。
-  const tempRoot = mkdtempSync(join(tmpdir(), "lull-acceptance-"));
-  if (!isInside(tmpdir(), tempRoot)) {
+  // 同 release-smoke：临时目录必须是真实长路径，避免 Windows 8.3 短名触发 Vite
+  // html-inline-proxy 的模块 id 不匹配（game 模板有三个 HTML 入口）。
+  const tempBase = realpathSync.native(tmpdir());
+  const tempRoot = realpathSync.native(
+    mkdtempSync(join(tmpdir(), "lull-acceptance-")),
+  );
+  if (!isInside(tempBase, tempRoot)) {
     warn(`临时目录异常（不在系统临时目录下）：${tempRoot}`);
     return 1;
   }

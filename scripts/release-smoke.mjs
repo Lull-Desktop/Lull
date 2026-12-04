@@ -18,7 +18,14 @@
  */
 import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:net";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import {
@@ -274,9 +281,15 @@ async function main(argv) {
     return 1;
   }
 
-  const tempRoot = mkdtempSync(join(tmpdir(), "lull-release-smoke-"));
+  // Windows 的 %TEMP% 可能是 8.3 短名（GitHub runner 就是 C:\Users\RUNNER~1\...）。
+  // Vite 的多入口 HTML 构建按模块 id 精确匹配，短路径会产生
+  // "No matching HTML proxy module found"，所以临时目录统一取真实长路径。
+  const tempBase = realpathSync.native(tmpdir());
+  const tempRoot = realpathSync.native(
+    mkdtempSync(join(tmpdir(), "lull-release-smoke-")),
+  );
   // 防御性断言：临时目录必须在系统临时目录下，且不能在仓库内（避免污染工作区）。
-  if (!isInside(tmpdir(), tempRoot)) {
+  if (!isInside(tempBase, tempRoot)) {
     warn(`临时目录异常（不在系统临时目录下）：${tempRoot}`);
     return 1;
   }

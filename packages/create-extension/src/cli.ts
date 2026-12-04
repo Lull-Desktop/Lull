@@ -16,7 +16,7 @@ import {
   MissingTarballError,
   rewriteLocalDependencies,
 } from "./dependencies.js";
-import { inspectTargetDirectory } from "./directory.js";
+import { canonicalDirectory, inspectTargetDirectory } from "./directory.js";
 import {
   deriveIdFromProjectName,
   humanizeExtensionName,
@@ -459,8 +459,9 @@ export function run(
     );
   }
 
-  // 3) 目标目录、id、名称。
-  const targetDirectory = resolve(cwd, dirArgument);
+  // 3) 目标目录、id、名称。目录规范化为真实长路径：Windows 的 8.3 短名会让 Vite
+  //    多入口 HTML 构建（game 模板）报 "No matching HTML proxy module found"。
+  const targetDirectory = canonicalDirectory(resolve(cwd, dirArgument));
   const projectDirectoryName = basename(targetDirectory) || "lull-extension";
   const requestedId =
     parsed.id ?? deriveIdFromProjectName(projectDirectoryName);
@@ -572,7 +573,7 @@ export function run(
   // 5) --deps 目录在生成前先校验，避免先生成再报参数错误。
   let depsDirectory: string | undefined;
   if (parsed.deps !== undefined) {
-    depsDirectory = resolve(cwd, parsed.deps);
+    depsDirectory = canonicalDirectory(resolve(cwd, parsed.deps));
     let isDirectory = false;
     try {
       isDirectory = statSync(depsDirectory).isDirectory();

@@ -6,7 +6,8 @@
  * 2. 如果目录里已经有扩展清单（`widget.json` / `catalog.json` / `game.json`），
  *    这是一个已有工程，创建器绝不删除或重建，直接报 E_EXISTS 交接给它的 AGENTS.md。
  */
-import { readdirSync, statSync } from "node:fs";
+import { readdirSync, realpathSync, statSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 
 import type { ExtensionType } from "./types.js";
 
@@ -32,6 +33,31 @@ export type DirectoryInspection =
   | { kind: "not-directory" }
   | { kind: "exists"; manifestFile: string; manifestType: ExtensionType }
   | { kind: "not-empty"; entries: string[] };
+
+/**
+ * 把目标目录规范化为真实长路径（解析符号链接与 Windows 8.3 短名）。
+ *
+ * 为什么必要：Windows 上 `%TEMP%` 可能是 8.3 短名（如 `C:\Users\RUNNER~1\...`），
+ * 而 Vite 的 HTML inline proxy 按模块 id 精确匹配。生成工程时若把短名当作 Vite root，
+ * 模块解析却返回长名，多入口 HTML 构建会报
+ * `No matching HTML proxy module found`。把目标目录、`npm install` 与 `npm run check`
+ * 的 cwd 统一成长路径即可避免。目录尚不存在时，从最近的已存在祖先解析后再拼回剩余段。
+ */
+export function canonicalDirectory(target: string): string {
+  const suffix: string[] = [];
+  let current = target;
+  for (;;) {
+    try {
+      const real = realpathSync.native(current);
+      return suffix.length === 0 ? real : join(real, ...suffix.reverse());
+    } catch {
+      const parent = dirname(current);
+      if (parent === current) return target;
+      suffix.push(basename(current));
+      current = parent;
+    }
+  }
+}
 
 /**
  * 检查目标目录。目录不存在视为可创建（返回 `ok`）；
