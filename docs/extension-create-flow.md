@@ -231,7 +231,7 @@ npx --yes @lull-ext/create-extension@latest . --type game --json
 | --- | --- | --- |
 | 仓库外空目录创建三类模板 | ✅ Windows 实测；Linux/macOS 由 CI 矩阵覆盖 | `release-smoke`：game/scene/widget 全部创建 + 独立 `check` PASS |
 | 每次确认且只生成一种类型清单 | ✅ | 生成工程只含本类型清单；测试覆盖 |
-| 不依赖主仓/全局缓存完成安装、预览、构建、打包 | ✅（本地 registry 等价公开分发） | `release-acceptance`：`npx @lull-ext/create-extension@latest` 从 registry 解析 `@lull-ext/*` + vite/typescript，三类工程创建、check、pack、预览探活通过 |
+| 不依赖主仓/全局缓存完成安装、预览、构建、打包 | ✅ 真实公共 registry | `npx --yes @lull-ext/create-extension@latest .` 在仓库外空目录创建 game/scene/widget 三类，均 `ok/installed/verified`、独立 `npm run check` PASS、widget 预览 `/__lull__/ready` 通过；依赖是 registry 精确版本 |
 | 三类预览真实 SDK 握手；游戏命令/提交/replica 闭环 | ✅ | 模拟宿主导入 47 项测试 + headless Chrome E2E（authority 提交、replica 快照、controller 命令） |
 | 修改 TS/CSS 后预览更新、重载重连 | ✅（Vite HMR；重载后 SDK 重新握手） | dev server + iframe 重载为 Vite/SDK 既有行为 |
 | 宿主规则校验清单/入口/能力/摘要/ZIP；多场景、越界、缺资源、篡改被拒 | ✅ JS + Rust 双侧 | 校验器单测覆盖拒绝分支；`cargo test --lib` digest 12/12、install 22/22（摘要、点文件、篡改、签名 ZIP、scene/game 安装） |
@@ -243,8 +243,9 @@ npx --yes @lull-ext/create-extension@latest . --type game --json
 ## 7. 待确认的外部权限与上线顺序
 
 - **npm scope 已确定**：`lull` 组织名已被占用，发布 scope 统一为 `@lull-ext`（npm 账号 `marcotin` 拥有组织 `lull-ext`，`npm org ls lull-ext` → `owner`）。仓库内包名、模板依赖、脚本、CI 与文档已全部改为 `@lull-ext`。
-- **npm 发布已打通（10/10 在 `next`）**：`@lull-ext` 下 10 个包全部上架，`dist.integrity` 与 `artifacts/release/manifest.json` 一致；账号走的是「安全密钥 2FA + staged release 审批」路径（`pnpm release:approve-staged --interactive`）。剩余一步是把 8 个包的 `latest` 从占位 `0.0.0-stage` 提升到真实版本（`pnpm release:promote-latest --interactive`），之后 `npx @lull-ext/create-extension@latest` 才可用。
+- **npm 发布已完成**：`@lull-ext` 下 10 个包全部上架，`latest`/`next` 都指向真实版本，`dist.integrity` 与 `artifacts/release/manifest.json` 逐项一致；真实公共 registry 上 `npx --yes @lull-ext/create-extension@latest .` 三类创建 + 独立 `check` + widget 预览全部通过。发布走的是「安全密钥 2FA → staged release → `pnpm release:approve-staged --interactive` → `pnpm release:promote-latest --interactive`」路径。
 - **技能镜像仓已建立并同步**：`Lull-Desktop/skills`（`6478738`）含 `lull-ext-create` 技能与 `MIRROR.json`（来源提交 `b564f31`、技能 sha256）；公开安装命令 `npx skills@latest add Lull-Desktop/skills --skill lull-ext-create -g` 已实测可用。
+- **仍需人工/CI 的部分**：在已安装的 Lull 桌面端逐类安装 ZIP 的 GUI 验收；Linux/macOS 由 `.github/workflows/extension-toolchain.yml` 的 `pack-and-smoke` 矩阵覆盖（需推送分支跑一次）；「装技能 → 新 Agent 会话 → 空目录创建」的完整链路需在新会话里由人执行。
 - 在已安装的 Windows Lull 桌面端逐类安装 ZIP 属人工验收项；生成产物已通过宿主规则校验与摘要锁定。
 
 发布顺序见 [`docs/release-pipeline.md`](release-pipeline.md) §8：凭据可用 → 发布 `next` → 用真实 registry 跑 `npx @lull-ext/create-extension` smoke → `dist-tag add … latest` → 技能镜像同步 → 新 Agent 会话全流程验收。

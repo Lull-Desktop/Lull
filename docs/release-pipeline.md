@@ -407,6 +407,8 @@ CI 本身会由 GitHub 解析工作流；本地额外用仓库 pnpm store 里的
 | 公共 registry 工程 `npm run dev` 探活 | widget `GET /__lull__/ready` → 200 且 `kind=widget`；`/__lull__/preview` 200 且含「模拟宿主」；三类生产 `dist` grep `__lull__` / `127.0.0.1:5173` 均 0 命中 |
 | `node scripts/sync-skill-mirror.mjs --check-installable --apply` + push | `Lull-Desktop/skills@6478738`：`MIRROR.json` + `skills/lull-ext-create/{SKILL.md,skill.json}`；`npx skills add Lull-Desktop/skills --skill lull-ext-create -y` 安装成功，`skills-lock.json` 记录来源 commit/hash，SKILL.md 文本与源仓库一致 |
 | `node scripts/promote-latest.mjs --dry-run` | 8 个包 `latest` 仍指向 `0.0.0-stage`、2 个已是真实版本；待执行 `--interactive`（`dist-tag add` 同样是 2FA 写操作） |
+| `node scripts/promote-latest.mjs --interactive` | 8 个包 `latest` 全部提升到真实版本；复核 10/10 `dist-tags.latest === manifest.version`，10/10 `dist.integrity` 与 manifest 一致 |
+| `npx --yes @lull-ext/create-extension@latest . --type game\|scene\|widget --json`（真实公共 registry、仓库外） | 三类均 exit 0 / `ok:true installed:true verified:true`；独立 `npm run check` 全部 PASS；widget `/__lull__/ready` 200 且 `/__lull__/preview` 含「模拟宿主」；三类 `dist` 无 `__lull__`/`127.0.0.1:5173` |
 | `node scripts/check-release-manifests.mjs` | exit 0（篡改 sha256 的副本 → exit 1，符合预期） |
 | `node scripts/release-smoke.mjs --no-preview` | exit 0，game/scene/widget 全部 PASS（见 §4 表） |
 | `node scripts/release-publish.mjs --dir artifacts/release --tag next` | exit 0，10 个单元均 `would-publish`（registry 上 @lull-ext/* 均为 E404） |
@@ -444,9 +446,11 @@ manifest 摘要（前 16 位 sha256）：
 
 | 阻塞项 | 证据 | 影响 |
 | --- | --- | --- |
-| **`latest` dist-tag 尚未提升** | `node scripts/promote-latest.mjs --dry-run`：8 个包 `latest` 仍为 `0.0.0-stage`（`game-sdk`、`scene-sdk`、`widget-sdk`、`media-sdk`、`pixi`、`three`、`extension-tools`、`create-extension`）；2 个（`canvas`、`phaser`）已是真实版本 | `npx @lull-ext/*@latest` 会解析到占位包；`next` 渠道已可用。需在真实终端执行 `pnpm release:promote-latest --interactive`（2FA 账号每包一次证明） |
 | 真实 Lull 桌面端的 GUI 安装验收 | 需要人工在已安装应用中逐类安装 ZIP 并检查显示/交互 | 非自动化项；ZIP 已由 `release-acceptance` 生成并通过宿主规则/摘要校验，Rust digest/install 测试 34 项通过 |
-| Linux / macOS 本地创建验收 | 本机只有 Windows；`.github/workflows/extension-toolchain.yml` 的 `pack-and-smoke` 矩阵覆盖 ubuntu/macos/windows | 未在本机执行，依赖 CI 矩阵跑一次 |
+| Linux / macOS 本地创建验收 | 本机只有 Windows；`.github/workflows/extension-toolchain.yml` 的 `pack-and-smoke` 矩阵覆盖 ubuntu/macos/windows | 未在本机执行，需要把分支推上去跑一次 CI 矩阵 |
+| 新 Agent 会话全流程验收 | 技能已公开可装（`Lull-Desktop/skills@6478738`），但从「装技能 → 新会话 → 空目录创建」的完整链路需要在新会话里由人执行 | 本会话无法自证新会话行为；组件级验收（公开安装、`@latest` 三类创建、预览、check）均已通过 |
+
+> **发布侧已全部完成**：10/10 包在 `@lull-ext` 下 `latest`/`next` 都指向真实版本，`dist.integrity` 与 manifest 一致，真实公共 registry 的 `npx @lull-ext/create-extension@latest` 三类创建、独立 check、widget 预览全部通过。
 
 ### 8.2 上线顺序
 
