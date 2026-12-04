@@ -456,7 +456,10 @@ manifest 摘要（前 16 位 sha256）：
 5. 用真实 registry 跑一次「无 `--deps`」的创建 smoke：
    `npx --yes @lull-ext/create-extension@0.1.0 <tmp> --type widget --json`，
    再 `npm run check`；
-6. 验收通过后 `npm dist-tag add ... latest` 提升正式渠道；
+6. 验收通过后把 `latest` 提升到本次版本：staged 审批只写 staging 时的 `next`，首次发布的
+   `latest` 仍指向 `0.0.0-stage` 占位包，必须显式提升：
+   `pnpm release:promote-latest --dry-run` → `pnpm release:promote-latest --interactive`
+   （或 `--otp <code>`）；`dist-tag add` 也是写操作，2FA 账号每包需要一次证明；
 7. 最后执行技能镜像同步（带 `--check-installable`，确认创建器可安装后才允许同步），
    推送 `Lull-Desktop/skills`；
 8. 勾选 `packages-release.yml` 的 `dry_run=false` 走一次完整发布，验证 CI 链路。
@@ -473,7 +476,8 @@ manifest 摘要（前 16 位 sha256）：
 | `scripts/check-release-manifests.mjs` | 独立重算 manifest 的摘要/版本/顺序校验（支持 `--json`） |
 | `scripts/release-smoke.mjs` | 仓库外三类工程 smoke + 可选 widget 预览探活 |
 | `scripts/release-publish.mjs` | 顺序发布、skip-if-identical、冲突中止、部分失败继续；`decideUnit` 可单测 |
-| `scripts/approve-staged-publishes.mjs` | npm staged release 批量审批（2FA 账号）：列出并逐个 `npm stage approve`，支持 `--otp` / `--dry-run`；`orderStages` 可单测 |
+| `scripts/approve-staged-publishes.mjs` | npm staged release 批量审批（2FA 账号）：列出并逐个 `npm stage approve`，支持 `--otp` / `--interactive` / `--dry-run`；`orderStages` 可单测 |
+| `scripts/promote-latest.mjs` | 把 `latest` dist-tag 提升到 manifest 版本（staged 审批只写 `next`，首次发布 `latest` 仍指向 `0.0.0-stage`），支持 `--otp` / `--interactive` / `--dry-run`；`planPromotions` 可单测 |
 | `scripts/release-publish.test.mjs` | `decideUnit` 的 vitest 单元测试（6 个分支） |
 | `scripts/sync-skill-mirror.mjs` | 技能镜像单向同步 + MIRROR.json + 可安装性门槛 |
 | `scripts/release-registry.mjs` | 零依赖本地 npm registry（`@lull-ext/*` 本地托管 + 其余包代理上游），用于公开命令的原样验收 |
