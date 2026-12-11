@@ -8,6 +8,7 @@
   "scripts": {
     "dev:next": "pnpm i18n:compile && pnpm extensions:build && next dev --turbopack",
     "build:next": "next build",
+    "prebuild:next": "node scripts/i18n-compile.mjs && node scripts/ensure-sdk-dist.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test-mode": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test-mode.ps1",
