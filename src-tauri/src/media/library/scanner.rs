@@ -98,6 +98,96 @@ fn normalize_relative(relative: &str) -> String {
   relative.replace('\\', "/").to_lowercase()
 }
 
+/// 标签文本解码版本（按目录记录在 `app_meta` 里）。
+///
+/// 只在「标签文本的读取方式变了」这种需要重读已有文件的场合才递增，
+/// 增量扫描会以它为据忽略一次「文件未变化」的判定。
+const TEXT_REVISION: &str = "2";
+
+fn text_revision_key(source_id: &str) -> String {
+  format!("media_text_revision/{source_id}")
+}
+
+async fn needs_text_reparse(pool: &SqlitePool, source_id: &str) -> bool {
+  let stored: Option<String> = match sqlx::query_scalar("SELECT value FROM app_meta WHERE key = ?")
+    .bind(text_revision_key(source_id))
+    .fetch_optional(pool)
+    .await
+  {
+    Ok(value) => value,
+    // 读不到版本号时按「需要重解析」处理，宁可多读一遍也不留乱码。
+    Err(_) => return true,
+  };
+  stored.as_deref() != Some(TEXT_REVISION)
+}
+
+async fn mark_text_revision(pool: &SqlitePool, source_id: &str) -> Result<(), String> {
+  sqlx::query(
+    "INSERT INTO app_meta (key, value) VALUES (?, ?) \
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+  )
+  .bind(text_revision_key(source_id))
+  .bind(TEXT_REVISION)
+  .execute(pool)
+  .await
+  .map(|_| ())
+  .map_err(|error| format!("记录标签解码版本失败：{error}"))
+}
+
+/// 清理错误解码留下的空壳实体。
+///
+/// 以前按乱码名字建立的专辑/艺术家，在曲目被重新解析后会指向新建的正确实体，
+/// 旧行只剩「名字是乱码、且没有任何曲目挂靠」这一种形态。这里只删这种行：
+/// 名字必须仍然可以被 [`metadata::repair_legacy_text`] 还原出中文，
+/// 且没有任何曲目或专辑引用，正常数据不会命中。
+async fn drop_stale_text_entities(pool: &SqlitePool) -> Result<i64, String> {
+  let albums: Vec<(String, String)> = sqlx::query_as(
+    "SELECT al.id, al.title FROM music_albums al \
+     WHERE al.merged_into_id IS NULL \
+       AND NOT EXISTS (SELECT 1 FROM music_track_albums ta WHERE ta.album_id = al.id)",
+  )
+  .fetch_all(pool)
+  .await
+  .map_err(|error| format!("读取空专辑失败：{error}"))?;
+
+  let mut removed = 0_i64;
+  for (id, title) in albums {
+    if metadata::repair_legacy_text(&title).is_none() {
+      continue;
+    }
+    removed += sqlx::query("DELETE FROM music_albums WHERE id = ?")
+      .bind(&id)
+      .execute(pool)
+      .await
+      .map(|result| i64::try_from(result.rows_affected()).unwrap_or(1))
+      .map_err(|error| format!("清理乱码专辑失败：{error}"))?;
+  }
+
+  let artists: Vec<(String, String)> = sqlx::query_as(
+    "SELECT ar.id, ar.name FROM music_artists ar \
+     WHERE ar.merged_into_id IS NULL \
+       AND NOT EXISTS (SELECT 1 FROM music_track_artists ta WHERE ta.artist_id = ar.id) \
+       AND NOT EXISTS (SELECT 1 FROM music_albums al WHERE al.album_artist_id = ar.id)",
+  )
+  .fetch_all(pool)
+  .await
+  .map_err(|error| format!("读取空艺术家失败：{error}"))?;
+
+  for (id, name) in artists {
+    if metadata::repair_legacy_text(&name).is_none() {
+      continue;
+    }
+    removed += sqlx::query("DELETE FROM music_artists WHERE id = ?")
+      .bind(&id)
+      .execute(pool)
+      .await
+      .map(|result| i64::try_from(result.rows_affected()).unwrap_or(1))
+      .map_err(|error| format!("清理乱码艺术家失败：{error}"))?;
+  }
+
+  Ok(removed)
+}
+
 fn push_error(outcome: &mut ScanOutcome, message: String) {
   if outcome.errors.len() < 100 {
     outcome.errors.push(message);
@@ -225,6 +315,9 @@ pub async fn scan_source(
   }
 
   let total = u64::try_from(files.len()).unwrap_or(u64::MAX);
+  // 标签解码逻辑修过之后，老库里的曲目也要重新解析一次；
+  // 否则「大小/修改时间没变」会一直命中跳过分支，乱码留在库里。
+  let force_reparse = needs_text_reparse(pool, &source.id).await;
   let mut seen: HashSet<String> = HashSet::new();
   for (index, path) in files.iter().enumerate() {
     if control
@@ -271,11 +364,12 @@ pub async fn scan_source(
     };
 
     let existing_track = existing.get(&key);
-    let unchanged = existing_track.is_some_and(|track| {
-      track.file_size == entry.size
-        && track.file_modified_at == entry.mtime
-        && track.format.as_deref() == Some(entry.format.as_str())
-    });
+    let unchanged = !force_reparse
+      && existing_track.is_some_and(|track| {
+        track.file_size == entry.size
+          && track.file_modified_at == entry.mtime
+          && track.format.as_deref() == Some(entry.format.as_str())
+      });
 
     if unchanged {
       outcome.skipped += 1;
@@ -354,6 +448,18 @@ pub async fn scan_source(
     outcome
       .errors
       .push("目录中没有找到可识别的音频文件".to_string());
+  }
+
+  // 这次是重解析，顺手清掉旧乱码留下的空专辑/空艺术家。
+  if force_reparse {
+    if let Err(message) = drop_stale_text_entities(pool).await {
+      push_error(&mut outcome, message);
+    }
+  }
+
+  // 本次已经把所有曲目按新解码逻辑过了一遍，记下版本，后续扫描恢复增量。
+  if let Err(message) = mark_text_revision(pool, &source.id).await {
+    push_error(&mut outcome, message);
   }
 
   Ok(outcome)
@@ -1064,5 +1170,84 @@ mod tests {
     });
 
     let _ = std::fs::remove_dir_all(&root);
+  }
+
+  fn as_latin1(bytes: &[u8]) -> String {
+    bytes.iter().map(|byte| char::from(*byte)).collect()
+  }
+
+  #[test]
+  fn text_revision_forces_one_reparse_per_source() {
+    let db_path = std::env::temp_dir().join(format!("lull-scan-rev-{}.db", uuid::Uuid::now_v7()));
+    tauri::async_runtime::block_on(async {
+      let pool = crate::media::repository::db::open_at(&db_path)
+        .await
+        .expect("open db");
+      assert!(needs_text_reparse(&pool, "src_text").await);
+      mark_text_revision(&pool, "src_text")
+        .await
+        .expect("mark revision");
+      assert!(!needs_text_reparse(&pool, "src_text").await);
+      // 每个目录各自记版本，别的目录不受影响。
+      assert!(needs_text_reparse(&pool, "src_other").await);
+      crate::media::repository::db::close(&pool).await;
+    });
+    let _ = std::fs::remove_file(&db_path);
+  }
+
+  #[test]
+  fn only_empty_mojibake_entities_are_dropped() {
+    let db_path = std::env::temp_dir().join(format!("lull-scan-stale-{}.db", uuid::Uuid::now_v7()));
+    // 「从开始到现在」的 GBK 字节被当成 Latin-1 的结果。
+    let garbled = as_latin1(&[
+      0xB4, 0xD3, 0xBF, 0xAA, 0xCA, 0xBC, 0xB5, 0xBD, 0xCF, 0xD6, 0xD4, 0xDA,
+    ]);
+    tauri::async_runtime::block_on(async {
+      let pool = crate::media::repository::db::open_at(&db_path)
+        .await
+        .expect("open db");
+      for (id, title) in [
+        ("alb_garbled", garbled.as_str()),
+        ("alb_plain", "Debut"),
+        ("alb_chinese", "从开始到现在"),
+      ] {
+        sqlx::query(
+          "INSERT INTO music_albums (id, title, kind, created_at, updated_at) \
+           VALUES (?, ?, 'album', 1, 1)",
+        )
+        .bind(id)
+        .bind(title)
+        .execute(&pool)
+        .await
+        .expect("album");
+      }
+      sqlx::query(
+        "INSERT INTO music_artists (id, name, kind, created_at, updated_at) \
+         VALUES ('art_garbled', ?, 'group', 1, 1)",
+      )
+      .bind(&garbled)
+      .execute(&pool)
+      .await
+      .expect("artist");
+
+      let removed = drop_stale_text_entities(&pool).await.expect("clean");
+      assert_eq!(removed, 2);
+
+      let albums: Vec<String> = sqlx::query_scalar("SELECT title FROM music_albums ORDER BY id")
+        .fetch_all(&pool)
+        .await
+        .expect("albums");
+      assert_eq!(
+        albums,
+        vec!["从开始到现在".to_string(), "Debut".to_string()]
+      );
+      let artists: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM music_artists")
+        .fetch_one(&pool)
+        .await
+        .expect("artists");
+      assert_eq!(artists, 0);
+      crate::media::repository::db::close(&pool).await;
+    });
+    let _ = std::fs::remove_file(&db_path);
   }
 }
